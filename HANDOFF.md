@@ -17,7 +17,7 @@
 
 ---
 
-## 二、当前进度（更新于 commit `24bf0b6`）
+## 二、当前进度（更新于 commit `92ab39e`）
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
@@ -25,13 +25,13 @@
 | Python 引擎 | simulate.py（质量、破百、能耗、续航、成本） | ✅ 已标定 |
 | 标定 | calibrate.py + cars.csv（6 款真实车，3 电 3 油） | ✅ 第一版 |
 | 评估 | evaluate.py（6 款车 18 项物理指标对比） | ✅ |
+| 配置 effects | config_engine.py：39 项 109 选项接入引擎 | ✅ |
 | P0 前端 | 造车台 / SVG 车图 / 滑块 / URL 状态 | ❌ 0% |
 | P0 匹配 | 40 款匹配库 + 加权欧氏距离 Top3 | ❌ 0% |
-| 配置 effects | options.yaml 的 109 个选项接入引擎 | ❌ 0% |
 | P1 LLM | FastAPI / Prompt 工程 / RAG / 数字校验 | ❌ 0% |
 | 部署 | GitHub Pages / 博客 | ❌ 0% |
 
-**一句话**：现在是一个能跑、但没界面的计算内核；options.yaml 里的配置项全是摆设。
+**一句话**：计算内核完整（标定基线 + 配置增量），但还没有界面。
 
 ---
 
@@ -45,6 +45,8 @@
 | 质量模型锁 `mass_b=6.0`、`mass_c=0.8`，只拟合 `a`、`d` | 6 个样本拟合 4 个参数会过拟合，全放开会得到 `mass_b=1.17kg/kWh`、`mass_d=-1760kg` 这种物理不可能值 |
 | 燃油车走独立分支 | 起步系数、传动效率与纯电完全不同，不能用同一套参数 |
 | 不引入 scipy | Python 3.14 可能无对应 wheel；网格搜索够用 |
+| 配置 effects 一律"相对默认配置"取增量 | 默认值只是界面初始状态；这样全默认 = 零增量，不会污染已标定的常数和 evaluate.py 结果 |
+| `price_delta` 不进 BOM 成本 | 它是选装价格不是制造成本；成本只受重量/功率/电池单价影响 |
 | 不用框架、不用构建工具 | 原生 JS + ES Module |
 
 ---
@@ -72,15 +74,22 @@
 4. **zeekr007 的 370kW 与"后驱"矛盾**：极氪 007 后驱版是 310kW。若数据有误会导致该车成本算到 25.7 万 > 售价 22.4 万
 5. **燃油车质量系统性偏低**（-3.9% ~ -14.1%）：发动机+变速箱按 0.8kg/kW 算太轻
 6. **全部 6 款车缺 `source_url`**：数据来自懂车帝，链接未记录，暂不影响计算
+7. **配置 effects 用"相对默认配置"口径**：options.yaml 里的 `weight_delta`（纯电 +200 / 燃油 +150）
+   看起来是相对"无动力总成"的绝对值，但 base_mass 里已经含电池和电机质量，直接叠加会重复计算、
+   并污染已标定的精度。因此 config_engine 一律按"选中值 − 默认值"给增量，全默认时增量为 0。
+   后果：前端若允许纯电↔燃油切换，必须同时把 `battery_kwh` 归零，否则电池质量会被算两次
+8. **配置价差不是成本**：`price_delta` 聚合为"配置价差"单独展示，不计入 BOM 成本；
+   `price_per_kwh` 也是相对默认 LFP 的差值（默认 LFP 仍走引擎基价 500 元/kWh）
 
 ---
 
 ## 六、下一步（按优先级）
 
-1. **接配置 effects**：让 `options.yaml` 的 109 个选项真正影响计算（P0 必经）
+1. **P0 前端**：造车台 HTML + 滑块 + SVG 车图，调用 `simulate(..., config=选择)`
 2. **补 5 个风阻系数**（用户查数据，随时可做）
-3. **P0 前端**：造车台 HTML + 滑块 + SVG 车图
-4. **匹配库 40 款车 + 加权欧氏距离**
+3. **匹配库 40 款车 + 加权欧氏距离**
+4. **接通 `cold_penalty` / `pack_density`**：前者需要温度场景输入，后者需要决定是否替换
+   已标定的 `mass_b=6kg/kWh`（当前只输出不参与计算）
 
 ---
 
@@ -95,8 +104,9 @@
 ## 八、常用命令
 
 ```bash
-python scripts/simulate.py     # 单车仿真（Model 3 示例）
-python scripts/evaluate.py     # 6 款车误差对比 + 成本溢价
-python scripts/calibrate.py    # 重新标定常数
-python scripts/validate.py     # 校验 options.yaml 契约
+python scripts/simulate.py        # 单车仿真 + 经济/性能配置对比
+python scripts/config_engine.py   # 配置聚合自检（默认零增量 / 增量方向 / 冲突拦截）
+python scripts/evaluate.py        # 6 款车误差对比 + 成本溢价
+python scripts/calibrate.py       # 重新标定常数
+python scripts/validate.py        # 校验 options.yaml 契约
 ```
