@@ -32,22 +32,25 @@ CONSTANTS = {
     # 注意：不是物理轮胎抓地力，而是"电机最大扭矩能在轮胎上打出的最大加速度"
     # 实际 RWD Model 3 后驱版 起步 ≈ 0.54g，四驱版 ≈ 0.75g，高性能版 ≈ 1.1g
     # 后续标定用 15 款车反推
-    "equivalent_launch_g": 0.55,    # —    等效起步加速度 (g)
+    "equivalent_launch_g": 0.588,    # —    纯电 等效起步加速度 (g)，3款纯电拟合误差 6.8%
+    # 燃油车起步受变速箱一档齿比、涡轮迟滞影响，等效起步加速度明显更低
+    "equivalent_launch_g_ice": 0.419,  # —  燃油 等效起步加速度 (g)，3款燃油拟合误差 12.8%
 
     # 迎风面积经验系数
     "frontal_area_coef": 0.85,      # —    迎风面积 ≈ 车宽 × 车高 × 此系数
 
     # 质量模型系数（SPEC §10.2：m = a·(L·W·H) + b·电池 + c·功率 + d）
-    # 手动标定中：用 Model 3 反推到 ≈1760kg
-    "mass_a": 0.025,            # kg/mm³×1e6 车身密度系数（调大了70倍）
-    "mass_b": 6.0,              # kg/kWh  电池包密度（含外壳，LFP≈6，NCM≈5.5）
-    "mass_c": 0.5,              # kg/kW   电机密度（含控制器）
-    "mass_d": 800,              # kg      固定质量（座椅/内饰/玻璃/线束等）
+    # 第一版标定：6 款真实车（3纯电+3燃油）最小二乘，误差 8.3%
+    # 方法：锁死 b、c 的行业经验值，只拟合 a、d（避免6点拟合4参数的过拟合）
+    "mass_a": 0.023433,         # 车身体积系数（拟合值）
+    "mass_b": 6.0,              # kg/kWh  电池包密度（锁定，LFP/NCM 行业区间 5.5~6.5）
+    "mass_c": 0.8,              # kg/kW   电机+控制器（锁定，行业 0.6~1.0）
+    "mass_d": 1090.8,           # kg      固定质量（拟合值：座椅/内饰/玻璃/线束等）
 
     # 能耗模型（CLTC 循环平均）
-    # 工况系数：稳态巡航的能耗 × 此系数 ≈ CLTC 循环实际能耗
-    # 原因：CLTC 有城市频繁加减速，不是一直匀速
-    "cltc_drive_cycle_factor": 1.5,  # —    CLTC 循环 vs 稳态巡航的能耗倍率（≈经验值）
+    # 第一版标定：3 款纯电车拟合，误差 3.8%
+    # 结论：CLTC 台架值接近等速巡航能耗，系数≈1.0；真实使用需 ×1.4~1.6
+    "cltc_drive_cycle_factor": 0.971,  # — CLTC 循环 vs 稳态巡航的能耗倍率
     "cltc_avg_speed": 33.6,          # km/h CLTC 循环平均速度
     "cltc_distance": 11.3,      # km     一个 CLTC 循环里程
 
@@ -55,7 +58,8 @@ CONSTANTS = {
     "usable_battery_ratio": 0.95,   # —    可用电量 / 标称容量（留5%缓冲）
 
     # 成本模型
-    "gross_margin": 1.35,       # —      建议售价 = 制造成本 × 此系数
+    # 第一版标定：3 款纯电车，误差 11.3%
+    "gross_margin": 1.071,      # —      建议售价 = 制造成本 × 此系数（拟合值）
     "base_body_cost_per_kg": 35, # 元/kg  车身材料成本
     "battery_cost_per_kwh": 500, # 元/kWh 电池成本（LFP平均）
     "motor_cost_per_kw": 120,   # 元/kW  电机成本
@@ -100,7 +104,9 @@ def frontal_area(width_mm: int, height_mm: int) -> float:
 
 
 def acceleration_0_100(motor_power_kw: float, curb_mass_kg: float,
-                       cd: float, area_m2: float) -> float:
+                       cd: float, area_m2: float,
+                       launch_g: float | None = None,
+                       eta: float | None = None) -> float:
     """
     0-100km/h 破百加速时间（SPEC §10.3）
 
@@ -120,12 +126,14 @@ def acceleration_0_100(motor_power_kw: float, curb_mass_kg: float,
     # 单位换算：kW→W，km/h→m/s
     power_w = motor_power_kw * 1000.0
     target_speed = 100.0 / 3.6  # 100 km/h → m/s
+    launch_g = c["equivalent_launch_g"] if launch_g is None else launch_g
+    eta = c["eta_motor"] * c["eta_transmission"] if eta is None else eta
 
-    # 最大驱动力 = 电机扭矩等效上限（基速以下恒扭矩区）
+    # 最大驱动力 = 动力总成扭矩等效上限（基速以下恒扭矩区）
     # 这里用"等效起步加速度 g"来近似：F_max = g_equiv × m × g
     # （更精确的做法是用 motor_torque_max * gear_ratio / wheel_radius，
     #   但原型阶段我们不知道这些参数，先用等效值）
-    f_max = c["equivalent_launch_g"] * curb_mass_kg * c["gravity"]
+    f_max = launch_g * curb_mass_kg * c["gravity"]
 
     v = 0.0      # 当前速度 m/s
     t = 0.0      # 当前时间 s
@@ -133,7 +141,7 @@ def acceleration_0_100(motor_power_kw: float, curb_mass_kg: float,
     while v < target_speed:
         # 驱动力：功率÷速度，不能超过抓地力上限
         if v > 0.1:
-            f_drive = min(power_w / (c["eta_motor"] * v), f_max)
+            f_drive = min(power_w / (eta * v), f_max)
         else:
             f_drive = f_max  # 起步瞬间直接用最大抓地力
 
@@ -229,6 +237,7 @@ def simulate(
     battery_kwh: float = 75.0,
     motor_power_kw: float = 200.0,
     cd: float = 0.22,
+    is_ev: bool = True,
 ) -> dict:
     """
     仿真主函数：输入 11 个滑块参数的一个子集，输出全部派生量
@@ -237,13 +246,26 @@ def simulate(
     - 轴距、离地间隙、溜背角、轮径（影响车身尺寸和车重）
     - 发动机排量（燃油/混动）
     - 配置 effects（从 options.yaml 读）
+
+    is_ev=False 时按燃油车处理：无电池能耗，破百用燃油起步系数
     """
+    c = CONSTANTS
     # 派生动量
     curb_mass = base_mass(length_mm, width_mm, height_mm, battery_kwh, motor_power_kw)
     area = frontal_area(width_mm, height_mm)
-    acc = acceleration_0_100(motor_power_kw, curb_mass, cd, area)
-    cons = consumption_per_100km(cd, area, curb_mass)
-    rng = range_cltc(battery_kwh, cons)
+
+    if is_ev:
+        acc = acceleration_0_100(motor_power_kw, curb_mass, cd, area)
+        cons = consumption_per_100km(cd, area, curb_mass)
+        rng = range_cltc(battery_kwh, cons)
+    else:
+        # 燃油车：发动机功率经变速箱到车轮，效率按传动效率算
+        acc = acceleration_0_100(motor_power_kw, curb_mass, cd, area,
+                                 launch_g=c["equivalent_launch_g_ice"],
+                                 eta=c["eta_transmission"])
+        cons = 0.0
+        rng = 0.0
+
     cost = manufacturing_cost(curb_mass, battery_kwh, motor_power_kw)
     price = suggested_price(cost)
 
