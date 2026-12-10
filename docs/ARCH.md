@@ -1,6 +1,7 @@
 # 架构文档 ARCH
 
-> 本文档是 car-sandbox 项目的**工程架构总览**，描述模块划分、接口签名、数据流。
+> 本文档是 car-sandbox 项目的**工程架构总览**，描述模块划分、接口契约、数据流。
+> **第 3 节是跨板块的唯一契约。改字段名 / 语义 / 单位，先改这里，再改代码。**
 
 ## 1. 核心设计哲学
 
@@ -38,104 +39,212 @@
 | 匹配引擎 | `src/match/` | JS | 加权欧氏距离 → Top3 |
 | 状态管理 | `src/state/` | JS | URL 编解码 |
 | 渲染 | `src/render/` | JS | SVG 三视图参数化渲染 |
-| Python 原型 | `scripts/` | Python | 引擎原型 + 标定 |
+| Python 原型 | `scripts/` | Python | 引擎原型 + 标定（**参考实现**） |
 | 数据 | `data/` | YAML / CSV | 配置目录 + 车型库 |
 
-## 3. 关键接口签名
+> **参考实现 vs 交付实现**：物理公式以 `scripts/` 的 Python 版为准（它用 6 款真实车标定过）。
+> 移植到 JS 时只允许"翻译"，不允许"顺手改参数"。两边必须产出第 3 节同一套 JSON 契约。
 
-### 3.1 仿真引擎（JS）
+## 3. 接口契约
 
-```typescript
-// 输入：约 20 个参数的字典
-interface CarParams {
-  // 11 个滑块参数
-  length_mm: number;      // 车长 3800–5300
-  width_mm: number;       // 车宽 1600–2100
-  height_mm: number;      // 车高 1300–1900
-  wheelbase_mm: number;   // 轴距 2400–3300
-  ground_clearance_mm: number; // 离地间隙 100–250
-  coupe_angle_deg: number; // 溜背角 0–45
-  wheel_diameter_in: number; // 轮径 16–22
+### 3.1 总则
 
-  battery_kwh: number;    // 电池容量 0–130
-  motor_power_kw: number; // 电机总功率 0–1200
-  engine_displacement_l: number; // 发动机排量 0–6.5
-  cd: number;             // 风阻系数 0.20–0.45
+1. **语言中立**：跨模块传的是普通 JSON，不是某个语言的类型。Python 和 JS 必须产出完全相同的字段名与单位。
+2. **数值就是数值**：`718`，不是 `"718"`，也不是 `"718 km"`。单位靠字段名后缀或表格标注。
+3. **缺失 ≠ 不适用**：
+   - **数据缺失** → `null`（例如某款车查不到风阻系数）。下游必须判空，不许当 0 用。
+   - **本车不适用** → 引擎输出 `0`（例如燃油车的 `range_cltc_km`）。业务含义是"这个量不存在"，不是"测出来是 0"。
+4. **未知字段可以多，已有字段不许改语义**。新增字段是兼容的；改名 / 改单位 / 改含义是破坏性变更，走第 4 节流程。
+5. **禁止字符串化数字**，禁止千分位，禁止在字段里塞单位。
 
-  // 选中的配置项 effects（来自 options.yaml）
-  effects: Record<string, number | string>;
+### 3.2 输入：CarInput
+
+| 字段 | 类型 | 单位 | 范围 | 默认 | 状态 |
+|---|---|---|---|---|---|
+| `length_mm` | number | mm | 3800–5300 | 4700 | ✅ 已接入 |
+| `width_mm` | number | mm | 1600–2100 | 1850 | ✅ 已接入 |
+| `height_mm` | number | mm | 1300–1900 | 1440 | ✅ 已接入 |
+| `wheelbase_mm` | number | mm | 2400–3300 | 2875 | ⏳ 已定义未接入 |
+| `ground_clearance_mm` | number | mm | 100–250 | 150 | ⏳ 已定义未接入 |
+| `coupe_angle_deg` | number | ° | 0–45 | 15 | ⏳ 已定义未接入 |
+| `wheel_diameter_in` | number | in | 16–22 | 18 | ⏳ 已定义未接入 |
+| `battery_kwh` | number | kWh | 0–130 | 75 | ✅ 已接入 |
+| `motor_power_kw` | number | kW | 0–1200 | 200 | ✅ 已接入 |
+| `engine_displacement_l` | number | L | 0–6.5 | 0 | ⏳ 已定义未接入 |
+| `cd` | number | — | 0.20–0.45 | 0.22 | ✅ 已接入（引擎内部限幅 0.15–0.60） |
+| `is_ev` | boolean | — | — | true | ✅ 已接入 |
+| `config` | object | — | 见 3.4 | 缺省（≡ `{}`） | ✅ 已接入 |
+
+**约定**
+- ⏳ 的行引擎当前**直接忽略**。前端可以先渲染滑块，但不得假装它影响结果。
+- `is_ev` 的最终来源是配置项 `energy_type`：`bev` / `erev` → true，`ice` → false，`phev` 待定（当前按 true 处理，需在板块 2 前确认）。
+- 超出范围的值：前端 clamp 到边界；引擎不负责纠正，只负责算。
+
+### 3.3 输出：EngineResult
+
+| 字段 | 类型 | 单位 | 说明 |
+|---|---|---|---|
+| `curb_weight_kg` | number | kg | 整备质量，四舍五入到整数 |
+| `frontal_area_m2` | number | m² | 迎风面积，保留 2 位 |
+| `acceleration_0_100s` | number | s | 破百时间，保留 2 位；`99.9` 是"30 秒内达不到"的哨兵值 |
+| `consumption_kwh_per_100km` | number | kWh/100km | CLTC 能耗，保留 2 位；燃油车为 `0` |
+| `range_cltc_km` | number | km | CLTC 续航，四舍五入到整数；燃油车为 `0` |
+| `manufacturing_cost_cny` | number | 元 | BOM 估算成本，四舍五入到整数 |
+| `manufacturing_cost_wan` | number | 万元 | 显示用，保留 1 位；`= cny / 10000` |
+| `config` | object \| 缺省 | — | 只有调用方传了 `config` 才出现，见 3.4 |
+
+**铁律**
+- 这里**没有售价**。售价由品牌溢价决定，不由成本推导（见 HANDOFF 第三节）。
+- 这里**没有 `legal` / `notes`**。合法性由 3.8 单独返回，解释文案由表达层拼装，不塞进引擎结果。
+- 旧文档里的 `range_km` 已废弃，统一叫 `range_cltc_km`（口径是 CLTC，不是 WLTC/EPA）。
+
+### 3.4 配置选择：config
+
+格式：`{配置项 id: 选项 id}`，键值必须来自 `data/options.yaml`。
+
+```json
+{
+  "motor_layout": "dual_awd",
+  "drivetrain": "awd",
+  "battery_chemistry": "ncm"
 }
-
-// 输出：派生量（引擎算，用户不可调）
-interface EngineResult {
-  curb_weight_kg: number;     // 整备质量
-  frontal_area_m2: number;    // 迎风面积
-  acceleration_0_100s: number; // 破百时间
-  range_km: number;           // 续航
-  consumption_kwh_per_100km: number; // 能耗
-  manufacturing_cost_cny: number;    // 制造成本（BOM 估算，唯一的价格类输出）
-  legal: boolean;             // 是否合法（不违反约束规则）
-  notes: string[];            // 解释性文字（溯源用）
-}
-
-// 函数签名（纯函数，无 IO）
-export function simulate(params: CarParams): EngineResult;
 ```
 
-### 3.2 匹配引擎（JS）
+**语义**
+- 只写想改的项，未写的用 options.yaml 的 `default` 补齐。
+- 所有 effects 按**相对默认配置**取增量。全默认（或空对象）= 零增量 = 标定基线。
+- 传入 `config` 时，`EngineResult.config` 追加以下字段（均为增量 / 绝对量，含义见 `config_engine.py` 注释）：
 
-```typescript
-// 匹配维度（8 个）
-const MATCH_DIMENSIONS = [
-  'length_mm', 'wheelbase_mm', 'height_mm',
-  'power_kw', 'battery_kwh', 'range_cltc_km',
-  'price_cny', 'seats'
-];
+| 字段 | 类型 | 单位 | 说明 |
+|---|---|---|---|
+| `weight_delta_kg` | number | kg | 相对默认的重量增量 |
+| `power_delta_kw` | number | kW | 相对默认的功率增量 |
+| `cd_delta` | number | — | 相对默认的风阻增量（已限幅后的净值） |
+| `range_multiplier` | number | — | 相对默认的续航比值 |
+| `battery_price_delta_per_kwh` | number | 元/kWh | 相对默认的电池单价差 |
+| `price_delta_cny` | number | 元 | 配置价差（选装价格），**不计入 BOM 成本** |
+| `config_score` | number | 分 | 配置丰富度，仅展示 |
 
-// 用户权重（性能 / 空间 / 经济性，归一化）
-interface MatchWeights {
-  performance: number; // 权重 0–1
-  space: number;       // 权重 0–1
-  economy: number;     // 权重 0–1
+**校验**
+- 违反 `requires` / `conflicts`、未知配置项或选项 → **直接报错，不静默修正**。
+- Python 抛 `ValueError`，消息里带中文原因，多条用 `；` 连接。
+
+### 3.5 匹配：MatchResult
+
+输入：用户的 `EngineResult` + `CarInput`、车型库、三档权重。
+输出：
+
+```json
+{
+  "matches": [
+    {
+      "rank": 1,
+      "car_id": "model3",
+      "car_name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+      "brand": "特斯拉",
+      "similarity": 0.87,
+      "diffs": [
+        {"metric": "range_cltc_km", "user": 718, "car": 830,
+         "delta": -112, "delta_pct": -13.5, "unit": "km",
+         "weight": 0.3, "missing": false}
+      ]
+    }
+  ],
+  "weights_used": {"performance": 0.4, "space": 0.3, "economy": 0.3},
+  "dimension_order": ["length_mm", "wheelbase_mm", "height_mm", "power_kw",
+                      "battery_kwh", "range_cltc_km", "manufacturing_cost_cny", "seats"]
 }
-
-// 匹配结果
-interface MatchResult {
-  car_id: string;
-  car_name: string;
-  brand: string;
-  similarity: number;          // 相似度 0–1
-  dimension_diffs: Record<string, number>; // 各维度差值
-}
-
-// 函数签名
-export function findTop3(
-  userCar: EngineResult,
-  matchDB: CarRecord[],
-  weights: MatchWeights
-): MatchResult[];
 ```
 
-### 3.3 约束规则（JS）
+**规则**
+- `matches` 恰好 3 条；库不足 3 辆时返回实际数量，不补空位。
+- `similarity` ∈ [0,1]，越大越像；前端只按它排序，不自己再算。
+- `diffs` 按 `|delta_pct|` 从大到小排；`delta = user − car`。
+- 真实车该字段为 `null` 时：`missing: true`，`delta` / `delta_pct` 必须为 `null`，
+  且该维度**不参与**距离计算（按剩余维度重新归一化权重）。
+- **成本口径**：比较 `manufacturing_cost_cny`（模型算两边），不是 `price_cny`。
+  理由见 HANDOFF 第三节：用户造的车没有售价，口径必须一致。
+- 匹配的 8 个维度（暂定，板块 3 可调，但要写回本节）：
+  `length_mm` / `wheelbase_mm` / `height_mm` / `power_kw` /
+  `battery_kwh` / `range_cltc_km` / `manufacturing_cost_cny` / `seats`
 
-```typescript
-// 规则解释器
-interface Rule {
-  type: 'mutex' | 'depends' | 'capacity' | 'budget';
-  condition: (params: CarParams) => boolean;
-  violation: string;  // 违反时的提示文字
-}
+### 3.6 URL 状态
 
-// 函数签名
-export function validate(params: CarParams): {
-  legal: boolean;
-  violations: string[];
-};
+刷新页面必须还原用户造的车。格式：query string，**只写与默认值不同的项**，键顺序固定。
+
+```
+?len=4720&wid=1848&hgt=1442&batt=78.4&kw=225&cd=0.22&ev=1&cfg=motor_layout:dual_awd,drivetrain:awd
 ```
 
-## 4. 数据契约
+| 短名 | 对应字段 | 短名 | 对应字段 |
+|---|---|---|---|
+| `len` | length_mm | `batt` | battery_kwh |
+| `wid` | width_mm | `kw` | motor_power_kw |
+| `hgt` | height_mm | `cd` | cd |
+| `wb` | wheelbase_mm | `ev` | is_ev（1/0） |
+| `gc` | ground_clearance_mm | `cfg` | config |
+| `angle` | coupe_angle_deg | `disp` | engine_displacement_l |
+| `wheel` | wheel_diameter_in | | |
 
-详细字段定义见 `docs/INTERFACE.md`。
+**规则**
+- 数字最多 2 位小数，不补零，不带单位。
+- `cfg` 编码 `item_id:choice_id`，逗号分隔，顺序按 options.yaml 出现顺序。
+- 解码：缺省项用默认值；越界值 clamp；未知 `item_id` / `choice_id` 忽略并 `console.warn`，
+  **不得让页面崩掉**或静默改用户的其他参数。
+- 编码后长度超过 2000 字符视为异常（当前不可能，留作防御）。
+
+### 3.7 车型库 CSV：`data/cars.csv`
+
+| 列 | 必填 | 单位 | 说明 |
+|---|---|---|---|
+| `id` | ✅ | — | 唯一，小写字母/数字/下划线 |
+| `name` | ✅ | — | 完整车型名 |
+| `brand` | ✅ | — | 品牌 |
+| `year` | ✅ | — | 年款 |
+| `length_mm` / `width_mm` / `height_mm` / `wheelbase_mm` | ✅ | mm | 尺寸 |
+| `curb_weight_kg` | ✅ | kg | 官方整备质量 |
+| `power_kw` | ✅ | kW | 官方功率 |
+| `accel_0_100_s` | ✅ | s | 官方破百。注意：列名与引擎字段 `acceleration_0_100s` 不同，匹配层负责映射 |
+| `battery_kwh` | 纯电必填 | kWh | 燃油车**留空**，不许填 0 |
+| `range_cltc_km` | 纯电必填 | km | 燃油车**留空**，不许填 0 |
+| `price_cny` | ✅ | 元 | **官方指导价（真实数据）**，不是成本 |
+| `cd` | 否 | — | 查不到就留空，不许填占位值 |
+| `source_url` | 否 | — | 数据来源链接 |
+| `note` | 否 | — | 补充说明（如"48V 轻混"） |
+
+**铁律**
+- 本文件只放**真实数据**。任何估算值、占位值、拍脑袋值都不许进来。
+- 空单元格 = `null`；不写 `0`、`N/A`、`-`。
+- 改数据后必须重跑 `python scripts/evaluate.py`，达标项数不能减少。
+- **当前缺列**：`seats`（3.5 的 8 个匹配维度之一）。由板块 2 补，补之前匹配维度只用 7 个。
+
+### 3.8 约束规则
+
+与引擎输出分开返回，避免"算出来的数"和"能不能选"混在一起：
+
+```json
+{
+  "legal": false,
+  "violations": [
+    {"code": "conflict", "item_id": "rear_suspension", "message": "四驱车型不能选扭力梁"}
+  ]
+}
+```
+
+**规则**
+- `legal=false` 时，前端**不显示任何性能数字**，只显示 `violations`。
+- 同一问题只报一条，不要正反各报一次（当前 Python 侧会双向报，属已知问题）。
+
+## 4. 契约变更流程
+
+| 变更类型 | 例子 | 要求 |
+|---|---|---|
+| 新增字段 | 引擎多输出一个 `seats` | 兼容，直接加；下游可忽略 |
+| 改单位 | `range_cltc_km` 改成 miles | 破坏性：必须改本节 + Python + JS + 所有调用点 + 记入 HANDOFF |
+| 改语义 | `price_delta_cny` 改成计入成本 | 破坏性：同上，并说明理由 |
+| 删除字段 | 删掉 `manufacturing_cost_wan` | 破坏性：先确认没有下游在用 |
+
+**每个板块启动时先核对本节**：发现代码和契约不一致，停下来报告，不许自己改代码迁就。
 
 ## 5. 技术约束
 
