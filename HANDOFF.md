@@ -26,7 +26,7 @@
 | 标定 | calibrate.py + cars.csv（6 款真实车，3 电 3 油） | ✅ 第一版 |
 | 评估 | evaluate.py（6 款车 18 项物理指标对比） | ✅ |
 | 配置 effects | config_engine.py：39 项 110 选项接入引擎 | ✅ |
-| 接口契约 | docs/ARCH.md 第 3 节（输入/输出/match/URL/CSV/规则）+ 第 4 节变更流程 | ✅ v1 |
+| 接口契约 | docs/ARCH.md 第 3 节（输入/输出/match/URL/CSV/规则）+ 第 4 节变更流程 | ✅ 已确认 |
 | P0 前端 | 造车台 / SVG 车图 / 滑块 / URL 状态 | ❌ 0% |
 | P0 匹配 | 40 款匹配库 + 加权欧氏距离 Top3 | ❌ 0% |
 | P1 LLM | FastAPI / Prompt 工程 / RAG / 数字校验 | ❌ 0% |
@@ -90,7 +90,7 @@
 
 ## 六、当前所在位置
 
-**已完成：板块 0（契约 v1）、板块 1（内核）。下一步：板块 2（数据）→ 板块 3（匹配）。**
+**已完成：板块 0（契约，已确认）、板块 1（内核）。下一步：板块 2（数据）→ 板块 3（匹配）。**
 契约写在 `docs/ARCH.md` 第 3 节，是全项目唯一的数据格式约定；板块 2 起所有产出必须对上它。
 板块全图见第七节，不要在别处维护第二份路线图。
 
@@ -102,7 +102,7 @@
 
 | # | 板块 | 产物 | 依赖 | 验收标准 | 状态 |
 |---|---|---|---|---|---|
-| 0 | 契约 | `docs/ARCH.md` 第 3 节：CarInput / EngineResult / config / MatchResult / URL / CSV / 约束规则；第 4 节变更流程 | 无 | 下游照着写不用问人 | ✅ v1 |
+| 0 | 契约 | `docs/ARCH.md` 第 3 节：CarInput / EngineResult / config / MatchResult / URL / CSV / 约束规则；第 4 节变更流程 | 无 | 下游照着写不用问人 | ✅ 已确认 |
 | 1 | 内核 | simulate.py / config_engine.py / evaluate.py / calibrate.py | 0 | 4 个脚本跑通；18 项中 ≥14 项 ≤15% | ✅ 已锁定 |
 | 2 | 数据 | 补 5 个风阻、修 zeekr007、source_url、40 款匹配库 CSV | 0、1 | validate PASS；evaluate 达标项不减少；库 40 行无空字段 | ❌ |
 | 3 | 匹配 | `scripts/match.py` + 权重配置 + Top3 差异 JSON | 1、2 | 同一输入可复现；差异是结构化 JSON 而非文案 | ❌ |
