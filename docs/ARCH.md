@@ -209,30 +209,43 @@
   **不得让页面崩掉**或静默改用户的其他参数。
 - 编码后长度超过 2000 字符视为异常（当前不可能，留作防御）。
 
-### 3.7 车型库 CSV：`data/cars.csv`
+### 3.7 两个数据文件，不许混用
+
+#### 3.7.1 标定集 `data/cars.csv`（6 款，冻结）
+
+含官方整备质量 / 破百 / 续航真值，是 `calibrate.py` 拟合常数的**唯一输入**，也是 `evaluate.py` 的误差基准。
+
+列：`id, name, brand, year, length_mm, width_mm, height_mm, wheelbase_mm, curb_weight_kg, power_kw, accel_0_100_s, battery_kwh, range_cltc_km, price_cny, cd, source_url, note`
+
+**铁律**
+- **只许补空值**（5 个 `cd`、6 个 `source_url`、`seats`），**不许新增行、不许改已有数值**。
+- 加行会让 `calibrate.py` 用新样本重拟合，**全局常数会变**，14/18 的基线随之失效。
+- 改任何数值后必须重跑 `calibrate.py` + `evaluate.py`，并在 HANDOFF 记录新常数。
+- 燃油车 `battery_kwh` / `range_cltc_km` 留空，不填 0。
+
+#### 3.7.2 匹配库 `data/cars_library.csv`（15 款 → 40 款）
+
+面向用户的候选车型，**只服务匹配，不参与标定**。15 列：
 
 | 列 | 必填 | 单位 | 说明 |
 |---|---|---|---|
-| `id` | ✅ | — | 唯一，小写字母/数字/下划线 |
-| `name` | ✅ | — | 完整车型名 |
-| `brand` | ✅ | — | 品牌 |
-| `year` | ✅ | — | 年款 |
+| `id` | ✅ | — | 唯一，用 `lib_` 前缀，避免和标定集撞 id |
+| `name` / `brand` / `year` | ✅ | — | 完整车型名 / 品牌 / 年款 |
+| `energy_type` | ✅ | — | `bev` / `phev` / `erev` / `hev` / `ice` |
 | `length_mm` / `width_mm` / `height_mm` / `wheelbase_mm` | ✅ | mm | 尺寸 |
-| `curb_weight_kg` | ✅ | kg | 官方整备质量 |
 | `power_kw` | ✅ | kW | 官方功率 |
-| `accel_0_100_s` | ✅ | s | 官方破百。注意：列名与引擎字段 `acceleration_0_100s` 不同，匹配层负责映射 |
-| `battery_kwh` | 纯电必填 | kWh | 燃油车**留空**，不许填 0 |
-| `range_cltc_km` | 纯电必填 | km | 燃油车**留空**，不许填 0 |
-| `price_cny` | ✅ | 元 | **官方指导价（真实数据）**，不是成本 |
-| `cd` | 否 | — | 查不到就留空，不许填占位值 |
-| `source_url` | 否 | — | 数据来源链接 |
-| `note` | 否 | — | 补充说明（如"48V 轻混"） |
+| `battery_kwh` | 纯电必填 | kWh | 非纯电留空 |
+| `range_cltc_km` | 纯电必填 | km | 非纯电留空 |
+| `seats` | ✅ | 座 | 4 / 5 / 6 / 7 |
+| `price_cny` | ✅ | 元 | 官方指导价 |
+| `source_url` | ✅ | — | **每行必填**，缺来源的数据不收 |
+
+**为什么只要 15 列**：匹配只用 8 个维度（见 3.5），其余是身份和溯源。整备质量、破百都不需要——真实车成本由引擎现算，不读表。
 
 **铁律**
-- 本文件只放**真实数据**。任何估算值、占位值、拍脑袋值都不许进来。
-- 空单元格 = `null`；不写 `0`、`N/A`、`-`。
-- 改数据后必须重跑 `python scripts/evaluate.py`，达标项数不能减少。
-- **当前缺列**：`seats`（3.5 的 8 个匹配维度之一）。由板块 2 补，补之前匹配维度只用 7 个。
+- 只放真实数据；`seats` / `price_cny` / `source_url` 缺失直接不收，其余查不到留空。
+- 空单元格 = `null`，不写 `0` / `N/A` / `-`。
+- **不要往 `cars.csv` 里加**：那会污染标定。
 
 ### 3.8 约束规则
 

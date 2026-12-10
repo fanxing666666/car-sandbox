@@ -94,6 +94,15 @@
 契约写在 `docs/ARCH.md` 第 3 节，是全项目唯一的数据格式约定；板块 2 起所有产出必须对上它。
 板块全图见第七节，不要在别处维护第二份路线图。
 
+### 板块 2 交接卡（新会话照此执行）
+
+- **目标**：补齐 6 款标定车的空值 + 新建 15 款匹配库
+- **产物**：`data/cars.csv`（仍是 6 行）、`data/cars_library.csv`（15 行）
+- **必做**：5 个风阻、6 个 `source_url`、`seats`（6 款都是 5 座）、zeekr007 功率核对、新建 15 款库
+- **禁止**：往 `cars.csv` 加行；改 `simulate.py` 的公式与标定常数；编造查不到的数据
+- **验收**：`evaluate.py` 数据检查 PASS 且仍是 6 款、14/18 项 ≤15%；新库 15 行必填无空、每行有 `source_url`
+- **数据纪律**：查不到留空，宁缺毋假；每行必须能点开 `source_url` 自证
+
 ---
 
 ## 七、板块划分与协作规则
@@ -104,7 +113,7 @@
 |---|---|---|---|---|---|
 | 0 | 契约 | `docs/ARCH.md` 第 3 节：CarInput / EngineResult / config / MatchResult / URL / CSV / 约束规则；第 4 节变更流程 | 无 | 下游照着写不用问人 | ✅ 已确认 |
 | 1 | 内核 | simulate.py / config_engine.py / evaluate.py / calibrate.py | 0 | 4 个脚本跑通；18 项中 ≥14 项 ≤15% | ✅ 已锁定 |
-| 2 | 数据 | 补 5 个风阻、修 zeekr007、source_url、40 款匹配库 CSV | 0、1 | validate PASS；evaluate 达标项不减少；库 40 行无空字段 | ❌ |
+| 2 | 数据 | `cars.csv` 只补空值（5 个 `cd`、6 个 `source_url`、`seats`）；新建 `cars_library.csv` 15 款；核对 zeekr007 | 0、1 | `cars.csv` 仍 6 行且 14/18 不退化；新库 15 行必填无空、每行有 source_url | ❌ |
 | 3 | 匹配 | `scripts/match.py` + 权重配置 + Top3 差异 JSON | 1、2 | 同一输入可复现；差异是结构化 JSON 而非文案 | ❌ |
 | 4 | 前端·造车台 | index.html + 滑块 + 配置面板 + URL 状态 | 0、1 | 拖滑块数字实时变；刷新恢复；控制台无错 | ❌ |
 | 5 | 前端·可视化 | SVG 车图 + 结果仪表 + 匹配卡片 | 0、3、4 | 卡片按匹配度排序；文案来自 JSON 而非硬编码 | ❌ |
