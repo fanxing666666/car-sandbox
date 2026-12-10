@@ -44,6 +44,7 @@
 
 > **参考实现 vs 交付实现**：物理公式以 `scripts/` 的 Python 版为准（它用 6 款真实车标定过）。
 > 移植到 JS 时只允许"翻译"，不允许"顺手改参数"。两边必须产出第 3 节同一套 JSON 契约。
+> `src/` 目录**当前不存在**，由板块 4/5 创建；本节第 2 行起是目标架构，不是现状。
 
 ## 3. 接口契约
 
@@ -73,7 +74,7 @@
 | `engine_displacement_l` | number | L | 0–6.5 | 0 | ⏳ 已定义未接入 |
 | `cd` | number | — | 0.20–0.45 | 0.22 | ✅ 已接入（引擎内部限幅 0.15–0.60） |
 | `is_ev` | boolean | — | — | true | ✅ 已接入 |
-| `config` | object | — | 见 3.4 | 缺省（≡ `{}`） | ✅ 已接入 |
+| `config` | object | — | 见 3.4 | 缺省（物理上 ≡ `{}`，但不输出 config 块） | ✅ 已接入 |
 
 **约定**
 - ⏳ 的行引擎当前**直接忽略**。前端可以先渲染滑块，但不得假装它影响结果。
@@ -93,6 +94,7 @@
 | `manufacturing_cost_cny` | number | 元 | BOM 估算成本，四舍五入到整数 |
 | `manufacturing_cost_wan` | number | 万元 | 显示用，保留 1 位；`= cny / 10000` |
 | `config` | object \| 缺省 | — | 只有调用方传了 `config` 才出现，见 3.4 |
+| `seats` | number | 座 | ⏳ 待实现：由 `config.seat_layout` 映射 4/5/6/7，默认 5 |
 
 **铁律**
 - 这里**没有售价**。售价由品牌溢价决定，不由成本推导（见 HANDOFF 第三节）。
@@ -113,14 +115,16 @@
 
 **语义**
 - 只写想改的项，未写的用 options.yaml 的 `default` 补齐。
-- 所有 effects 按**相对默认配置**取增量。全默认（或空对象）= 零增量 = 标定基线。
+- 累加型 effects（`weight_delta` / `power_delta` / `cd_delta` / `price_per_kwh` / `price_delta`）
+  按**相对默认配置**取增量；`range_multiplier` 取比值；`config_score` 等是绝对量。
+  全默认（或空对象）= 零增量 = 标定基线。
 - 传入 `config` 时，`EngineResult.config` 追加以下字段（均为增量 / 绝对量，含义见 `config_engine.py` 注释）：
 
 | 字段 | 类型 | 单位 | 说明 |
 |---|---|---|---|
 | `weight_delta_kg` | number | kg | 相对默认的重量增量 |
 | `power_delta_kw` | number | kW | 相对默认的功率增量 |
-| `cd_delta` | number | — | 相对默认的风阻增量（已限幅后的净值） |
+| `cd_delta` | number | — | 相对默认的风阻增量（**未限幅**；引擎实际用值会限幅到 0.15–0.60） |
 | `range_multiplier` | number | — | 相对默认的续航比值 |
 | `battery_price_delta_per_kwh` | number | 元/kWh | 相对默认的电池单价差 |
 | `price_delta_cny` | number | 元 | 配置价差（选装价格），**不计入 BOM 成本** |
@@ -163,6 +167,8 @@
 - `diffs` 按 `|delta_pct|` 从大到小排；`delta = user − car`。
 - 真实车该字段为 `null` 时：`missing: true`，`delta` / `delta_pct` 必须为 `null`，
   且该维度**不参与**距离计算（按剩余维度重新归一化权重）。
+- **非纯电车型**：`is_ev=false` 或 `battery_kwh=0` 时，`battery_kwh` / `range_cltc_km`
+  两个维度不参与匹配（等同 `missing`）。否则燃油车会拿 `0` 去和 800km 比，必然匹配到最便宜的油车。
 - **售价口径（用户语言）**：匹配距离用 `price_cny`（真实车官方指导价），不用成本。
 - **用户车的售价怎么来**：引擎不推导售价，所以用"合理售价带"表达不确定性：
   `band_low = manufacturing_cost_cny`，`band_high = 成本 × 1.55`。
