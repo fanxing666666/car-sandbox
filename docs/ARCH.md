@@ -77,7 +77,8 @@
 
 **约定**
 - ⏳ 的行引擎当前**直接忽略**。前端可以先渲染滑块，但不得假装它影响结果。
-- `is_ev` 的最终来源是配置项 `energy_type`：`bev` / `erev` → true，`ice` → false，`phev` 待定（当前按 true 处理，需在板块 2 前确认）。
+- `is_ev` 由配置项 `energy_type` 映射：`bev` / `erev` → `true`；`ice` / `hev` → `false`；
+  `phev` 暂按 `true`（近似：起步按电驱，质量仍由电池滑块决定），待实测校准。
 - 超出范围的值：前端 clamp 到边界；引擎不负责纠正，只负责算。
 
 ### 3.3 输出：EngineResult
@@ -162,11 +163,20 @@
 - `diffs` 按 `|delta_pct|` 从大到小排；`delta = user − car`。
 - 真实车该字段为 `null` 时：`missing: true`，`delta` / `delta_pct` 必须为 `null`，
   且该维度**不参与**距离计算（按剩余维度重新归一化权重）。
-- **成本口径**：比较 `manufacturing_cost_cny`（模型算两边），不是 `price_cny`。
-  理由见 HANDOFF 第三节：用户造的车没有售价，口径必须一致。
-- 匹配的 8 个维度（暂定，板块 3 可调，但要写回本节）：
-  `length_mm` / `wheelbase_mm` / `height_mm` / `power_kw` /
-  `battery_kwh` / `range_cltc_km` / `manufacturing_cost_cny` / `seats`
+- **售价口径（用户语言）**：匹配距离用 `price_cny`（真实车官方指导价），不用成本。
+- **用户车的售价怎么来**：引擎不推导售价，所以用"合理售价带"表达不确定性：
+  `band_low = manufacturing_cost_cny`，`band_high = 成本 × 1.55`。
+  1.55 = 6 款标定车的实测最大溢价率 52%（区间 7%~52%，见 `evaluate.py` 第四节）向上留 3 个点余量，不是拍脑袋。
+  真实车售价落在带内 → 价格差 = 0；落在带外 → 取到最近边界的距离。
+  这样既不编造单点售价，也不会因为"真实车含品牌溢价"把用户车系统性拉向低价车。
+- **降权**：售价是唯一"模型算不准 + 真实车混入品牌溢价"的维度，
+  权重系数 `PRICE_DIM_WEIGHT_FACTOR = 0.5`（其他维度的一半），归一化后所有权重和仍为 1。
+- **验证用成本（工程语言）**：`evaluate.py` 继续对比 `manufacturing_cost_cny`；
+  成本**不参与**匹配距离，只用于模型精度评估。
+- 售价维度的 `diffs` 项：`user` 为 `null`，另带 `band_low` / `band_high`（元）；
+  `delta_pct` = 超出量 / 真实车售价 × 100，带内为 0。
+- 匹配的 8 个维度：`length_mm` / `wheelbase_mm` / `height_mm` / `power_kw` /
+  `battery_kwh` / `range_cltc_km` / `price_cny` / `seats`
 
 ### 3.6 URL 状态
 

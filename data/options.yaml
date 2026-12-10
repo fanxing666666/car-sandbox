@@ -51,6 +51,21 @@
       requires: []
       conflicts: []
 
+    - id: hev
+      name: 油电混动 HEV
+      icon: icon-energy-hev
+      # effects 为估算值：介于燃油与插混之间。
+      # HEV 无外接充电口，电池仅 1~2kWh，但有发动机 + 电机 + 混动变速机构，
+      # 所以重量高于燃油（+150）、低于插混（+300）；价格高于燃油、低于插混。
+      effects:
+        price_delta: 8000
+        weight_delta: 230
+        cd_delta: 0
+        config_score: 6
+      tags: [不用充电, 省油]
+      requires: []
+      conflicts: []
+
     - id: erev
       name: 增程
       icon: icon-energy-erev
