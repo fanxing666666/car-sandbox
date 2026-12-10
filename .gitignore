@@ -1,0 +1,44 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# === 环境变量 / 密钥 ===
+.env
+.env.local
+*.secret
+
+# === 日志 / 临时 ===
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === 数据（标定过程中的临时文件不要提交） ===
+data/*_calibrated.csv
+data/*.bkp
+
+# === 前端 ===
+node_modules/
+dist/
+.parcel-cache/
+
+# === 系统 ===
+desktop.ini
