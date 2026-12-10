@@ -130,9 +130,9 @@ def main():
             line += f"{'—':>13}"
         print(line)
 
-    # ===== 第三部分：仿真误差（6 款车全部） =====
+    # ===== 第三部分：仿真误差（物理量） =====
     print("\n" + "=" * 72)
-    print("三、仿真误差（质量/破百全车型，续航与售价仅纯电）")
+    print("三、仿真误差（物理量，售价不参与）")
     print("=" * 72)
     print(f"{'车型':<12}{'指标':<10}{'仿真':>10}{'官方':>10}{'误差':>10}")
     print("-" * 72)
@@ -145,11 +145,24 @@ def main():
         }
         if is_ev:
             official["CLTC续航"] = (res["range_cltc_km"], float(r["range_cltc_km"]))
-            official["售价(万)"] = (res["suggested_price_wan"], float(r["price_cny"]) / 10000)
         for name, (sim_v, off_v) in official.items():
             err = (sim_v - off_v) / off_v * 100
             print(f"{r['id']:<12}{name:<10}{sim_v:>10.1f}{off_v:>10.0f}{err:>9.1f}%")
         print("-" * 72)
+
+    # ===== 第四部分：成本估算与品牌溢价（仅展示，不计算误差） =====
+    print("\n" + "=" * 72)
+    print("四、制造成本估算 vs 真实指导价（信息展示，成本无官方真值）")
+    print("=" * 72)
+    print(f"{'车型':<12}{'成本(万)':>10}{'指导价(万)':>12}{'溢价(万)':>10}{'溢价率':>10}")
+    for r in rows:
+        is_ev = bool(r["battery_kwh"].strip())
+        res = eval_row(r, is_ev=is_ev)
+        cost_wan = res["manufacturing_cost_wan"]
+        price_wan = float(r["price_cny"]) / 10000
+        premium = price_wan - cost_wan
+        ratio = premium / price_wan * 100
+        print(f"{r['id']:<12}{cost_wan:>10.1f}{price_wan:>12.1f}{premium:>10.1f}{ratio:>9.0f}%")
 
 
 if __name__ == "__main__":

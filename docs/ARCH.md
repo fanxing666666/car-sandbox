@@ -33,7 +33,7 @@
 
 | 模块 | 目录 | 语言 | 职责 |
 |------|------|------|------|
-| 仿真引擎 | `src/engine/` | JS | 参数 → 性能 / 成本 / 售价 |
+| 仿真引擎 | `src/engine/` | JS | 参数 → 性能 / 成本 |
 | 约束规则 | `src/rules/` | JS | 互斥 / 依赖 / 预算 解释器 |
 | 匹配引擎 | `src/match/` | JS | 加权欧氏距离 → Top3 |
 | 状态管理 | `src/state/` | JS | URL 编解码 |
@@ -73,8 +73,7 @@ interface EngineResult {
   acceleration_0_100s: number; // 破百时间
   range_km: number;           // 续航
   consumption_kwh_per_100km: number; // 能耗
-  manufacturing_cost_cny: number;    // 制造成本（内部用）
-  suggested_price_cny: number;       // 建议售价
+  manufacturing_cost_cny: number;    // 制造成本（BOM 估算，唯一的价格类输出）
   legal: boolean;             // 是否合法（不违反约束规则）
   notes: string[];            // 解释性文字（溯源用）
 }

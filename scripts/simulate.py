@@ -2,9 +2,8 @@
 car-sandbox Python 物理引擎原型 simulate.py
 产品定义 SPEC v2.1 §10 计算模型
 
-职责：把 11 个滑块参数 → 派生出整备质量、破百加速、CLTC 续航、建议售价
-注意：本脚本是 P0 原型，先用拍脑袋的常数跑通公式，
-      后续用 15 款真实车标定替换。
+职责：把 11 个滑块参数 → 派生出整备质量、破百加速、CLTC 续航、制造成本
+注意：售价由品牌溢价/渠道/定价策略决定，不由成本推导，因此本引擎只输出成本。
 
 运行：python scripts/simulate.py
 """
@@ -57,9 +56,9 @@ CONSTANTS = {
     # 电池可用率
     "usable_battery_ratio": 0.95,   # —    可用电量 / 标称容量（留5%缓冲）
 
-    # 成本模型
-    # 第一版标定：3 款纯电车，误差 11.3%
-    "gross_margin": 1.071,      # —      建议售价 = 制造成本 × 此系数（拟合值）
+    # 成本模型（BOM 估算，不是售价）
+    # 假设：钢/铝混合车身 35 元/kg、电池包 500 元/kWh、电机 120 元/kW
+    # 注意：这些是行业口径假设，无官方真值可校验，页面必须标注"估算"
     "base_body_cost_per_kg": 35, # 元/kg  车身材料成本
     "battery_cost_per_kwh": 500, # 元/kWh 电池成本（LFP平均）
     "motor_cost_per_kw": 120,   # 元/kW  电机成本
@@ -216,18 +215,15 @@ def manufacturing_cost(curb_mass_kg: float, battery_kwh: float,
 
     简化模型：车身 + 电池 + 电机 + 固定成本
     真实整车成本还包括智驾、座舱、底盘等，原型先聚焦三大件
+
+    注意：这是 BOM 估算，不是售价。售价由品牌溢价与定价策略决定，
+    与成本无稳定关系，因此不在此推导。
     """
     c = CONSTANTS
     body_cost = curb_mass_kg * c["base_body_cost_per_kg"]
     battery_cost = battery_kwh * c["battery_cost_per_kwh"]
     motor_cost = motor_power_kw * c["motor_cost_per_kw"]
     return body_cost + battery_cost + motor_cost + c["fixed_cost"]
-
-
-def suggested_price(manu_cost: float) -> float:
-    """建议售价 = 制造成本 × 毛利率（SPEC §10.5）"""
-    c = CONSTANTS
-    return round(manu_cost * c["gross_margin"] / 10000, 1)  # 万元
 
 
 def simulate(
@@ -267,7 +263,6 @@ def simulate(
         rng = 0.0
 
     cost = manufacturing_cost(curb_mass, battery_kwh, motor_power_kw)
-    price = suggested_price(cost)
 
     return {
         "curb_weight_kg": round(curb_mass, 0),
@@ -276,7 +271,7 @@ def simulate(
         "consumption_kwh_per_100km": cons,
         "range_cltc_km": rng,
         "manufacturing_cost_cny": round(cost, 0),
-        "suggested_price_wan": price,
+        "manufacturing_cost_wan": round(cost / 10000, 1),
     }
 
 
@@ -286,40 +281,40 @@ if __name__ == "__main__":
     print("car-sandbox Python 物理引擎原型")
     print("=" * 60)
 
-    # 用一组特斯拉 Model 3 风格的参数跑
-    # 官方参考：车长4720 宽1848 高1442 电池78 功率208 风阻0.215
-    # 官方破百5.8s CLTC续航675km 售价24.59万
+    # 用标定集里的 Model 3 参数跑（官方值来自 data/cars.csv）
     test_input = {
         "length_mm": 4720,
         "width_mm": 1848,
         "height_mm": 1442,
-        "battery_kwh": 78.0,
-        "motor_power_kw": 208.0,
-        "cd": 0.215,
+        "battery_kwh": 78.4,
+        "motor_power_kw": 225.0,
+        "cd": 0.22,
     }
+    official = {"破百": 5.2, "续航": 830.0, "售价": 25.95}
 
-    print(f"\n输入参数（近似特斯拉 Model 3 后驱版）：")
+    print(f"\n输入参数（特斯拉 Model 3 2027款 长续航后驱）：")
     for k, v in test_input.items():
         print(f"  {k:20s} = {v}")
 
     result = simulate(**test_input)
 
     print(f"\n仿真结果：")
-    print(f"  整备质量              = {result['curb_weight_kg']} kg  (官方: ~1760)")
+    print(f"  整备质量              = {result['curb_weight_kg']:.0f} kg  (官方: 1760)")
     print(f"  迎风面积              = {result['frontal_area_m2']} m²")
-    print(f"  破百加速              = {result['acceleration_0_100s']} s  (官方: 5.8)")
+    print(f"  破百加速              = {result['acceleration_0_100s']} s  (官方: 5.2)")
     print(f"  CLTC 能耗             = {result['consumption_kwh_per_100km']} kWh/100km")
-    print(f"  CLTC 续航             = {result['range_cltc_km']} km  (官方: ~675)")
-    print(f"  制造成本              = {result['manufacturing_cost_cny']} 元")
-    print(f"  建议售价              = {result['suggested_price_wan']} 万元  (官方: 24.59)")
+    print(f"  CLTC 续航             = {result['range_cltc_km']:.0f} km  (官方: 830)")
+    print(f"  制造成本(BOM估算)     = {result['manufacturing_cost_wan']} 万元")
+    print(f"  官方指导价(真实数据)  = {official['售价']} 万元")
+    premium = official["售价"] - result["manufacturing_cost_wan"]
+    print(f"  品牌溢价空间          = {premium:.1f} 万元（售价 − 成本，非模型输出）")
 
-    # 误差分析（给调试用）
-    print(f"\n误差分析 vs 官方值（仅供参考，常数需标定）：")
+    # 误差分析：只对比有官方真值的物理量
+    print(f"\n误差分析 vs 官方值：")
     errors = {
-        "破百": (result["acceleration_0_100s"] - 5.8) / 5.8 * 100,
-        "续航": (result["range_cltc_km"] - 675) / 675 * 100,
-        "售价": (result["suggested_price_wan"] - 24.59) / 24.59 * 100,
+        "破百": (result["acceleration_0_100s"] - official["破百"]) / official["破百"] * 100,
+        "续航": (result["range_cltc_km"] - official["续航"]) / official["续航"] * 100,
     }
     for name, err_pct in errors.items():
-        flag = "⚠️  偏大" if err_pct > 5 else ("✅ 合理" if abs(err_pct) < 15 else "⚠️  偏小")
+        flag = "✅ 合理" if abs(err_pct) < 15 else "⚠️  超 15%"
         print(f"  {name}: {err_pct:+.1f}%  {flag}")

@@ -6,8 +6,9 @@
    6 款车 6 个方程，最小二乘解 4 个未知数
 2. 能耗：CLTC 隐含能耗 = 电池容量 / 续航 × 100
    稳态能耗模型 × k = 隐含能耗，最小二乘解 k（工况系数）
-3. 售价：price = margin × (车身成本 + 电池成本 + 电机成本 + fixed)
-   仅用纯电车解 margin 和 fixed（燃油车缺发动机成本模型）
+3. 破百：等效起步加速度 launch_g，纯电/燃油分开拟合
+
+注：不拟合售价。售价由品牌溢价与定价策略决定，与成本无稳定关系。
 
 用法：python scripts/calibrate.py
 输出：拟合出的常数，手工写回 simulate.py 的 CONSTANTS
@@ -83,31 +84,6 @@ def fit_mass_constrained(rows: list[dict],
     pred, actual = np.array(pred), np.array(actual)
     mape = float(np.mean(np.abs(pred - actual) / actual) * 100)
     return np.array([a, b, c_coef, d]), mape
-
-
-def fit_price_constrained(evs: list[dict],
-                          fixed_cost: float = 80000.0) -> tuple[float, float]:
-    """
-    受约束拟合：固定成本按行业经验锁死，只拟合毛利率。
-    price = margin × (可变成本 + fixed)
-    """
-    c = CONSTANTS
-    ratios = []
-    for r in evs:
-        mass = float(r["curb_weight_kg"])
-        battery = float(r["battery_kwh"])
-        power = float(r["power_kw"])
-        variable_cost = (mass * c["base_body_cost_per_kg"]
-                         + battery * c["battery_cost_per_kwh"]
-                         + power * c["motor_cost_per_kw"])
-        ratios.append(float(r["price_cny"]) / (variable_cost + fixed_cost))
-
-    margin = float(np.mean(ratios))
-
-    errors = []
-    for r, ratio in zip(evs, ratios):
-        errors.append(abs(ratio - margin) / margin * 100)
-    return margin, float(np.mean(errors))
 
 
 def fit_launch_g(rows: list[dict], is_ev: bool) -> tuple[float, float]:
@@ -190,30 +166,6 @@ def fit_cycle_factor(evs: list[dict]) -> tuple[float, float]:
     return k, mape
 
 
-def fit_price(evs: list[dict]) -> tuple[float, float, float]:
-    """仅用纯电车拟合 毛利率 margin 和 固定成本 fixed"""
-    c = CONSTANTS
-    A, y = [], []
-    for r in evs:
-        mass = float(r["curb_weight_kg"])
-        battery = float(r["battery_kwh"])
-        power = float(r["power_kw"])
-        variable_cost = (mass * c["base_body_cost_per_kg"]
-                         + battery * c["battery_cost_per_kwh"]
-                         + power * c["motor_cost_per_kw"])
-        A.append([variable_cost, 1.0])
-        y.append(float(r["price_cny"]))
-
-    # price = margin·variable + margin·fixed  =>  未知量 (margin, margin·fixed)
-    coef, *_ = np.linalg.lstsq(np.array(A), np.array(y), rcond=None)
-    margin = float(coef[0])
-    fixed = float(coef[1] / margin) if margin else 0.0
-
-    pred = np.array(A) @ coef
-    mape = float(np.mean(np.abs(pred - np.array(y)) / np.array(y)) * 100)
-    return margin, fixed, mape
-
-
 def main():
     rows, evs = load_evs_and_all()
     print(f"标定集：{len(rows)} 款车（其中纯电 {len(evs)} 款）\n")
@@ -243,21 +195,7 @@ def main():
     print(f"  → 平均绝对误差 {k_mape:.1f}%")
 
     print("\n" + "=" * 60)
-    print("三、售价模型拟合（用 3 款纯电车）")
-    print("=" * 60)
-    margin, fixed, p_mape = fit_price(evs)
-    print("[全放开] —— 对照用，负毛利不可用")
-    print(f"  margin={margin:.3f}  fixed={fixed:.0f}  → 误差 {p_mape:.1f}%")
-
-    print("\n[受约束：锁 fixed_cost=80000 元，只拟合毛利率]")
-    margin, p_mape = fit_price_constrained(evs)
-    fixed = 80000.0
-    print(f"  gross_margin = {margin:.3f}")
-    print(f"  fixed_cost   = 80000 元（锁定）")
-    print(f"  → 平均绝对误差 {p_mape:.1f}%")
-
-    print("\n" + "=" * 60)
-    print("四、破百加速 —— 等效起步加速度拟合")
+    print("三、破百加速 —— 等效起步加速度拟合")
     print("=" * 60)
     ice = [r for r in rows if not r["battery_kwh"].strip()]
     g_ev, e_ev = fit_launch_g(evs, is_ev=True)
@@ -273,8 +211,6 @@ def main():
     print(f'  "mass_c": {cc:.3f},')
     print(f'  "mass_d": {d:.1f},')
     print(f'  "cltc_drive_cycle_factor": {k:.3f},')
-    print(f'  "gross_margin": {margin:.3f},')
-    print(f'  "fixed_cost": {fixed:.0f},')
     print(f'  "equivalent_launch_g": {g_ev:.3f},')
     print(f'  "equivalent_launch_g_ice": {g_ice:.3f},')
 
