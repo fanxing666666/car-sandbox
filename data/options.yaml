@@ -517,8 +517,7 @@
     - id: comfort
       name: 舒适
       icon: icon-tuning-comf
-      effects: {}
-      config_score: 3
+      effects: {config_score: 3}
       tags: [软, 过坎不颠]
       requires: []
       conflicts: []
@@ -526,8 +525,7 @@
     - id: balanced
       name: 均衡
       icon: icon-tuning-bal
-      effects: {}
-      config_score: 3
+      effects: {config_score: 3}
       tags: [中性, 不偏不倚]
       requires: []
       conflicts: []
@@ -535,8 +533,7 @@
     - id: sport
       name: 运动
       icon: icon-tuning-sport
-      effects: {}
-      config_score: 3
+      effects: {config_score: 3}
       tags: [硬, 侧向支撑强]
       requires: []
       conflicts: []

@@ -209,7 +209,8 @@ def range_cltc(battery_kwh: float, consumption_per_100km_val: float) -> float:
 
 
 def manufacturing_cost(curb_mass_kg: float, battery_kwh: float,
-                        motor_power_kw: float) -> float:
+                        motor_power_kw: float,
+                        battery_price_delta: float = 0.0) -> float:
     """
     制造成本估算（SPEC §10.5）
 
@@ -218,10 +219,15 @@ def manufacturing_cost(curb_mass_kg: float, battery_kwh: float,
 
     注意：这是 BOM 估算，不是售价。售价由品牌溢价与定价策略决定，
     与成本无稳定关系，因此不在此推导。
+
+    battery_price_delta：电池单价增量（元/kWh），来自配置项
+    （如三元锂 NCM 比默认磷酸铁锂 LFP 更贵）。是"相对默认配置"的差值，
+    所以默认配置下为 0，不会改变既有的成本结果。
     """
     c = CONSTANTS
     body_cost = curb_mass_kg * c["base_body_cost_per_kg"]
-    battery_cost = battery_kwh * c["battery_cost_per_kwh"]
+    battery_unit_price = c["battery_cost_per_kwh"] + battery_price_delta
+    battery_cost = battery_kwh * battery_unit_price
     motor_cost = motor_power_kw * c["motor_cost_per_kw"]
     return body_cost + battery_cost + motor_cost + c["fixed_cost"]
 
@@ -234,37 +240,67 @@ def simulate(
     motor_power_kw: float = 200.0,
     cd: float = 0.22,
     is_ev: bool = True,
+    config: dict | None = None,
 ) -> dict:
     """
-    仿真主函数：输入 11 个滑块参数的一个子集，输出全部派生量
+    仿真主函数：输入 11 个滑块参数 + 配置选择，输出全部派生量
 
-    当前只接了最核心的 7 个（先跑通公式），后续补：
+    当前只接了最核心的 7 个尺寸/动力参数（先跑通公式），后续补：
     - 轴距、离地间隙、溜背角、轮径（影响车身尺寸和车重）
     - 发动机排量（燃油/混动）
-    - 配置 effects（从 options.yaml 读）
 
     is_ev=False 时按燃油车处理：无电池能耗，破百用燃油起步系数
+
+    config：配置选择，格式 {配置项 id: 选项 id}，如 {"motor_layout": "dual_awd"}。
+    - 不传或传 None → 完全按标定基线计算，effects 不参与（evaluate/calibrate 走这条路）
+    - 传入 dict（哪怕是空 dict）→ 用 options.yaml 的默认值补齐后，
+      把"相对默认配置"的增量叠加到质量/功率/风阻/续航/电池单价上。
+      空 dict 等价于"全默认配置"，增量全为 0，结果与不传 config 的物理量一致。
     """
     c = CONSTANTS
-    # 派生动量
-    curb_mass = base_mass(length_mm, width_mm, height_mm, battery_kwh, motor_power_kw)
+
+    # ===== 第一步：把配置 effects 折算成增量（没有配置时全为 0）=====
+    cfg = None
+    if config is not None:
+        # 延迟导入：evaluate.py / calibrate.py 不传 config 时不依赖 pyyaml
+        from config_engine import config_effects
+        cfg = config_effects(config)
+        if cfg["errors"]:
+            raise ValueError("配置非法：" + "；".join(cfg["errors"]))
+
+    weight_delta = cfg["weight_delta"] if cfg else 0.0
+    power_delta = cfg["power_delta"] if cfg else 0.0
+    cd_delta = cfg["cd_delta"] if cfg else 0.0
+    range_multiplier = cfg["range_multiplier"] if cfg else 1.0
+    battery_price_delta = cfg["battery_price_delta"] if cfg else 0.0
+
+    # 配置改的是"电机/发动机功率"，所以叠加在输入功率上
+    power_kw = motor_power_kw + power_delta
+    # 风阻系数限幅到物理合理区间：0.15（极低风阻概念车）~ 0.60（方盒子越野车）
+    cd_eff = min(max(cd + cd_delta, 0.15), 0.60)
+
+    # ===== 第二步：派生物理量 =====
+    # 整备质量 = 标定模型的基线质量 + 配置带来的重量增减
+    curb_mass = base_mass(length_mm, width_mm, height_mm,
+                          battery_kwh, power_kw) + weight_delta
     area = frontal_area(width_mm, height_mm)
 
     if is_ev:
-        acc = acceleration_0_100(motor_power_kw, curb_mass, cd, area)
-        cons = consumption_per_100km(cd, area, curb_mass)
-        rng = range_cltc(battery_kwh, cons)
+        acc = acceleration_0_100(power_kw, curb_mass, cd_eff, area)
+        cons = consumption_per_100km(cd_eff, area, curb_mass)
+        # 续航乘数：电池化学体系差异（如 LFP 比 NCM 略短），相对默认配置
+        rng = round(range_cltc(battery_kwh, cons) * range_multiplier, 0)
     else:
         # 燃油车：发动机功率经变速箱到车轮，效率按传动效率算
-        acc = acceleration_0_100(motor_power_kw, curb_mass, cd, area,
+        acc = acceleration_0_100(power_kw, curb_mass, cd_eff, area,
                                  launch_g=c["equivalent_launch_g_ice"],
                                  eta=c["eta_transmission"])
         cons = 0.0
         rng = 0.0
 
-    cost = manufacturing_cost(curb_mass, battery_kwh, motor_power_kw)
+    cost = manufacturing_cost(curb_mass, battery_kwh, power_kw, battery_price_delta)
 
-    return {
+    result = {
         "curb_weight_kg": round(curb_mass, 0),
         "frontal_area_m2": round(area, 2),
         "acceleration_0_100s": acc,
@@ -273,6 +309,20 @@ def simulate(
         "manufacturing_cost_cny": round(cost, 0),
         "manufacturing_cost_wan": round(cost / 10000, 1),
     }
+
+    # 有配置时，把增量与校验信息一并返回，方便前端解释"差在哪"
+    if cfg is not None:
+        result["config"] = {
+            "weight_delta_kg": cfg["weight_delta"],
+            "power_delta_kw": cfg["power_delta"],
+            "cd_delta": cfg["cd_delta"],
+            "range_multiplier": cfg["range_multiplier"],
+            "battery_price_delta_per_kwh": cfg["battery_price_delta"],
+            # 配置价差：选装价格合计（相对默认配置），只展示，不计入 BOM 成本
+            "price_delta_cny": cfg["price_delta"],
+            "config_score": cfg["config_score"],
+        }
+    return result
 
 
 # ============ 调试入口 ============
@@ -318,3 +368,69 @@ if __name__ == "__main__":
     for name, err_pct in errors.items():
         flag = "✅ 合理" if abs(err_pct) < 15 else "⚠️  超 15%"
         print(f"  {name}: {err_pct:+.1f}%  {flag}")
+
+    # ===== 配置 effects 演示 =====
+    # 同一个车身尺寸，只改配置，看数字往哪个方向动
+    print("\n" + "=" * 60)
+    print("配置 effects 演示（同一台车，换配置）")
+    print("=" * 60)
+
+    # 经济取向：前驱 + 扭力梁 + 织物座椅 + 经济电池品牌
+    eco_config = {
+        "drivetrain": "fwd",
+        "rear_suspension": "torsion",
+        "wheel_style": "w1",
+        "seat_material": "fabric",
+        "battery_brand": "byd",
+    }
+    # 性能取向：双电机四驱 + 空气悬架 + 大轮毂 + 高性能电池 + 全套智驾/音响
+    perf_config = {
+        "motor_layout": "dual_awd",
+        "drivetrain": "awd",
+        "elastic_element": "air",
+        "damper": "cdc",
+        "wheel_style": "w4",
+        "spoiler_kit": "has_kit",
+        "battery_chemistry": "ncm",
+        "lidar_count": "one",
+        "adas_level": "city_noa",
+        "adas_solution": "huawei_qiankun",
+        "seat_material": "nappa",
+        "seat_function": "massage",
+        "audio_brand": "burmester",
+        "speaker_count": "sp20",
+        "paint": "matte",
+    }
+
+    # 自检：空配置（全默认）的物理量必须与不传配置完全一致
+    base_r = simulate(**test_input)
+    default_r = simulate(**test_input, config={})
+    assert base_r["curb_weight_kg"] == default_r["curb_weight_kg"], "空配置污染了质量"
+    assert base_r["acceleration_0_100s"] == default_r["acceleration_0_100s"], "空配置污染了破百"
+    assert base_r["range_cltc_km"] == default_r["range_cltc_km"], "空配置污染了续航"
+    print("✅ 自检：空配置（全默认）与标定基线完全一致")
+
+    # 第一行用"空配置=全默认"，这样配置价差/丰富度也有值可对比；
+    # 上面已断言它与不传 config 的物理量完全一致
+    runs = [("出厂（全默认）", default_r), ("经济取向", simulate(**test_input, config=eco_config)),
+            ("性能取向", simulate(**test_input, config=perf_config))]
+
+    header = f"{'配置':<12}{'整备质量':>10}{'破百':>8}{'续航':>8}{'成本':>8}{'配置价差':>10}{'丰富度':>8}"
+    print("\n" + header)
+    print("-" * len(header) * 2)
+    for label, r in runs:
+        cfg = r.get("config", {})
+        price_delta = cfg.get("price_delta_cny", 0) / 10000
+        score = cfg.get("config_score", 0)
+        print(f"{label:<12}{r['curb_weight_kg']:>9.0f}kg"
+              f"{r['acceleration_0_100s']:>7.2f}s"
+              f"{r['range_cltc_km']:>7.0f}km"
+              f"{r['manufacturing_cost_wan']:>7.1f}万"
+              f"{price_delta:>+9.1f}万"
+              f"{score:>8.0f}")
+
+    print("\n说明：")
+    print("  · 整备质量/破百/续航/成本 均为引擎计算值，口径见 docs/SPEC.md §10")
+    print("  · 配置价差是选装价格合计（相对默认配置），只展示，不计入 BOM 成本")
+    print("  · 丰富度是 effects.config_score 累加，仅用于展示配置档次")
+    print(f"\n性能取向的增量明细：{runs[2][1]['config']}")
