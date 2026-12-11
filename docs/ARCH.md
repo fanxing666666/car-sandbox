@@ -215,7 +215,7 @@
 
 含官方整备质量 / 破百 / 续航真值，是 `calibrate.py` 拟合常数的**唯一输入**，也是 `evaluate.py` 的误差基准。
 
-列：`id, name, brand, year, length_mm, width_mm, height_mm, wheelbase_mm, curb_weight_kg, power_kw, accel_0_100_s, battery_kwh, range_cltc_km, price_cny, cd, source_url, note`
+列：`id, name, brand, year, length_mm, width_mm, height_mm, wheelbase_mm, curb_weight_kg, power_kw, accel_0_100_s, battery_kwh, range_cltc_km, price_cny, seats, cd, source_url, note`
 
 **铁律**
 - **只许补空值**（5 个 `cd`、6 个 `source_url`、`seats`），**不许新增行、不许改已有数值**。

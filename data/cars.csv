@@ -1,7 +1,7 @@
-id,name,brand,year,length_mm,width_mm,height_mm,wheelbase_mm,curb_weight_kg,power_kw,accel_0_100_s,battery_kwh,range_cltc_km,price_cny,cd,source_url,note
-model3,特斯拉 Model 3 2027款 长续航后轮驱动版,特斯拉,2027,4720,1848,1442,2875,1760,225,5.2,78.4,830,259500,0.22,,78.4kWh三元锂/LG;source_url待补
-su7pro,小米SU7 2026款 后驱Pro版,小米,2026,4997,1963,1445,3000,2180,235,5.7,96.3,902,249900,,,96.3kWh磷酸铁锂;cd未查到;source_url待补
-zeekr007,ZEEKR 007 2026款 长续航后驱Max版 103kWh,极氪,2026,4858,1900,1450,2925,2160,370,4.6,103,905,223900,,,103kWh三元锂/麒麟;cd未查到;source_url待补
-bmw330i,宝马3系 2026款 330i M运动曜夜套装,宝马,2026,4728,1827,1452,2851,1608,200,6.3,,,298000,,,汽油2.0T;最大净功率180kW;battery/CLTC不适用;cd、source_url待补
-a4l40,奥迪A4L 2026款 200万辆悦享版 40 TFSI 时尚动感型,奥迪,2026,4858,1847,1439,2908,1640,140,8.3,,,289800,,,汽油2.0T;battery/CLTC不适用;cd、source_url待补
-c200l,奔驰C级 2026款 C 200 L 运动轿车,奔驰,2026,4882,1820,1461,2954,1740,125,9.2,,,304600,,,48V轻混;功率取发动机125kW;battery/CLTC不适用;cd、source_url待补
+id,name,brand,year,length_mm,width_mm,height_mm,wheelbase_mm,curb_weight_kg,power_kw,accel_0_100_s,battery_kwh,range_cltc_km,price_cny,seats,cd,source_url,note
+model3,特斯拉 Model 3 2027款 长续航后轮驱动版,特斯拉,2027,4720,1848,1442,2875,1760,225,5.2,78.4,830,259500,5,0.22,https://www.dongchedi.com/auto/params-carIds-x-3762,78.4kWh三元锂/LG
+su7pro,小米SU7 2026款 后驱Pro版,小米,2026,4997,1963,1445,3000,2180,235,5.7,96.3,902,249900,5,0.195,https://www.dongchedi.com/auto/params-carIds-x-6187,96.3kWh磷酸铁锂
+zeekr007,ZEEKR 007 2026款 长续航后驱Max版 103kWh,极氪,2026,4858,1900,1450,2925,2160,370,4.6,103,905,223900,5,0.20,https://www.dongchedi.com/auto/params-carIds-x-9128,103kWh三元锂/麒麟;370kW为后驱版官方值
+bmw330i,宝马3系 2026款 330i M运动曜夜套装,宝马,2026,4728,1827,1452,2851,1608,200,6.3,,,298000,5,0.23,https://www.dongchedi.com/auto/params-carIds-x-145,汽油2.0T;最大净功率180kW;battery/CLTC不适用
+a4l40,奥迪A4L 2026款 200万辆悦享版 40 TFSI 时尚动感型,奥迪,2026,4858,1847,1439,2908,1640,140,8.3,,,289800,5,0.30,https://www.dongchedi.com/auto/params-carIds-x-96,汽油2.0T;指导价28.98万(询底价19.30万);battery/CLTC不适用
+c200l,奔驰C级 2026款 C 200 L 运动轿车,奔驰,2026,4882,1820,1461,2954,1740,125,9.2,,,304600,5,0.25,https://www.dongchedi.com/auto/params-carIds-x-212,48V轻混;功率取发动机125kW;指导价30.46万;battery/CLTC不适用

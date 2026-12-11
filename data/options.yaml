@@ -720,21 +720,21 @@
     - id: s128
       name: 12.8 寸
       icon: icon-screen-128
-      effects: {price_delta: 0, weight_delta: 0.5, config_score: 3}
+      effects: {price_delta: 0, config_score: 3}
       tags: [够用, 成本低]
       requires: []
       conflicts: []
     - id: s156
       name: 15.6 寸
       icon: icon-screen-156
-      effects: {price_delta: 2000, weight_delta: 0.8, config_score: 6}
+      effects: {price_delta: 2000, config_score: 6}
       tags: [主流尺寸]
       requires: []
       conflicts: []
     - id: s172
       name: 17.2 寸
       icon: icon-screen-172
-      effects: {price_delta: 4000, weight_delta: 1.2, config_score: 10}
+      effects: {price_delta: 4000, config_score: 10}
       tags: [大屏党, 影院感]
       requires: []
       conflicts: []
@@ -755,7 +755,7 @@
     - id: has_rear
       name: 有
       icon: icon-rear-screen
-      effects: {price_delta: 6000, weight_delta: 1.5, config_score: 8}
+      effects: {price_delta: 6000, config_score: 8}
       tags: [后排娱乐]
       requires: []
       conflicts: []
@@ -776,7 +776,7 @@
     - id: compressor
       name: 压缩机式
       icon: icon-fridge
-      effects: {price_delta: 3000, weight_delta: 8, config_score: 6}
+      effects: {price_delta: 3000, config_score: 6}
       tags: [可结冰, 夏天神器]
       requires: []
       conflicts: []
@@ -797,14 +797,14 @@
     - id: whud
       name: W-HUD
       icon: icon-hud-w
-      effects: {price_delta: 2500, weight_delta: 1, config_score: 5}
+      effects: {price_delta: 2500, config_score: 5}
       tags: [风挡投影]
       requires: []
       conflicts: []
     - id: arhud
       name: AR-HUD
       icon: icon-hud-ar
-      effects: {price_delta: 8000, weight_delta: 2, config_score: 12}
+      effects: {price_delta: 8000, config_score: 12}
       tags: [增强现实, 更炫]
       requires: []
       conflicts: []
@@ -825,7 +825,7 @@
     - id: has_roof
       name: 有
       icon: icon-roof
-      effects: {price_delta: 4000, weight_delta: 5, config_score: 8}
+      effects: {price_delta: 4000, config_score: 8}
       tags: [采光好, 显高档]
       requires: []
       conflicts: []
@@ -846,7 +846,7 @@
     - id: l64
       name: 64 色
       icon: icon-light-64
-      effects: {price_delta: 1500, weight_delta: 0.3, config_score: 5}
+      effects: {price_delta: 1500, config_score: 5}
       tags: [车内更温馨]
       requires: []
       conflicts: []
@@ -860,7 +860,7 @@
     - id: has
       name: 有
       icon: icon-door-soft
-      effects: {price_delta: 3500, weight_delta: 2, config_score: 6}
+      effects: {price_delta: 3500, config_score: 6}
       tags: [高级感, 不夹手]
       requires: []
       conflicts: []
@@ -883,21 +883,21 @@
     - id: fabric
       name: 织物
       icon: icon-seat-fab
-      effects: {price_delta: 0, weight_delta: -3, config_score: 0}
+      effects: {price_delta: 0, config_score: 0}
       tags: [透气, 便宜]
       requires: []
       conflicts: []
     - id: faux
       name: 仿皮
       icon: icon-seat-faux
-      effects: {price_delta: 2000, weight_delta: 0, config_score: 4}
+      effects: {price_delta: 2000, config_score: 4}
       tags: [好打理]
       requires: []
       conflicts: []
     - id: nappa
       name: Nappa 真皮
       icon: icon-seat-nappa
-      effects: {price_delta: 12000, weight_delta: 3, config_score: 15}
+      effects: {price_delta: 12000, config_score: 15}
       tags: [顶级手感, 豪华]
       requires: []
       conflicts: []
@@ -953,7 +953,7 @@
     - id: has_zg
       name: 有
       icon: icon-zg
-      effects: {price_delta: 7000, weight_delta: 10, config_score: 10}
+      effects: {price_delta: 7000, config_score: 10}
       tags: [躺平休息]
       requires: []
       conflicts: []
@@ -1248,7 +1248,7 @@
     - id: has_extras
       name: 全有
       icon: icon-extras
-      effects: {price_delta: 4000, weight_delta: 1, config_score: 8}
+      effects: {price_delta: 4000, config_score: 8}
       tags: [便利性]
       requires: []
       conflicts: []
