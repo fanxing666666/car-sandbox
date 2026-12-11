@@ -78,13 +78,16 @@
 | `wheel_diameter_in` | number | in | 16–22 | 18 | ⏳ 已定义未接入 |
 | `battery_kwh` | number | kWh | 0–130 | 75 | ✅ 已接入 |
 | `motor_power_kw` | number | kW | 0–1200 | 200 | ✅ 已接入 |
-| `engine_displacement_l` | number | L | 0–6.5 | 0 | ⏳ 已定义未接入 |
+| `engine_displacement_l` | number | L | 0–6.5 | 0 | ✅ 已接入（仅 `is_ev=false`：排量 → 整备质量 + 发动机 BOM） |
 | `cd` | number | — | 0.20–0.45 | 0.22 | ✅ 已接入（引擎内部限幅 0.15–0.60） |
 | `is_ev` | boolean | — | — | true | ✅ 已接入 |
 | `config` | object | — | 见 3.4 | 缺省（物理上 ≡ `{}`，但不输出 config 块） | ✅ 已接入 |
 
 **约定**
 - ⏳ 的行引擎当前**直接忽略**。前端可以先渲染滑块，但不得假装它影响结果。
+- `engine_displacement_l` 只走**质量**与**成本**两条通道：功率仍由 `motor_power_kw` 声明，
+  不按升功率反推（否则与功率滑块重复计算）。排量 0 = 未声明，结果与接入前逐位一致，
+  标定基线不受影响。
 - `is_ev` 由配置项 `energy_type` 映射：`bev` / `erev` → `true`；`ice` / `hev` → `false`；
   `phev` 暂按 `true`（近似：起步按电驱，质量仍由电池滑块决定），待实测校准。
 - 超出范围的值：前端 clamp 到边界；引擎不负责纠正，只负责算。

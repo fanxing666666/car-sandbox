@@ -80,8 +80,8 @@ export const SLIDERS = [
   },
   {
     key: 'engine_displacement_l', url: 'disp', label: '发动机排量', unit: 'L',
-    min: 0, max: 6.5, step: 0.1, wired: false,
-    hint: '2.0 L 是税的分水岭，5.0 L 以上顶格',
+    min: 0, max: 6.5, step: 0.1, wired: true,
+    hint: '只对燃油 / HEV 生效：排量进整备质量与发动机成本，功率仍由你声明',
   },
   {
     key: 'cd', url: 'cd', label: '风阻系数', unit: '',

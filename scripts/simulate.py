@@ -46,6 +46,11 @@ CONSTANTS = {
     "mass_c": 0.8,              # kg/kW   电机+控制器（锁定，行业 0.6~1.0）
     "mass_d": 1090.8,           # kg      固定质量（拟合值：座椅/内饰/玻璃/线束等）
 
+    # 发动机（只在 is_ev=False 时计；纯电没有发动机，增程/插混按 is_ev 口径归到纯电侧）
+    # 2.0 L 四缸整机含缸体、缸盖、曲轴、进排气歧管约 130 kg，取 65 kg/L 线性近似
+    "engine_mass_per_l": 65.0,  # kg/L    发动机整机质量
+    "engine_cost_per_l": 6500,  # 元/L    发动机 BOM（2.0 L ≈ 1.3 万元）
+
     # 能耗模型（CLTC 循环平均）
     # 第一版标定：3 款纯电车拟合，误差 3.8%
     # 结论：CLTC 台架值接近等速巡航能耗，系数≈1.0；真实使用需 ×1.4~1.6
@@ -67,11 +72,12 @@ CONSTANTS = {
 
 
 def base_mass(length_mm: int, width_mm: int, height_mm: int,
-              battery_kwh: float, motor_power_kw: float) -> float:
+              battery_kwh: float, motor_power_kw: float,
+              displacement_l: float = 0.0) -> float:
     """
     整备质量估算（SPEC §10.2）
 
-    公式：m = a·(L·W·H) + b·电池容量 + c·功率 + d
+    公式：m = a·(L·W·H) + b·电池容量 + c·功率 + d + e·排量
 
     物理含义：
     - a·(L·W·H)：车身骨架+覆盖件+玻璃，近似按体积密度算
@@ -79,6 +85,7 @@ def base_mass(length_mm: int, width_mm: int, height_mm: int,
     - b·电池容量：电池包按 kWh 线性缩放（LFP ≈ 6kg/kWh 含外壳）
     - c·功率：电机+控制器，按 kW 线性缩放
     - d：固定质量，和尺寸无关的部件（座椅、仪表、线束等）
+    - e·排量：发动机整机质量，燃油/HEV 才有；排量 0 表示未声明，不加质量
     """
     c = CONSTANTS
     # 车身质量：尺寸³ × 密度系数
@@ -86,7 +93,8 @@ def base_mass(length_mm: int, width_mm: int, height_mm: int,
     battery_mass = c["mass_b"] * battery_kwh
     motor_mass = c["mass_c"] * motor_power_kw
     fixed_mass = c["mass_d"]
-    return body_mass + battery_mass + motor_mass + fixed_mass
+    engine_mass = c["engine_mass_per_l"] * max(displacement_l, 0.0)
+    return body_mass + battery_mass + motor_mass + fixed_mass + engine_mass
 
 
 def frontal_area(width_mm: int, height_mm: int) -> float:
@@ -210,11 +218,12 @@ def range_cltc(battery_kwh: float, consumption_per_100km_val: float) -> float:
 
 def manufacturing_cost(curb_mass_kg: float, battery_kwh: float,
                         motor_power_kw: float,
-                        battery_price_delta: float = 0.0) -> float:
+                        battery_price_delta: float = 0.0,
+                        displacement_l: float = 0.0) -> float:
     """
     制造成本估算（SPEC §10.5）
 
-    简化模型：车身 + 电池 + 电机 + 固定成本
+    简化模型：车身 + 电池 + 电机 + 发动机 + 固定成本
     真实整车成本还包括智驾、座舱、底盘等，原型先聚焦三大件
 
     注意：这是 BOM 估算，不是售价。售价由品牌溢价与定价策略决定，
@@ -223,13 +232,16 @@ def manufacturing_cost(curb_mass_kg: float, battery_kwh: float,
     battery_price_delta：电池单价增量（元/kWh），来自配置项
     （如三元锂 NCM 比默认磷酸铁锂 LFP 更贵）。是"相对默认配置"的差值，
     所以默认配置下为 0，不会改变既有的成本结果。
+
+    displacement_l：排量（L），燃油/HEV 才有；排量 0 表示未声明，不计发动机成本
     """
     c = CONSTANTS
     body_cost = curb_mass_kg * c["base_body_cost_per_kg"]
     battery_unit_price = c["battery_cost_per_kwh"] + battery_price_delta
     battery_cost = battery_kwh * battery_unit_price
     motor_cost = motor_power_kw * c["motor_cost_per_kw"]
-    return body_cost + battery_cost + motor_cost + c["fixed_cost"]
+    engine_cost = c["engine_cost_per_l"] * max(displacement_l, 0.0)
+    return body_cost + battery_cost + motor_cost + engine_cost + c["fixed_cost"]
 
 
 def simulate(
@@ -240,6 +252,7 @@ def simulate(
     motor_power_kw: float = 200.0,
     cd: float = 0.22,
     is_ev: bool = True,
+    engine_displacement_l: float = 0.0,
     config: dict | None = None,
 ) -> dict:
     """
@@ -247,7 +260,12 @@ def simulate(
 
     当前只接了最核心的 7 个尺寸/动力参数（先跑通公式），后续补：
     - 轴距、离地间隙、溜背角、轮径（影响车身尺寸和车重）
-    - 发动机排量（燃油/混动）
+
+    engine_displacement_l 只对燃油 / HEV 生效（is_ev=False）：
+    排量 → 发动机整机质量（影响破百）与发动机 BOM（影响成本）。
+    功率不再由排量推——motor_power_kw 已经是动力总成功率输入，
+    再按升功率折算会重复计算，所以这里只走质量与成本两条通道。
+    排量 0 表示未声明，此时结果与接入前完全一致，标定基线不受影响。
 
     is_ev=False 时按燃油车处理：无电池能耗，破百用燃油起步系数
 
@@ -279,10 +297,14 @@ def simulate(
     # 风阻系数限幅到物理合理区间：0.15（极低风阻概念车）~ 0.60（方盒子越野车）
     cd_eff = min(max(cd + cd_delta, 0.15), 0.60)
 
+    # 排量只对燃油 / HEV 生效：纯电没有发动机。
+    # （增程 / 插混按 is_ev 口径归到纯电侧，这是本引擎既有的简化，见 ARCH 3.2）
+    disp_l = 0.0 if is_ev else max(float(engine_displacement_l or 0.0), 0.0)
+
     # ===== 第二步：派生物理量 =====
     # 整备质量 = 标定模型的基线质量 + 配置带来的重量增减
     curb_mass = base_mass(length_mm, width_mm, height_mm,
-                          battery_kwh, power_kw) + weight_delta
+                          battery_kwh, power_kw, disp_l) + weight_delta
     area = frontal_area(width_mm, height_mm)
 
     if is_ev:
@@ -298,7 +320,8 @@ def simulate(
         cons = 0.0
         rng = 0.0
 
-    cost = manufacturing_cost(curb_mass, battery_kwh, power_kw, battery_price_delta)
+    cost = manufacturing_cost(curb_mass, battery_kwh, power_kw,
+                              battery_price_delta, disp_l)
 
     result = {
         "curb_weight_kg": round(curb_mass, 0),
@@ -409,6 +432,19 @@ if __name__ == "__main__":
     assert base_r["acceleration_0_100s"] == default_r["acceleration_0_100s"], "空配置污染了破百"
     assert base_r["range_cltc_km"] == default_r["range_cltc_km"], "空配置污染了续航"
     print("✅ 自检：空配置（全默认）与标定基线完全一致")
+
+    # 自检：排量只对燃油 / HEV 生效，纯电必须完全无视它
+    ev_disp = simulate(**test_input, engine_displacement_l=2.0)
+    assert ev_disp == base_r, "纯电被排量影响了"
+    ice0 = simulate(**test_input, is_ev=False)
+    ice2 = simulate(**test_input, is_ev=False, engine_displacement_l=2.0)
+    assert ice2["curb_weight_kg"] - ice0["curb_weight_kg"] == 130, "排量没进整备质量"
+    assert ice2["manufacturing_cost_cny"] > ice0["manufacturing_cost_cny"], "排量没进成本"
+    print("✅ 自检：排量只对燃油生效（纯电填 2.0 L 与不填逐位一致）")
+    print(f"   燃油 0.0 L → {ice0['curb_weight_kg']:.0f} kg / "
+          f"{ice0['acceleration_0_100s']:.2f}s / {ice0['manufacturing_cost_wan']} 万")
+    print(f"   燃油 2.0 L → {ice2['curb_weight_kg']:.0f} kg / "
+          f"{ice2['acceleration_0_100s']:.2f}s / {ice2['manufacturing_cost_wan']} 万")
 
     # 第一行用"空配置=全默认"，这样配置价差/丰富度也有值可对比；
     # 上面已断言它与不传 config 的物理量完全一致

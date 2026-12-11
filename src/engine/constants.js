@@ -34,6 +34,11 @@ export const CONSTANTS = {
   mass_c: 0.8,             // kg/kW   电机+控制器（锁定，行业 0.6~1.0）
   mass_d: 1090.8,          // kg      固定质量（拟合值：座椅/内饰/玻璃/线束等）
 
+  // ===== 发动机（只在 is_ev=false 时计，纯电没有发动机）=====
+  // 2.0 L 四缸整机含缸体、缸盖、曲轴、进排气歧管约 130 kg，取 65 kg/L 线性近似
+  engine_mass_per_l: 65.0, // kg/L    发动机整机质量
+  engine_cost_per_l: 6500, // 元/L    发动机 BOM（2.0 L ≈ 1.3 万元）
+
   // ===== 能耗模型（CLTC 循环）=====
   cltc_drive_cycle_factor: 0.971, // CLTC 台架 vs 稳态巡航能耗倍率（拟合值，误差 3.8%）
   cltc_avg_speed: 33.6,    // km/h  CLTC 循环平均速度

@@ -21,17 +21,19 @@ export function roundTo(x, d) {
 
 /**
  * 整备质量估算（SPEC §10.2）
- * m = a·(L·W·H) + b·电池容量 + c·功率 + d
+ * m = a·(L·W·H) + b·电池容量 + c·功率 + d + e·排量
  *
  * 物理含义：
  * - a·(L·W·H)：车身骨架+覆盖件+玻璃，近似按体积密度算（× 1e-6 把 mm³ 换成 kg 量级）
  * - b·电池容量：电池包按 kWh 线性缩放（LFP ≈ 6kg/kWh 含外壳）
  * - c·功率：电机+控制器，按 kW 线性缩放
  * - d：与尺寸无关的固定质量（座椅、仪表、线束等）
+ * - e·排量：发动机整机质量，燃油/HEV 才有；排量 0 表示未声明，不加质量
  */
-export function baseMass(lengthMm, widthMm, heightMm, batteryKwh, motorPowerKw) {
+export function baseMass(lengthMm, widthMm, heightMm, batteryKwh, motorPowerKw, displacementL = 0) {
   const bodyMass = C.mass_a * (lengthMm * widthMm * heightMm) * 1e-6;
-  return bodyMass + C.mass_b * batteryKwh + C.mass_c * motorPowerKw + C.mass_d;
+  const engineMass = C.engine_mass_per_l * Math.max(displacementL, 0);
+  return bodyMass + C.mass_b * batteryKwh + C.mass_c * motorPowerKw + C.mass_d + engineMass;
 }
 
 /**
@@ -116,20 +118,27 @@ export function rangeCltc(batteryKwh, consPer100km) {
 /**
  * 制造成本（BOM 估算，SPEC §10.5）
  *
- * 车身 + 电池 + 电机 + 固定摊销。**这是成本，不是售价**：
+ * 车身 + 电池 + 电机 + 发动机 + 固定摊销。**这是成本，不是售价**：
  * 售价由品牌溢价与定价策略决定，与成本无稳定关系，引擎不推导。
  *
  * batteryPriceDelta：电池单价增量（元/kWh），来自配置项，是"相对默认配置"的差值。
+ * displacementL：排量（L），燃油/HEV 才有；排量 0 表示未声明，不计发动机成本。
  */
-export function manufacturingCost(curbMassKg, batteryKwh, motorPowerKw, batteryPriceDelta = 0) {
+export function manufacturingCost(curbMassKg, batteryKwh, motorPowerKw, batteryPriceDelta = 0, displacementL = 0) {
   const bodyCost = curbMassKg * C.base_body_cost_per_kg;
   const batteryCost = batteryKwh * (C.battery_cost_per_kwh + batteryPriceDelta);
   const motorCost = motorPowerKw * C.motor_cost_per_kw;
-  return bodyCost + batteryCost + motorCost + C.fixed_cost;
+  const engineCost = C.engine_cost_per_l * Math.max(displacementL, 0);
+  return bodyCost + batteryCost + motorCost + engineCost + C.fixed_cost;
 }
 
 /**
  * 仿真主函数：CarInput + 配置选择 → EngineResult（ARCH 3.3）
+ *
+ * engine_displacement_l 只对燃油 / HEV 生效（is_ev=false）：
+ * 排量 → 发动机整机质量（影响破百）与发动机 BOM（影响成本）。
+ * 功率不再由排量推——motor_power_kw 已经是动力总成功率输入，
+ * 再按升功率折算会重复计算。
  *
  * @param {object} input CarInput（ARCH 3.2）
  * @param {array}  options options.json 里的配置目录（导出脚本产出）
@@ -145,6 +154,7 @@ export function simulate(input, options) {
     motor_power_kw = 200,
     cd = 0.22,
     is_ev = true,
+    engine_displacement_l = 0,
     config = null,
   } = input;
 
@@ -166,7 +176,9 @@ export function simulate(input, options) {
   const cdEff = Math.min(Math.max(cd + cdDelta, 0.15), 0.60);
 
   // ===== 第二步：派生物理量 =====
-  const curbMass = baseMass(length_mm, width_mm, height_mm, battery_kwh, powerKw) + weightDelta;
+  // 排量只对燃油 / HEV 生效：纯电没有发动机（增程 / 插混按 is_ev 口径归到纯电侧）
+  const dispL = is_ev ? 0 : Math.max(Number(engine_displacement_l) || 0, 0);
+  const curbMass = baseMass(length_mm, width_mm, height_mm, battery_kwh, powerKw, dispL) + weightDelta;
   const area = frontalArea(width_mm, height_mm);
 
   let acc;
@@ -185,7 +197,7 @@ export function simulate(input, options) {
     rng = 0;
   }
 
-  const cost = manufacturingCost(curbMass, battery_kwh, powerKw, batteryPriceDelta);
+  const cost = manufacturingCost(curbMass, battery_kwh, powerKw, batteryPriceDelta, dispL);
 
   const result = {
     curb_weight_kg: roundTo(curbMass, 0),

@@ -63,7 +63,7 @@ export function stepPlan({ isEv }) {
     : {
         id: 'engine',
         title: '发动机',
-        sub: '形式决定功率增量；排量只进车图标注，不改数字',
+        sub: '形式与排量都进物理：形式改功率增量，排量改整备质量与发动机成本',
         controls: [pick('engine_form'), pick('intake_form'), slider('engine_displacement_l')],
       };
 

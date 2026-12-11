@@ -518,6 +518,8 @@ function compute() {
         motor_power_kw: state.motor_power_kw,
         cd: state.cd,
         is_ev: state.is_ev,
+        // 排量只在燃油 / HEV 时有物理意义，引擎内部也会按 is_ev 再兜一次
+        engine_displacement_l: state.engine_displacement_l,
         config: state.config,
       },
       options,
