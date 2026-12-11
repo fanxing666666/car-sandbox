@@ -3,6 +3,7 @@
  *
  * 数据流（ARCH 第 1 节）：
  *   滑块 / 选项 → CarInput + config → simulate() → EngineResult → 三个数字卡片
+ *                                                   ↘ match() → MatchResult → 结果仪表 + 匹配卡片
  *                                  ↘ encodeState() → URL（刷新可还原）
  *   同一份 CarInput → buildCarSvg() → 参数化侧视车图
  *
@@ -21,6 +22,8 @@ import { encodeState, decodeState } from './state/url.js';
 import { stepPlan, advancedGroups, SHAPE_KEYS } from './ui/steps.js';
 import { PRESETS } from './data/presets.js';
 import { buildCarSvg } from './render/car_svg.js';
+import { match } from './match/match.js';
+import { renderResult } from './ui/result.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -38,6 +41,8 @@ let batteryStash = DEFAULTS.battery_kwh;   // 切燃油时暂存电量，切回�
 let timer = null;                          // 100ms 防抖（算数字）
 let rafId = 0;                             // 车图按帧刷新，跟手
 let last = { accel: null, range: null, cost: null };
+let matchCfg = null;                       // data/match_data.json：匹配口径 + 候选库
+let library = [];                          // 候选车型（来自 matchCfg.library）
 
 const els = {
   fatal: $('#fatal'),
@@ -52,6 +57,7 @@ const els = {
   next: $('#step-next'),
   advanced: $('#advanced'),
   advancedBody: $('#advanced-body'),
+  match: $('#match'),
   cards: { accel: $('#card-accel'), range: $('#card-range'), cost: $('#card-cost') },
   values: { accel: $('#val-accel'), range: $('#val-range'), cost: $('#val-cost') },
 };
@@ -73,6 +79,22 @@ async function init() {
   options = payload.items || [];
   itemsById = new Map(options.map((it) => [it.id, it]));
   configOrder = options.map((it) => it.id);
+
+  // 匹配口径与候选库：由 scripts/export_match.py 从 match_weights.yaml + cars_library.csv 导出
+  // （浏览器没有 YAML / CSV 解析器，本项目不引第三方库，与 options.json 同一套做法）
+  try {
+    const res = await fetch('data/match_data.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    matchCfg = await res.json();
+    library = matchCfg.library || [];
+  } catch (err) {
+    // 不静默：匹配区照实说明缺什么，其余造车功能照常可用
+    console.warn('[match] 匹配数据读取失败:', err);
+    els.match.hidden = false;
+    els.match.innerHTML = `<p class="match-error">匹配数据读取失败（data/match_data.json）：
+      ${err.message}。请先运行 <code>python scripts/export_match.py</code>，
+      并用 <code>python -m http.server</code> 访问，不要直接双击 index.html。</p>`;
+  }
 
   // 从 URL 还原（刷新 / 分享链接）
   const restored = decodeState(location.search, (itemId, choiceId) =>
@@ -160,6 +182,8 @@ function bindChrome() {
     }
     done = true;
     paintStep();
+    // 整备完成后把结果区带进视野（匹配卡片就在步骤卡片下方）
+    if (!els.match.hidden) els.match.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
 }
 
@@ -470,7 +494,7 @@ function paintDone() {
       <li>${state.is_ev ? `电池 ${state.battery_kwh} kWh` : `排量 ${state.engine_displacement_l} L`}
         · 风阻 ${state.cd}</li>
     </ul>
-    <p class="muted">「找回最像的 3 辆车」在板块 5 实现。</p>`;
+    <p class="muted">下面就是市面上最像它的 3 辆车，改任何参数都会跟着重算。</p>`;
   els.back.disabled = false;
   els.back.textContent = '回去改';
   els.next.textContent = '重新开始';
@@ -540,6 +564,7 @@ function render() {
 
   paintNumbers(result, legal);
   paintExtras(result, effects, legal);
+  paintMatch(result, legal);
 
   // 状态进 URL：只写与默认不同的项，刷新与分享都能还原（ARCH 3.6，无 step 键）
   const qs = encodeState(state, configOrder);
@@ -614,6 +639,40 @@ function paintExtras(result, effects, legal) {
   );
   parts.push(`配置丰富度 ${effects.config_score} 分`);
   els.extras.textContent = parts.join('　·　');
+}
+
+/**
+ * 结果仪表 + 匹配卡片（板块 5）
+ *
+ * 数字全部来自 match.js（match.py 的翻译）：本函数只负责把 CarInput + EngineResult
+ * 递进去、把 MatchResult 交给 result.js 渲染，不在前端重算距离、重排、截断。
+ * 配置非法时（ARCH 3.8）没有可信的 EngineResult，匹配区整块隐藏，不给旧结果充数。
+ */
+function paintMatch(result, legal) {
+  if (!matchCfg) return;                   // 数据没加载成功时保留 init 里的说明，不覆盖
+  if (!legal || !result) {
+    els.match.hidden = true;
+    els.match.innerHTML = '';
+    return;
+  }
+
+  const carInput = {
+    length_mm: state.length_mm,
+    width_mm: state.width_mm,
+    height_mm: state.height_mm,
+    wheelbase_mm: state.wheelbase_mm,
+    // 燃油车的电池容量按 0 计（与 compute() 同口径，电池质量不重复计算）
+    battery_kwh: state.is_ev ? state.battery_kwh : 0,
+    motor_power_kw: state.motor_power_kw,
+    cd: state.cd,
+    is_ev: state.is_ev,
+    engine_displacement_l: state.engine_displacement_l,
+    config: state.config,
+  };
+
+  const matchResult = match(carInput, result, library, matchCfg, options);
+  els.match.innerHTML = renderResult(matchResult, matchCfg, { isEv: state.is_ev });
+  els.match.hidden = false;
 }
 
 function showFatal(message) {

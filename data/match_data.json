@@ -1,0 +1,328 @@
+{
+  "_generated": "由 scripts/export_match.py 从 data/match_weights.yaml + data/cars_library.csv 生成，不要手改",
+  "source": {
+    "weights": "data/match_weights.yaml",
+    "library": "data/cars_library.csv"
+  },
+  "match": {
+    "top_n": 3,
+    "price_dim_weight_factor": 0.5,
+    "price_band_high_factor": 1.55,
+    "within_tolerance_pct": 15.0
+  },
+  "profile": {
+    "performance": 0.4,
+    "space": 0.3,
+    "economy": 0.3
+  },
+  "groups": {
+    "performance": "性能",
+    "space": "空间",
+    "economy": "经济"
+  },
+  "dimension_order": [
+    "length_mm",
+    "wheelbase_mm",
+    "height_mm",
+    "power_kw",
+    "battery_kwh",
+    "range_cltc_km",
+    "price_cny",
+    "seats"
+  ],
+  "dimensions": [
+    {
+      "metric": "length_mm",
+      "label": "车长",
+      "group": "space",
+      "unit": "mm",
+      "weight": 1.0,
+      "norm": [
+        3800.0,
+        5300.0
+      ],
+      "price_dim": false
+    },
+    {
+      "metric": "wheelbase_mm",
+      "label": "轴距",
+      "group": "space",
+      "unit": "mm",
+      "weight": 1.0,
+      "norm": [
+        2400.0,
+        3300.0
+      ],
+      "price_dim": false
+    },
+    {
+      "metric": "height_mm",
+      "label": "车高",
+      "group": "space",
+      "unit": "mm",
+      "weight": 0.6,
+      "norm": [
+        1300.0,
+        1900.0
+      ],
+      "price_dim": false
+    },
+    {
+      "metric": "power_kw",
+      "label": "功率",
+      "group": "performance",
+      "unit": "kW",
+      "weight": 1.0,
+      "norm": [
+        50.0,
+        500.0
+      ],
+      "price_dim": false
+    },
+    {
+      "metric": "battery_kwh",
+      "label": "电池",
+      "group": "economy",
+      "unit": "kWh",
+      "weight": 1.0,
+      "norm": [
+        30.0,
+        130.0
+      ],
+      "price_dim": false
+    },
+    {
+      "metric": "range_cltc_km",
+      "label": "续航",
+      "group": "economy",
+      "unit": "km",
+      "weight": 1.0,
+      "norm": [
+        300.0,
+        1000.0
+      ],
+      "price_dim": false
+    },
+    {
+      "metric": "price_cny",
+      "label": "指导价",
+      "group": "economy",
+      "unit": "元",
+      "weight": 1.0,
+      "norm": [
+        80000.0,
+        400000.0
+      ],
+      "price_dim": true
+    },
+    {
+      "metric": "seats",
+      "label": "座位",
+      "group": "space",
+      "unit": "座",
+      "weight": 0.6,
+      "norm": [
+        4.0,
+        7.0
+      ],
+      "price_dim": false
+    }
+  ],
+  "library": [
+    {
+      "id": "lib_model3",
+      "name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+      "brand": "特斯拉",
+      "length_mm": 4720.0,
+      "wheelbase_mm": 2875.0,
+      "height_mm": 1442.0,
+      "power_kw": 225.0,
+      "battery_kwh": 78.4,
+      "range_cltc_km": 830.0,
+      "price_cny": 259500.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_su7pro",
+      "name": "小米SU7 2026款 后驱Pro版",
+      "brand": "小米",
+      "length_mm": 4997.0,
+      "wheelbase_mm": 3000.0,
+      "height_mm": 1445.0,
+      "power_kw": 235.0,
+      "battery_kwh": 96.3,
+      "range_cltc_km": 902.0,
+      "price_cny": 249900.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_zeekr007",
+      "name": "ZEEKR 007 2026款 长续航后驱Max版 103kWh",
+      "brand": "极氪",
+      "length_mm": 4858.0,
+      "wheelbase_mm": 2925.0,
+      "height_mm": 1450.0,
+      "power_kw": 370.0,
+      "battery_kwh": 103.0,
+      "range_cltc_km": 905.0,
+      "price_cny": 223900.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_magotan",
+      "name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
+      "brand": "大众",
+      "length_mm": 4866.0,
+      "wheelbase_mm": 2871.0,
+      "height_mm": 1479.0,
+      "power_kw": 162.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 206900.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_passat",
+      "name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
+      "brand": "大众",
+      "length_mm": 4948.0,
+      "wheelbase_mm": 2871.0,
+      "height_mm": 1469.0,
+      "power_kw": 162.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 192900.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_golf",
+      "name": "大众 高尔夫 2026款 300TSI R-Line",
+      "brand": "大众",
+      "length_mm": 4289.0,
+      "wheelbase_mm": 2631.0,
+      "height_mm": 1479.0,
+      "power_kw": 118.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 158900.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_cc",
+      "name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
+      "brand": "大众",
+      "length_mm": 4865.0,
+      "wheelbase_mm": 2841.0,
+      "height_mm": 1459.0,
+      "power_kw": 162.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 242900.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_lavida",
+      "name": "大众 朗逸 2026款 Pro 1.5L 如逸版",
+      "brand": "大众",
+      "length_mm": 4720.0,
+      "wheelbase_mm": 2688.0,
+      "height_mm": 1482.0,
+      "power_kw": 81.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 120900.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_bora",
+      "name": "大众 宝来 2026款 280TSI DSG舒行版",
+      "brand": "大众",
+      "length_mm": 4672.0,
+      "wheelbase_mm": 2688.0,
+      "height_mm": 1478.0,
+      "power_kw": 110.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 105900.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_sagitar",
+      "name": "大众 速腾 2026款 S 1.5L 自动精英版",
+      "brand": "大众",
+      "length_mm": 4702.0,
+      "wheelbase_mm": 2688.0,
+      "height_mm": 1484.0,
+      "power_kw": 81.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 104800.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_corolla",
+      "name": "丰田 卡罗拉 2026款 2.0L CVT精英版",
+      "brand": "丰田",
+      "length_mm": 4710.0,
+      "wheelbase_mm": 2750.0,
+      "height_mm": 1435.0,
+      "power_kw": 126.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 149800.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_levin",
+      "name": "丰田 雷凌 2026款 雷凌L 2.0L 领先PLUS版",
+      "brand": "丰田",
+      "length_mm": 4695.0,
+      "wheelbase_mm": 2750.0,
+      "height_mm": 1435.0,
+      "power_kw": 126.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 137800.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_camry",
+      "name": "丰田 凯美瑞 2027款 2.0S 运动版",
+      "brand": "丰田",
+      "length_mm": 4915.0,
+      "wheelbase_mm": 2825.0,
+      "height_mm": 1450.0,
+      "power_kw": 127.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 196800.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_bz3",
+      "name": "丰田 bZ3 2026款 智享家 PRO+",
+      "brand": "丰田",
+      "length_mm": 4725.0,
+      "wheelbase_mm": 2880.0,
+      "height_mm": 1475.0,
+      "power_kw": 180.0,
+      "battery_kwh": 65.3,
+      "range_cltc_km": 610.0,
+      "price_cny": 139800.0,
+      "seats": 5.0
+    },
+    {
+      "id": "lib_avalon",
+      "name": "丰田 亚洲龙 2027款 2.0L CVT 豪华版",
+      "brand": "丰田",
+      "length_mm": 5055.0,
+      "wheelbase_mm": 2870.0,
+      "height_mm": 1450.0,
+      "power_kw": 127.0,
+      "battery_kwh": null,
+      "range_cltc_km": null,
+      "price_cny": 208800.0,
+      "seats": 5.0
+    }
+  ]
+}
