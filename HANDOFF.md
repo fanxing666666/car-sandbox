@@ -17,7 +17,7 @@
 
 ---
 
-## 二、当前进度（代码基线 commit `92ab39e`）
+## 二、当前进度（代码基线 commit `a2971ba`）
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
@@ -29,7 +29,7 @@
 | 数据（板块 2） | cars.csv 补全 5 个 cd / 6 个 source_url / seats；新建 cars_library.csv 15 款 | ✅ |
 | 接口契约 | docs/ARCH.md 第 3 节（输入/输出/match/URL/CSV/规则）+ 第 4 节变更流程 | ✅ 已确认 |
 | P0 前端 | 造车台 / SVG 车图 / 滑块 / URL 状态 | ❌ 0% |
-| P0 匹配 | 15/40 款匹配库（数据已就绪）+ 加权欧氏距离 Top3 | ❌ 0% |
+| 匹配（板块 3） | `scripts/match.py` + `data/match_weights.yaml`：8 维加权欧氏距离 → Top3 + 结构化差异 JSON | ✅ 15 款跑通（40 款待补数据） |
 | P1 LLM | FastAPI / Prompt 工程 / RAG / 数字校验 | ❌ 0% |
 | 部署 | GitHub Pages / 博客 | ❌ 0% |
 
@@ -98,12 +98,18 @@
     必须先补 `cd`（11 款缺）和 `0-100`（7 款缺）再重跑 calibrate + evaluate
 14. **库中 model3 / su7pro / zeekr007 与标定集重复**：改任一处数值必须两处同步，
     否则匹配和评估会各说各话。将来若把 15 款扩到 40 款，考虑用脚本从 cars.csv 生成这 3 行
+15. **库里缺 4.2~4.6 米 / 14~18 万纯电**：紧凑纯电输入（4600/2750/150kW）当前 Top1 落到卡罗拉，
+    原因是库里 4 款纯电全是 B 级起步（bZ3 轴距 2880），而卡罗拉在 6 个可比维度上全部更近（轴距 2750 完全相同）。
+    **这不是权重能修的**：无论怎么调 `match_weights.yaml`，bZ3 都无法反超（见板块 3 交接卡结果）。
+    补库时优先补这一档，补完该案例的 Top1 自然会变
+16. **`match.py` 的 `within_tolerance` 字段尚未写进 `docs/ARCH.md` 3.5**：属于"下游只提需求"允许的新增输出字段，
+    但契约文档仍是唯一口径来源，下次动 ARCH 时补一行定义（阈值 15%，与 `evaluate.py` 同一口径）
 
 ---
 
 ## 六、当前所在位置
 
-**已完成：板块 0（契约）、板块 1（内核）、板块 2（数据）。下一步：板块 3（匹配）/ 板块 4（造车台），两者可并行。**
+**已完成：板块 0（契约）、板块 1（内核）、板块 2（数据）、板块 3（匹配）。下一步：板块 4（造车台）；板块 5 依赖 3+4，必须等 4。**
 契约写在 `docs/ARCH.md` 第 3 节，是全项目唯一的数据格式约定；板块 2 起所有产出必须对上它。
 板块全图见第七节，不要在别处维护第二份路线图。
 
@@ -117,7 +123,7 @@
 - **数据纪律**：查不到留空，宁缺毋假；每行必须能点开 `source_url` 自证
 - **结果**：数据检查 0 问题；`cars_library.csv` 15 行（4 纯电 + 11 燃油），必填无空
 
-### 板块 3 交接卡（新会话照此执行）
+### 板块 3 交接卡（已完成，留档）
 
 - **目标**：用户车 → 匹配库 Top3，输出结构化差异，不出文案
 - **产物**：`scripts/match.py` + 权重/基准区间配置（建议 `data/match_weights.yaml`）+ 差异 JSON（对 ARCH 3.4 `MatchResult`）
@@ -130,6 +136,10 @@
 - **验收**：同一输入两次运行结果完全一致；差异是结构化字段（维度、双方值、差值、是否达标）；库从 15 扩到 40 后，5 组固定输入的 Top3 不出现“原第一名掉出前三”
 - **库的扩张节奏**：15 款跑通 → 40 款（P0 验收线，≥10 品牌）→ 100+ 款（P1，纯数据工作，不动代码）
 - **数据纪律**：新车只进 `cars_library.csv`；15 列必填无空；纯电必须有电池+续航，非纯电留空；每行一个能点开的 `source_url`
+- **结果**（commit `a2971ba`）：8 维加权欧氏距离跑通，5 组固定输入两次运行输出哈希一致；库从 15 复制到 45 后对原车型相似度逐位不变（固定基准区间生效）；`evaluate.py` 基线不变；三个禁改文件零改动
+  - 权重：性能 0.4 / 空间 0.3 / 经济 0.3；售价降权 0.5 后再归一化 → 实际 performance 0.421 / space 0.316 / economy 0.263
+  - `diffs` 每条含 `metric / user / car / delta / delta_pct / unit / weight / missing / within_tolerance`；售价项另带 `band_low / band_high`（`user` 为 null）
+  - 非纯电候选缺电池/续航两维 → 按剩余维度重新归一化，动力权重由 0.421 抬到 0.533（见已知问题 15）
 
 ---
 
@@ -142,7 +152,7 @@
 | 0 | 契约 | `docs/ARCH.md` 第 3 节：CarInput / EngineResult / config / MatchResult / URL / CSV / 约束规则；第 4 节变更流程 | 无 | 下游照着写不用问人 | ✅ 已确认 |
 | 1 | 内核 | simulate.py / config_engine.py / evaluate.py / calibrate.py | 0 | 4 个脚本跑通；18 项中 ≥14 项 ≤15% | ✅ 已锁定 |
 | 2 | 数据 | `cars.csv` 只补空值（5 个 `cd`、6 个 `source_url`、`seats`）；新建 `cars_library.csv` 15 款；核对 zeekr007 | 0、1 | `cars.csv` 仍 6 行、`evaluate.py` 数据检查全通过、误差不退化；新库 15 行必填无空、每行有 source_url | ✅ |
-| 3 | 匹配 | `scripts/match.py` + 权重配置 + Top3 差异 JSON | 1、2 | 同一输入可复现；差异是结构化 JSON 而非文案 | ❌ |
+| 3 | 匹配 | `scripts/match.py` + 权重配置 + Top3 差异 JSON | 1、2 | 同一输入可复现；差异是结构化 JSON 而非文案 | ✅ |
 | 4 | 前端·造车台 | index.html + 滑块 + 配置面板 + URL 状态 | 0、1 | 拖滑块数字实时变；刷新恢复；控制台无错 | ❌ |
 | 5 | 前端·可视化 | SVG 车图 + 结果仪表 + 匹配卡片 | 0、3、4 | 卡片按匹配度排序；文案来自 JSON 而非硬编码 | ❌ |
 | 6 | LLM | `backend/` FastAPI + Prompt + 数字校验 | 3、4 | 回答里每个数字都能在引擎输出中找到，否则标"估算"或拒答 | ❌ |
@@ -193,6 +203,8 @@
 python scripts/simulate.py        # 单车仿真 + 经济/性能配置对比
 python scripts/config_engine.py   # 配置聚合自检（默认零增量 / 增量方向 / 冲突拦截）
 python scripts/evaluate.py        # 6 款车误差对比 + 成本溢价
+python scripts/match.py           # 匹配自检：5 组固定输入 Top3 + 可复现性断言
+python scripts/match.py --input in.json   # 只输出 MatchResult JSON（{car_input, engine_result?, top_n?}）
 python scripts/calibrate.py       # 重新标定常数
 python scripts/validate.py        # 校验 options.yaml 契约
 ```
