@@ -1,0 +1,10 @@
+{
+  "name": "car-sandbox",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "造一辆你理想中的车，然后看看市面上哪辆车最像它。纯静态 H5，无框架、无构建工具。",
+  "scripts": {
+    "serve": "python -m http.server 8000"
+  }
+}

@@ -1,0 +1,285 @@
+/* 造车台样式（板块 4）
+ * 视觉规则来自 SPEC §19 #10：墨黑 #111318 为主 + 电光蓝 #2A6BFF 仅作焦点/链接；
+ * 涨跌语义按 SPEC §19 #12：利好=绿 / 利空=红。
+ * 手机优先：数字常驻顶部，控件在下可滚动（SPEC §4.3）。
+ */
+
+:root {
+  --bg: #111318;
+  --card: #1a1d24;
+  --line: #262a33;
+  --text: #e8eaf0;
+  --muted: #8a90a0;
+  --accent: #2a6bff;
+  --good: #2fbf71;
+  --bad: #ff5c5c;
+  --warn: #ffc53d;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 14px 32px;
+  /* 手机上滑块要能单手操作：给底部留出拇指区 */
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ===== 顶部标题 ===== */
+.topbar { padding: 16px 2px 10px; }
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.topbar h1 span {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.topbar p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== 三个数字卡片（顶部常驻）===== */
+.readout {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px 0 10px;
+  background: linear-gradient(var(--bg) 82%, rgba(17, 19, 24, 0));
+}
+
+.card {
+  padding: 10px 10px 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.card-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.card-value {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.card-value span {
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.1;
+  /* 数字变化有过渡，不是突兀跳变（SPEC §13.4 #4） */
+  transition: color 0.2s ease;
+}
+.card-value em {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--muted);
+}
+.card-sub {
+  margin-top: 2px;
+  font-size: 10px;
+  color: #5f6673;
+}
+
+/* 涨跌高亮：利好绿 / 利空红 */
+.card.good { border-color: rgba(47, 191, 113, 0.55); }
+.card.good .card-value span { color: var(--good); }
+.card.bad { border-color: rgba(255, 92, 92, 0.5); }
+.card.bad .card-value span { color: var(--bad); }
+
+/* ===== 次级信息 / 警示 ===== */
+.extras {
+  margin: 2px 2px 10px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.warn {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #2a1f00;
+  background: var(--warn);
+  border-radius: 10px;
+}
+
+.fatal {
+  margin: 0 0 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #fff;
+  background: #7a1f1f;
+  border-radius: 10px;
+}
+
+/* ===== 车图占位（板块 5）===== */
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104px;
+  margin-bottom: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  color: #5f6673;
+  font-size: 12px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+/* ===== Tab ===== */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tab {
+  padding: 9px 0;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  font-family: inherit;
+}
+.tab.on {
+  color: #fff;
+  background: rgba(42, 107, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(42, 107, 255, 0.55);
+}
+
+/* ===== 滑块 ===== */
+.slider-row { padding: 10px 2px 12px; border-bottom: 1px solid var(--line); }
+.slider-row:last-child { border-bottom: 0; }
+.slider-row.dim { opacity: 0.55; }
+
+.slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.slider-label { font-size: 13px; }
+.slider-value { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text); }
+.slider-value b { font-weight: 600; }
+.slider-value em { font-style: normal; margin-left: 2px; font-size: 11px; color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-style: normal;
+  color: #6c7381;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.slider-hint {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #5f6673;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--accent);
+  /* 触屏上滑块本体要大，方便拇指 */
+  touch-action: pan-y;
+}
+input[type="range"]:disabled { accent-color: #3a3f4a; }
+
+/* ===== 配置卡片 ===== */
+.cfg-group { margin-bottom: 14px; }
+.cfg-group h3 {
+  margin: 14px 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.cfg-item {
+  margin-bottom: 8px;
+  padding: 10px 12px 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.cfg-name { margin-bottom: 8px; font-size: 13px; }
+
+.cfg-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 7px 11px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--text);
+  background: #21252e;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.chip.on {
+  color: #fff;
+  background: rgba(42, 107, 255, 0.2);
+  border-color: var(--accent);
+}
+
+.cfg-tags {
+  min-height: 14px;
+  margin-top: 7px;
+  font-size: 11px;
+  color: #5f6673;
+}
+
+/* ===== 页脚 ===== */
+.foot {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: #4e5460;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.foot p { margin: 0; }
+
+/* ===== 桌面：左参数右车图（SPEC §4.3）===== */
+@media (min-width: 900px) {
+  body { max-width: 1000px; }
+  .readout { grid-template-columns: repeat(3, 1fr); }
+  .stage { height: 220px; }
+  .card-value span { font-size: 32px; }
+}

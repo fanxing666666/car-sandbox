@@ -1,0 +1,1927 @@
+{
+  "_generated": "由 scripts/export_options.py 从 data/options.yaml 生成，不要手改",
+  "source": "data/options.yaml",
+  "count": 39,
+  "items": [
+    {
+      "id": "energy_type",
+      "name": "能源类型",
+      "category": "动力",
+      "type": "radio",
+      "default": "bev",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "bev",
+          "name": "纯电",
+          "effects": {
+            "price_delta": 0,
+            "weight_delta": 200,
+            "cd_delta": 0,
+            "config_score": 5
+          },
+          "tags": [
+            "零排放",
+            "低使用成本"
+          ],
+          "requires": [],
+          "conflicts": [
+            "engine_form",
+            "intake_form"
+          ]
+        },
+        {
+          "id": "phev",
+          "name": "插电混动",
+          "effects": {
+            "price_delta": 15000,
+            "weight_delta": 300,
+            "cd_delta": 0,
+            "config_score": 10
+          },
+          "tags": [
+            "可油可电",
+            "无续航焦虑"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "hev",
+          "name": "油电混动 HEV",
+          "effects": {
+            "price_delta": 8000,
+            "weight_delta": 230,
+            "cd_delta": 0,
+            "config_score": 6
+          },
+          "tags": [
+            "不用充电",
+            "省油"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "erev",
+          "name": "增程",
+          "effects": {
+            "price_delta": 12000,
+            "weight_delta": 350,
+            "cd_delta": 0,
+            "config_score": 8
+          },
+          "tags": [
+            "无续航焦虑",
+            "纯电驾驶"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "ice",
+          "name": "燃油",
+          "effects": {
+            "price_delta": -8000,
+            "weight_delta": 150,
+            "cd_delta": 0,
+            "config_score": 0
+          },
+          "tags": [
+            "加油快",
+            "基础设施多"
+          ],
+          "requires": [],
+          "conflicts": [
+            "battery_chemistry",
+            "voltage_platform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motor_layout",
+      "name": "电机布局",
+      "category": "动力",
+      "type": "radio",
+      "default": "single_rwd",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "none",
+          "name": "无（燃油车）",
+          "effects": {
+            "power_delta": 0,
+            "weight_delta": 0,
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "single_rwd",
+          "name": "单电机（后驱）",
+          "effects": {
+            "power_delta": 0,
+            "weight_delta": 0,
+            "cd_delta": 0,
+            "config_score": 5
+          },
+          "tags": [
+            "结构简单",
+            "成本低"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "dual_awd",
+          "name": "双电机（四驱）",
+          "effects": {
+            "power_delta": 80,
+            "weight_delta": 180,
+            "cd_delta": 0.01,
+            "config_score": 12
+          },
+          "tags": [
+            "抓地力强",
+            "加速快"
+          ],
+          "requires": [],
+          "conflicts": [
+            "rear_suspension_torsion"
+          ]
+        },
+        {
+          "id": "tri_awd",
+          "name": "三电机（四驱+矢量）",
+          "effects": {
+            "power_delta": 150,
+            "weight_delta": 250,
+            "cd_delta": 0.015,
+            "config_score": 18
+          },
+          "tags": [
+            "赛道级",
+            "扭矩矢量"
+          ],
+          "requires": [],
+          "conflicts": [
+            "rear_suspension_torsion"
+          ]
+        },
+        {
+          "id": "quad_wheel",
+          "name": "四电机（轮边）",
+          "effects": {
+            "power_delta": 200,
+            "weight_delta": 320,
+            "cd_delta": 0.02,
+            "config_score": 22
+          },
+          "tags": [
+            "极致操控",
+            "每轮独立驱动"
+          ],
+          "requires": [],
+          "conflicts": [
+            "rear_suspension_torsion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine_form",
+      "name": "发动机形式",
+      "category": "动力",
+      "type": "radio",
+      "default": "none",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "none",
+          "name": "无",
+          "effects": {
+            "power_delta": 0,
+            "weight_delta": 0,
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": [
+            "energy_type_bev"
+          ]
+        },
+        {
+          "id": "l4",
+          "name": "直列 L4",
+          "effects": {
+            "power_delta": 0,
+            "weight_delta": 0,
+            "config_score": 3
+          },
+          "tags": [
+            "结构紧凑",
+            "成本适中"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "v6",
+          "name": "V6",
+          "effects": {
+            "power_delta": 40,
+            "weight_delta": 30,
+            "config_score": 10
+          },
+          "tags": [
+            "运转平顺",
+            "动力充沛"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "v8",
+          "name": "V8",
+          "effects": {
+            "power_delta": 80,
+            "weight_delta": 60,
+            "config_score": 15
+          },
+          "tags": [
+            "大排量",
+            "性能取向"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "v12",
+          "name": "V12",
+          "effects": {
+            "power_delta": 140,
+            "weight_delta": 100,
+            "config_score": 25
+          },
+          "tags": [
+            "旗舰级",
+            "极限平顺"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "h4_h6",
+          "name": "水平对置 H4/H6",
+          "effects": {
+            "power_delta": 20,
+            "weight_delta": 10,
+            "config_score": 12
+          },
+          "tags": [
+            "重心低",
+            "振动小"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "rotary",
+          "name": "转子",
+          "effects": {
+            "power_delta": 60,
+            "weight_delta": -20,
+            "config_score": 18
+          },
+          "tags": [
+            "高转速",
+            "轻量化"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "intake_form",
+      "name": "进气形式",
+      "category": "动力",
+      "type": "radio",
+      "default": "na",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "na",
+          "name": "自然吸气",
+          "effects": {
+            "power_delta": 0,
+            "weight_delta": 0,
+            "config_score": 0
+          },
+          "tags": [
+            "结构简单",
+            "维护方便"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "turbo",
+          "name": "涡轮增压",
+          "effects": {
+            "power_delta": 50,
+            "weight_delta": 15,
+            "config_score": 5
+          },
+          "tags": [
+            "动力强",
+            "低速扭矩好"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "drivetrain",
+      "name": "驱动形式",
+      "category": "动力",
+      "type": "radio",
+      "default": "rwd",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "fwd",
+          "name": "前驱",
+          "effects": {
+            "weight_delta": -30,
+            "cd_delta": 0,
+            "config_score": 2
+          },
+          "tags": [
+            "结构简单",
+            "成本低"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "rwd",
+          "name": "后驱",
+          "effects": {
+            "weight_delta": 0,
+            "cd_delta": 0,
+            "config_score": 5
+          },
+          "tags": [
+            "操控好",
+            "前后配重优"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "awd",
+          "name": "四驱",
+          "effects": {
+            "weight_delta": 100,
+            "cd_delta": 0.005,
+            "config_score": 10
+          },
+          "tags": [
+            "抓地力强",
+            "安全好"
+          ],
+          "requires": [],
+          "conflicts": [
+            "rear_suspension_torsion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battery_chemistry",
+      "name": "电池化学体系",
+      "category": "电池",
+      "type": "radio",
+      "default": "lfp",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "ncm",
+          "name": "三元锂 NCM",
+          "effects": {
+            "price_per_kwh": 620,
+            "pack_density": 175,
+            "range_multiplier": 1.0,
+            "cold_penalty": -0.08,
+            "config_score": 8
+          },
+          "tags": [
+            "能量密度高",
+            "低温好"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "lfp",
+          "name": "磷酸铁锂 LFP",
+          "effects": {
+            "price_per_kwh": 420,
+            "pack_density": 140,
+            "range_multiplier": 0.95,
+            "cold_penalty": -0.18,
+            "config_score": 3
+          },
+          "tags": [
+            "便宜",
+            "安全",
+            "寿命长"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "battery_brand",
+      "name": "电池品牌",
+      "category": "电池",
+      "type": "radio",
+      "default": "catl",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "catl",
+          "name": "宁德时代",
+          "effects": {
+            "price_per_kwh": 0,
+            "config_score": 3
+          },
+          "tags": [
+            "市占第一",
+            "技术成熟"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "byd",
+          "name": "比亚迪弗迪",
+          "effects": {
+            "price_per_kwh": -20,
+            "config_score": 3
+          },
+          "tags": [
+            "自研自供",
+            "刀片电池"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "lg",
+          "name": "LG 新能源",
+          "effects": {
+            "price_per_kwh": 30,
+            "config_score": 5
+          },
+          "tags": [
+            "韩系大厂",
+            "配套多"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "calb",
+          "name": "中创新航",
+          "effects": {
+            "price_per_kwh": -10,
+            "config_score": 2
+          },
+          "tags": [
+            "性价比",
+            "装机量上升"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "voltage_platform",
+      "name": "电压平台",
+      "category": "电池",
+      "type": "radio",
+      "default": "v400",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "v400",
+          "name": "400V",
+          "effects": {
+            "price_delta": 0,
+            "config_score": 3
+          },
+          "tags": [
+            "成熟可靠",
+            "成本低"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "v800",
+          "name": "800V",
+          "effects": {
+            "price_delta": 8000,
+            "config_score": 10
+          },
+          "tags": [
+            "快充快",
+            "效率高"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "front_suspension",
+      "name": "前悬架",
+      "category": "底盘",
+      "type": "radio",
+      "default": "macpherson",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "macpherson",
+          "name": "麦弗逊",
+          "effects": {
+            "weight_delta": 0,
+            "price_delta": 0,
+            "config_score": 2
+          },
+          "tags": [
+            "结构紧凑",
+            "成本低"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "double_wishbone",
+          "name": "双叉臂",
+          "effects": {
+            "weight_delta": 30,
+            "price_delta": 3000,
+            "config_score": 8
+          },
+          "tags": [
+            "横向刚度高",
+            "操控好"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "rear_suspension",
+      "name": "后悬架",
+      "category": "底盘",
+      "type": "radio",
+      "default": "multilin",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "torsion",
+          "name": "扭力梁",
+          "effects": {
+            "weight_delta": -20,
+            "price_delta": -2000,
+            "config_score": 0
+          },
+          "tags": [
+            "结构简单",
+            "成本低"
+          ],
+          "requires": [],
+          "conflicts": [
+            "motor_layout_dual_awd",
+            "motor_layout_tri_awd",
+            "motor_layout_quad_wheel",
+            "drivetrain_awd"
+          ]
+        },
+        {
+          "id": "multilin",
+          "name": "多连杆",
+          "effects": {
+            "weight_delta": 20,
+            "price_delta": 2000,
+            "config_score": 5
+          },
+          "tags": [
+            "舒适性好",
+            "抓地力强"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "elastic_element",
+      "name": "弹性元件",
+      "category": "底盘",
+      "type": "radio",
+      "default": "coil",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "coil",
+          "name": "螺旋弹簧",
+          "effects": {
+            "weight_delta": 0,
+            "price_delta": 0,
+            "config_score": 2
+          },
+          "tags": [
+            "成熟可靠"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "air",
+          "name": "空气悬架",
+          "effects": {
+            "weight_delta": 80,
+            "price_delta": 15000,
+            "config_score": 15
+          },
+          "tags": [
+            "可调高低",
+            "舒适"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "damper",
+      "name": "减振",
+      "category": "底盘",
+      "type": "radio",
+      "default": "normal",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "normal",
+          "name": "普通",
+          "effects": {
+            "price_delta": 0,
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "cdc",
+          "name": "CDC 电磁阀",
+          "effects": {
+            "price_delta": 5000,
+            "config_score": 8
+          },
+          "tags": [
+            "自适应阻尼",
+            "兼顾舒适和操控"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "tuning",
+      "name": "调校取向",
+      "category": "底盘",
+      "type": "radio",
+      "default": "balanced",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "comfort",
+          "name": "舒适",
+          "effects": {
+            "config_score": 3
+          },
+          "tags": [
+            "软",
+            "过坎不颠"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "balanced",
+          "name": "均衡",
+          "effects": {
+            "config_score": 3
+          },
+          "tags": [
+            "中性",
+            "不偏不倚"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "sport",
+          "name": "运动",
+          "effects": {
+            "config_score": 3
+          },
+          "tags": [
+            "硬",
+            "侧向支撑强"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "brake",
+      "name": "制动",
+      "category": "底盘",
+      "type": "radio",
+      "default": "normal_brake",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "normal_brake",
+          "name": "普通",
+          "effects": {
+            "weight_delta": 0,
+            "price_delta": 0,
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "onebox",
+          "name": "线控制动 One-Box",
+          "effects": {
+            "weight_delta": -5,
+            "price_delta": 4000,
+            "config_score": 10
+          },
+          "tags": [
+            "响应快",
+            "能量回收好"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "adas_solution",
+      "name": "智驾方案",
+      "category": "智驾",
+      "type": "radio",
+      "default": "basic",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "basic",
+          "name": "基础",
+          "effects": {
+            "price_delta": 0,
+            "weight_delta": 50,
+            "config_score": 5
+          },
+          "tags": [
+            "L2 级",
+            "无传感器冗余"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "huawei_qiankun",
+          "name": "华为乾崑",
+          "effects": {
+            "price_delta": 20000,
+            "weight_delta": 80,
+            "config_score": 25
+          },
+          "tags": [
+            "ADS 2.0",
+            "感知强"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "xpeng_xngp",
+          "name": "小鹏 XNGP",
+          "effects": {
+            "price_delta": 22000,
+            "weight_delta": 85,
+            "config_score": 25
+          },
+          "tags": [
+            "无高精地图",
+            "全场景覆盖"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "fsd",
+          "name": "FSD",
+          "effects": {
+            "price_delta": 25000,
+            "weight_delta": 90,
+            "config_score": 25
+          },
+          "tags": [
+            "端到端",
+            "视觉为主"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "lidar_count",
+      "name": "激光雷达",
+      "category": "智驾",
+      "type": "radio",
+      "default": "zero",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "zero",
+          "name": "0 颗",
+          "effects": {
+            "weight_delta": 0,
+            "price_delta": 0,
+            "config_score": 0
+          },
+          "tags": [
+            "纯视觉方案"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "one",
+          "name": "1 颗",
+          "effects": {
+            "weight_delta": 15,
+            "price_delta": 8000,
+            "config_score": 8
+          },
+          "tags": [
+            "前向主雷达"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "three",
+          "name": "3 颗",
+          "effects": {
+            "weight_delta": 40,
+            "price_delta": 18000,
+            "config_score": 18
+          },
+          "tags": [
+            "前 1 + 侧 2",
+            "360° 覆盖"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "adas_level",
+      "name": "能力等级",
+      "category": "智驾",
+      "type": "radio",
+      "default": "l2",
+      "tier": "p0",
+      "choices": [
+        {
+          "id": "l2",
+          "name": "L2",
+          "effects": {
+            "config_score": 5
+          },
+          "tags": [
+            "基础辅助",
+            "驾驶员始终接管"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "highway_noa",
+          "name": "高速 NOA",
+          "effects": {
+            "config_score": 15
+          },
+          "tags": [
+            "高速自主变道进出匝道"
+          ],
+          "requires": [
+            "lidar_count_one"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "city_noa",
+          "name": "城市 NOA",
+          "effects": {
+            "config_score": 25
+          },
+          "tags": [
+            "城市场景全自主"
+          ],
+          "requires": [
+            "lidar_count_one"
+          ],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "center_screen",
+      "name": "中控屏",
+      "category": "座舱",
+      "type": "radio",
+      "default": "s156",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "s128",
+          "name": "12.8 寸",
+          "effects": {
+            "price_delta": 0,
+            "config_score": 3
+          },
+          "tags": [
+            "够用",
+            "成本低"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "s156",
+          "name": "15.6 寸",
+          "effects": {
+            "price_delta": 2000,
+            "config_score": 6
+          },
+          "tags": [
+            "主流尺寸"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "s172",
+          "name": "17.2 寸",
+          "effects": {
+            "price_delta": 4000,
+            "config_score": 10
+          },
+          "tags": [
+            "大屏党",
+            "影院感"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "rear_screen",
+      "name": "后排屏",
+      "category": "座舱",
+      "type": "radio",
+      "default": "none",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "none",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "has_rear",
+          "name": "有",
+          "effects": {
+            "price_delta": 6000,
+            "config_score": 8
+          },
+          "tags": [
+            "后排娱乐"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "fridge",
+      "name": "车载冰箱",
+      "category": "座舱",
+      "type": "radio",
+      "default": "none",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "none",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "compressor",
+          "name": "压缩机式",
+          "effects": {
+            "price_delta": 3000,
+            "config_score": 6
+          },
+          "tags": [
+            "可结冰",
+            "夏天神器"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "hud",
+      "name": "HUD",
+      "category": "座舱",
+      "type": "radio",
+      "default": "none",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "none",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "whud",
+          "name": "W-HUD",
+          "effects": {
+            "price_delta": 2500,
+            "config_score": 5
+          },
+          "tags": [
+            "风挡投影"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "arhud",
+          "name": "AR-HUD",
+          "effects": {
+            "price_delta": 8000,
+            "config_score": 12
+          },
+          "tags": [
+            "增强现实",
+            "更炫"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "panoramic_roof",
+      "name": "全景天幕",
+      "category": "座舱",
+      "type": "radio",
+      "default": "none",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "none",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "has_roof",
+          "name": "有",
+          "effects": {
+            "price_delta": 4000,
+            "config_score": 8
+          },
+          "tags": [
+            "采光好",
+            "显高档"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "ambient_light",
+      "name": "氛围灯",
+      "category": "座舱",
+      "type": "radio",
+      "default": "none",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "none",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "l64",
+          "name": "64 色",
+          "effects": {
+            "price_delta": 1500,
+            "config_score": 5
+          },
+          "tags": [
+            "车内更温馨"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "soft_close_door",
+      "name": "电吸门",
+      "category": "座舱",
+      "type": "radio",
+      "default": "has",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "has",
+          "name": "有",
+          "effects": {
+            "price_delta": 3500,
+            "config_score": 6
+          },
+          "tags": [
+            "高级感",
+            "不夹手"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "no_soft",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "seat_material",
+      "name": "材质",
+      "category": "座椅",
+      "type": "radio",
+      "default": "faux",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "fabric",
+          "name": "织物",
+          "effects": {
+            "price_delta": 0,
+            "config_score": 0
+          },
+          "tags": [
+            "透气",
+            "便宜"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "faux",
+          "name": "仿皮",
+          "effects": {
+            "price_delta": 2000,
+            "config_score": 4
+          },
+          "tags": [
+            "好打理"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "nappa",
+          "name": "Nappa 真皮",
+          "effects": {
+            "price_delta": 12000,
+            "config_score": 15
+          },
+          "tags": [
+            "顶级手感",
+            "豪华"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "seat_function",
+      "name": "功能",
+      "category": "座椅",
+      "type": "radio",
+      "default": "none_seat",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "none_seat",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "heat",
+          "name": "加热",
+          "effects": {
+            "price_delta": 1500,
+            "config_score": 4
+          },
+          "tags": [
+            "冬天必备"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "vent",
+          "name": "通风",
+          "effects": {
+            "price_delta": 3000,
+            "config_score": 6
+          },
+          "tags": [
+            "夏天必备"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "massage",
+          "name": "按摩",
+          "effects": {
+            "price_delta": 8000,
+            "config_score": 12
+          },
+          "tags": [
+            "长途不累"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "zero_gravity",
+      "name": "零重力座椅",
+      "category": "座椅",
+      "type": "radio",
+      "default": "none_zg",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "none_zg",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "has_zg",
+          "name": "有",
+          "effects": {
+            "price_delta": 7000,
+            "config_score": 10
+          },
+          "tags": [
+            "躺平休息"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "seat_layout",
+      "name": "布局",
+      "category": "座椅",
+      "type": "radio",
+      "default": "s5",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "s4",
+          "name": "4 座",
+          "effects": {
+            "weight_delta": -80,
+            "config_score": 5
+          },
+          "tags": [
+            "空间最大",
+            "后排像VIP"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "s5",
+          "name": "5 座",
+          "effects": {
+            "weight_delta": 0,
+            "config_score": 3
+          },
+          "tags": [
+            "主流",
+            "全家够用"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "s6",
+          "name": "6 座",
+          "effects": {
+            "weight_delta": 50,
+            "config_score": 6
+          },
+          "tags": [
+            "第二排独立",
+            "舒适"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "s7",
+          "name": "7 座",
+          "effects": {
+            "weight_delta": 80,
+            "config_score": 8
+          },
+          "tags": [
+            "多人出行"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "audio_brand",
+      "name": "品牌",
+      "category": "音响",
+      "type": "radio",
+      "default": "normal",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "normal",
+          "name": "普通",
+          "effects": {
+            "price_delta": 0,
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "dynaudio",
+          "name": "丹拿",
+          "effects": {
+            "price_delta": 6000,
+            "config_score": 8
+          },
+          "tags": [
+            "调音好",
+            "人声靓"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "burmester",
+          "name": "柏林之声",
+          "effects": {
+            "price_delta": 15000,
+            "config_score": 15
+          },
+          "tags": [
+            "顶级品牌",
+            "环绕"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "speaker_count",
+      "name": "扬声器数量",
+      "category": "音响",
+      "type": "radio",
+      "default": "sp6",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "sp6",
+          "name": "6 个",
+          "effects": {
+            "price_delta": 0,
+            "config_score": 3
+          },
+          "tags": [
+            "够用"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "sp12",
+          "name": "12 个",
+          "effects": {
+            "price_delta": 4000,
+            "config_score": 8
+          },
+          "tags": [
+            "环绕立体"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "sp20",
+          "name": "20 个",
+          "effects": {
+            "price_delta": 12000,
+            "config_score": 15
+          },
+          "tags": [
+            "天花板",
+            "耳朵怀孕"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "name": "车漆",
+      "category": "外观",
+      "type": "radio",
+      "default": "solid",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "solid",
+          "name": "素色",
+          "effects": {
+            "price_delta": 0,
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "metallic",
+          "name": "金属漆",
+          "effects": {
+            "price_delta": 3000,
+            "config_score": 5
+          },
+          "tags": [
+            "显质感"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "matte",
+          "name": "哑光",
+          "effects": {
+            "price_delta": 8000,
+            "config_score": 10
+          },
+          "tags": [
+            "运动感",
+            "不好保养"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "wheel_style",
+      "name": "轮毂样式",
+      "category": "外观",
+      "type": "radio",
+      "default": "w5",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "w1",
+          "name": "经典五辐",
+          "effects": {
+            "config_score": 2
+          },
+          "tags": [
+            "稳重大气"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "w2",
+          "name": "双五辐",
+          "effects": {
+            "config_score": 3
+          },
+          "tags": [
+            "运动感"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "w3",
+          "name": "多辐密集",
+          "effects": {
+            "config_score": 3
+          },
+          "tags": [
+            "豪华感"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "w4",
+          "name": "空气动力学",
+          "effects": {
+            "cd_delta": -0.005,
+            "weight_delta": 2,
+            "config_score": 5
+          },
+          "tags": [
+            "降风阻",
+            "增续航"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "w5",
+          "name": "锻造轻量化",
+          "effects": {
+            "weight_delta": -4,
+            "price_delta": 5000,
+            "config_score": 8
+          },
+          "tags": [
+            "轻量",
+            "性能党"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "spoiler_kit",
+      "name": "尾翼 / 包围",
+      "category": "外观",
+      "type": "radio",
+      "default": "none_kit",
+      "tier": "p1",
+      "choices": [
+        {
+          "id": "none_kit",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "has_kit",
+          "name": "有",
+          "effects": {
+            "cd_delta": -0.008,
+            "weight_delta": 6,
+            "price_delta": 4000,
+            "config_score": 8
+          },
+          "tags": [
+            "降风阻",
+            "下压力",
+            "好看"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "transmission",
+      "name": "变速箱类型",
+      "category": "动力",
+      "type": "radio",
+      "default": "at8",
+      "tier": "p2",
+      "choices": [
+        {
+          "id": "at8",
+          "name": "AT",
+          "effects": {
+            "weight_delta": 30,
+            "price_delta": 0,
+            "config_score": 3
+          },
+          "tags": [
+            "自动",
+            "平顺"
+          ],
+          "requires": [],
+          "conflicts": [
+            "energy_type_bev"
+          ]
+        },
+        {
+          "id": "dct",
+          "name": "DCT",
+          "effects": {
+            "weight_delta": 20,
+            "price_delta": -1500,
+            "config_score": 5
+          },
+          "tags": [
+            "双离合",
+            "换档快"
+          ],
+          "requires": [],
+          "conflicts": [
+            "energy_type_bev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rear_wheel_steer",
+      "name": "后轮转向",
+      "category": "底盘",
+      "type": "radio",
+      "default": "none_rws",
+      "tier": "p2",
+      "choices": [
+        {
+          "id": "none_rws",
+          "name": "无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "has_rws",
+          "name": "有",
+          "effects": {
+            "price_delta": 12000,
+            "weight_delta": 15,
+            "config_score": 12
+          },
+          "tags": [
+            "减小转弯半径",
+            "高速稳定"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "tire_spec",
+      "name": "轮胎品牌与规格",
+      "category": "底盘",
+      "type": "radio",
+      "default": "default_tire",
+      "tier": "p2",
+      "choices": [
+        {
+          "id": "default_tire",
+          "name": "原厂轮胎",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "pirelli",
+          "name": "倍耐力 P Zero",
+          "effects": {
+            "price_delta": 3000,
+            "config_score": 5
+          },
+          "tags": [
+            "抓地力强",
+            "高性能"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "body_material",
+      "name": "车身材料",
+      "category": "底盘",
+      "type": "radio",
+      "default": "steel",
+      "tier": "p2",
+      "choices": [
+        {
+          "id": "steel",
+          "name": "高强度钢",
+          "effects": {
+            "weight_delta": 0,
+            "price_delta": 0,
+            "config_score": 2
+          },
+          "tags": [
+            "安全",
+            "成本低"
+          ],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "aluminum",
+          "name": "铝合金",
+          "effects": {
+            "weight_delta": -120,
+            "price_delta": 15000,
+            "config_score": 10
+          },
+          "tags": [
+            "轻量化",
+            "降车重"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "extras_cockpit",
+      "name": "香氛 / 无线充电 / 电动尾门",
+      "category": "座舱",
+      "type": "radio",
+      "default": "none_extras",
+      "tier": "p2",
+      "choices": [
+        {
+          "id": "none_extras",
+          "name": "都无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "has_extras",
+          "name": "全有",
+          "effects": {
+            "price_delta": 4000,
+            "config_score": 8
+          },
+          "tags": [
+            "便利性"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "exterior_tweaks",
+      "name": "双拼色车顶 / 灯组样式",
+      "category": "外观",
+      "type": "radio",
+      "default": "none_ext",
+      "tier": "p2",
+      "choices": [
+        {
+          "id": "none_ext",
+          "name": "都无",
+          "effects": {
+            "config_score": 0
+          },
+          "tags": [],
+          "requires": [],
+          "conflicts": []
+        },
+        {
+          "id": "has_ext",
+          "name": "有",
+          "effects": {
+            "price_delta": 3500,
+            "config_score": 8
+          },
+          "tags": [
+            "个性化"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    }
+  ]
+}

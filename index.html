@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111318" />
+  <title>车沙盒 · 造一辆你理想中的车</title>
+  <!-- 无框架、无构建工具：直接原生 ES Module -->
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>车沙盒<span>car-sandbox</span></h1>
+    <p>拖滑块，看它变成什么样</p>
+  </header>
+
+  <p id="fatal" class="fatal" hidden></p>
+
+  <!-- 顶部常驻三个数字卡片（SPEC §4.3）：破百 / 续航 / 制造成本 -->
+  <section class="readout">
+    <article class="card" id="card-accel">
+      <div class="card-label">破百</div>
+      <div class="card-value"><span id="val-accel">—</span><em>s</em></div>
+      <div class="card-sub">0–100 km/h</div>
+    </article>
+    <article class="card" id="card-range">
+      <div class="card-label">续航</div>
+      <div class="card-value"><span id="val-range">—</span><em>km</em></div>
+      <div class="card-sub">CLTC</div>
+    </article>
+    <article class="card" id="card-cost">
+      <div class="card-label">制造成本</div>
+      <div class="card-value"><span id="val-cost">—</span><em>万</em></div>
+      <div class="card-sub">BOM 估算</div>
+    </article>
+  </section>
+
+  <p id="extras" class="extras"></p>
+  <p id="warn" class="warn" hidden></p>
+
+  <!-- 车图区留给板块 5；先占位，避免假装已经画出来了 -->
+  <section class="stage">
+    <p>参数化车图与「找最像的 3 辆车」在板块 5 实现。</p>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab on" data-tab="params">参数</button>
+    <button type="button" class="tab" data-tab="config">配置</button>
+  </nav>
+
+  <main>
+    <section id="panel-params" class="panel"></section>
+    <section id="panel-config" class="panel" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <p>破百 / 续航按 CLTC 口径由引擎公式算出；制造成本是 BOM 估算，不是售价。</p>
+    <p>轴距 / 离地间隙 / 溜背角 / 轮径 / 排量暂未接入引擎，拖动不会改变数字（ARCH 3.2 ⏳）。</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
