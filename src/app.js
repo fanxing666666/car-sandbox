@@ -43,6 +43,7 @@ let rafId = 0;                             // 车图按帧刷新，跟手
 let last = { accel: null, range: null, cost: null };
 let matchCfg = null;                       // data/match_data.json：匹配口径 + 候选库
 let library = [];                          // 候选车型（来自 matchCfg.library）
+let matchUnlocked = false;                  // 只有走完 7 步整备后才出现结果区（验收①）
 
 const els = {
   fatal: $('#fatal'),
@@ -97,7 +98,15 @@ async function init() {
   }
 
   // 从 URL 还原（刷新 / 分享链接）
-  const restored = decodeState(location.search, (itemId, choiceId) =>
+  // 结果区的解锁标记：放在 URL 里的 UI 状态（不是 CarInput 字段），
+  // 这样分享链接一打开就能看到结果（ARCH 3.6 的 built=1）。
+  // decodeState 不认识 built，会当成"未知参数"报警，所以先把这一项摘掉再解。
+  const urlParams = new URLSearchParams(location.search);
+  if (urlParams.get('built') === '1') matchUnlocked = true;
+  urlParams.delete('built');
+  const restoredSearch = urlParams.toString() ? `?${urlParams.toString()}` : '';
+
+  const restored = decodeState(restoredSearch, (itemId, choiceId) =>
     Boolean(itemsById.get(itemId)?.choices.some((c) => c.id === choiceId)),
   );
   Object.assign(state, restored);
@@ -120,6 +129,12 @@ async function init() {
   buildPlan();
   stepIndex = custom ? Math.min(1, steps.length - 1) : 0;
   maxStep = custom ? steps.length - 1 : 0;
+
+  // built=1 = 别人分享的是一台已整备完的车：直接进完成态，不逼对方再走一遍 7 步
+  if (matchUnlocked) {
+    done = true;
+    stepIndex = steps.length - 1;
+  }
 
   bindChrome();
   paintAdvanced();
@@ -167,9 +182,13 @@ function bindChrome() {
   els.next.addEventListener('click', () => {
     if (done) {
       // 「重新开始」只回到第 0 步，参数原样保留（不偷偷清空）
+      // 结果区跟着收起：重新开始 = 回到未整备态，URL 里的 built=1 一并去掉
+      // （「回去改」不走这里，卡片会留着，不然验收④改滑块看不到变化）
       stepIndex = 0;
       done = false;
+      matchUnlocked = false;
       paintStep();
+      render();
       return;
     }
     if (stepIndex < steps.length - 1) {
@@ -181,7 +200,9 @@ function bindChrome() {
       return;
     }
     done = true;
+    matchUnlocked = true;   // 走完 7 步才解锁结果区，之后回退改参数也留着并实时重算
     paintStep();
+    render();               // 解锁后立刻算一次，别等下一次滑块输入
     // 整备完成后把结果区带进视野（匹配卡片就在步骤卡片下方）
     if (!els.match.hidden) els.match.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
@@ -567,9 +588,13 @@ function render() {
   paintMatch(result, legal);
 
   // 状态进 URL：只写与默认不同的项，刷新与分享都能还原（ARCH 3.6，无 step 键）
+  // built=1 是 UI 状态而非车辆参数：整备完成后才写，分享/刷新时据此直接展开结果区
   const qs = encodeState(state, configOrder);
+  const parts = qs ? [qs.slice(1)] : [];
+  if (matchUnlocked) parts.push('built=1');
+  const search = parts.length ? `?${parts.join('&')}` : '';
   try {
-    history.replaceState(null, '', qs || location.pathname);
+    history.replaceState(null, '', search || location.pathname);
   } catch (err) {
     console.warn('[url] 当前环境不允许改地址栏:', err);
   }
@@ -646,11 +671,12 @@ function paintExtras(result, effects, legal) {
  *
  * 数字全部来自 match.js（match.py 的翻译）：本函数只负责把 CarInput + EngineResult
  * 递进去、把 MatchResult 交给 result.js 渲染，不在前端重算距离、重排、截断。
+ * 出现时机：走完 7 步整备才解锁（验收①），解锁后回退改参数时留着并跟着实时重算。
  * 配置非法时（ARCH 3.8）没有可信的 EngineResult，匹配区整块隐藏，不给旧结果充数。
  */
 function paintMatch(result, legal) {
   if (!matchCfg) return;                   // 数据没加载成功时保留 init 里的说明，不覆盖
-  if (!legal || !result) {
+  if (!matchUnlocked || !legal || !result) {
     els.match.hidden = true;
     els.match.innerHTML = '';
     return;
