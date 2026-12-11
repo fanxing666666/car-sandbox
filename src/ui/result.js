@@ -91,7 +91,7 @@ function diffRow(diff, spec, isEv) {
     const within = diff.delta === 0;
     return `<li class="d-row ${toneOf(diff)}">
       <div class="d-line"><span class="d-label">${label}</span>
-        <span class="d-delta">${within ? '带内' : `${fmtDelta(diff.delta, '元')}（${fmtPct(diff.delta_pct)}）`}</span>
+        <span class="d-delta">${within ? `带内（${fmtPct(diff.delta_pct)}）` : `${fmtDelta(diff.delta, '元')}（${fmtPct(diff.delta_pct)}）`}</span>
       </div>
       <div class="d-sub">你的成本带 ${fmtWan(diff.band_low)} – ${fmtWan(diff.band_high)}　·　它 ${fmtWan(diff.car)}</div>
     </li>`;

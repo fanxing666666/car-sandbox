@@ -474,6 +474,30 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
   border-radius: 4px;
 }
 
+/* ===== LLM 解读（板块 6）=====
+   只在四张卡片下方补一段话：左侧一条电光蓝细边表明这是"解读"而非引擎数字。
+   失败时整块 hidden，不占位、不留骨架屏。 */
+.explain {
+  margin-top: 10px;
+  padding: 12px 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: 14px;
+}
+.explain-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--text);
+}
+.explain-tag {
+  margin: 7px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: #4e5460;
+}
+
 /* ===== 页脚 ===== */
 .foot {
   margin-top: 18px;

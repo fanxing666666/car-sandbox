@@ -40,7 +40,8 @@
 | 匹配引擎 | `src/match/` | JS | 加权欧氏距离 → Top3（`match.js`，`scripts/match.py` 的逐项翻译） | ✅ 板块 5，与 Python 版逐字段对齐 |
 | 状态管理 | `src/state/` | JS | CarInput 默认值与钳位（`car_input.js`）+ URL 编解码（`url.js`） | ✅ 板块 4 |
 | 渲染 | `src/render/` | JS | SVG 参数化车图；当前只有侧视 `car_svg.js` | 🟡 侧视已交付（板块 4.5），正/俯视待做 |
-| 交互编排 | `src/ui/` | JS | 造车台步骤表（`steps.js`）：6 步 + 条件步骤 + 进阶设置分组；结果仪表与匹配卡片（`result.js`，只吃 MatchResult 不改数） | ✅ 板块 4.5 / 5 |
+| 交互编排 | `src/ui/` | JS | 造车台步骤表（`steps.js`）：6 步 + 条件步骤 + 进阶设置分组；结果仪表与匹配卡片（`result.js`，只吃 MatchResult 不改数）；AI 解读段（`explain.js`，防抖 / 缓存 / 静默降级） | ✅ 板块 4.5 / 5 / 6 |
+| 解读服务 | `backend/` | Python | `main.py`（FastAPI `POST /api/explain` + 同源托管）、`prompt.py`（上下文压缩 + 系统约束）、`verify.py`（数字白名单 / 禁词 / 长度，可单跑） | ✅ 板块 6 |
 | 预设数据 | `src/data/` | JS | 4 个起手预设（`presets.js`）；每个值必须是 `options.yaml` 里真实存在的 choice id | ✅ 板块 4.5 |
 | 样式 | `src/styles.css` | CSS | 墨黑底 + 电光蓝仅作焦点，手机优先 | ✅ 板块 4 |
 | Python 原型 | `scripts/` | Python | 引擎原型 + 标定（**参考实现**） | ✅ |
@@ -288,6 +289,49 @@
 - `legal=false` 时，前端**不显示任何性能数字**，只显示 `violations`。
 - 同一问题只报一条，不要正反各报一次（当前 Python 侧会双向报，属已知问题）。
 
+### 3.9 AI 解读接口（板块 6）
+
+**请求** `POST /api/explain`（同源，前端 `src/ui/explain.js` 调用）：
+
+```json
+{
+  "engine_result": {"...": "ARCH 3.3 原样"},
+  "match_result": {"...": "ARCH 3.5 原样"},
+  "car_brief": {"is_ev": true, "energy_type": "bev"}
+}
+```
+
+`car_brief` 只承载"模型不该从数字里猜的事"（动力形式决定禁用词与维度过滤），不参与任何计算。
+
+**成功** `200`：
+
+```json
+{"text": "最像的是……", "chars": 92, "limit": 120}
+```
+
+**失败**（前端一律整块隐藏，`message` 只给人看，不渲染）：
+
+| 状态 | `error` | 含义 |
+|---|---|---|
+| 400 | `no_match` | 没有匹配结果，没有可解读的东西 |
+| 503 | `no_api_key` | 服务端没配 `DEEPSEEK_API_KEY`（预期状态，不算报错） |
+| 502 | `upstream_error` | 模型服务不可达 / 超时（总预算 8s） |
+| 422 | `verify_failed` | 文案没通过数字白名单 / 禁词 / 长度，已重试 1 次仍不合格 |
+
+**规则**
+- **单轮、无状态**：不吃对话历史、不给模型工具；模型不许反过来调引擎"再算一遍"。
+- **上下文只放解读需要的东西**：`your_car`（破百 / 整备质量 / 成本万，纯电另加续航）、
+  `best_match`（brand + car_name + 相似度百分数）、`gaps`（按 `|delta_pct|` 取前 2，差值为 0 的不给）、
+  `price_gap`（售价带 / 带内与否）。**不给 Top2 / Top3**，避免模型把它们也念一遍。
+- **数字校验**：抽出的每个数字必须命中 `EngineResult` / `MatchResult` 的数值集合（容差 `0.051`），
+  只允许三类展示换算：元→万元、`mm` 维度→米、`similarity` / 权重 0~1→百分数；
+  另外放行结构数字（第 1~3 名、3 辆车、8 个维度）与车型名里的数字（Model 3 / 2027款 / 380TSI）。
+- **动力形式分流**：非纯电用户车，文案禁止出现"电池""续航"，且上下文里直接剔掉这两维。
+- **长度**：正文引导 70~110 汉字（最多 3 句），**硬上限 120 字**（去掉空白后的字符数）；超长重试 1 次，
+  重试消息里带上"上一轮具体原因"，仍不合格则整段丢弃，不截断。
+- **价格**：只有 `price_gap.inside_band=false` 才让模型说一句贵 / 便宜多少；落在成本带内就不提价格。
+- **key 不进仓库**：`backend/main.py` 读 `.env`（已被 `.gitignore`），仓库只留 `.env.example`；日志不打 key。
+
 ## 4. 契约变更流程
 
 | 变更类型 | 例子 | 要求 |
@@ -304,7 +348,7 @@
 | 约束 | 值 |
 |------|------|
 | 前端 | 原生 JS ES Module，无框架 |
-| 后端 | P0 无后端，纯静态 |
+| 后端 | 板块 6 起有一个**可选**的同源 FastAPI（`backend/`）：托管 `index.html` + `/src` + `/data`，并提供 `/api/explain`。不用解读时 `python -m http.server` 仍能跑造车台与匹配卡片 |
 | 计算频率 | 100ms 防抖 |
 | 渲染帧率 | 60fps 目标 |
-| LLM 调用 | 不在主链路，失败降级 |
+| LLM 调用 | 不在主链路，失败降级；数字全部走 `verify.py` 白名单 |

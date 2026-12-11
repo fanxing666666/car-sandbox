@@ -24,6 +24,7 @@ import { PRESETS } from './data/presets.js';
 import { buildCarSvg } from './render/car_svg.js';
 import { match } from './match/match.js';
 import { renderResult } from './ui/result.js';
+import { scheduleExplain, hideExplain } from './ui/explain.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -59,6 +60,7 @@ const els = {
   advanced: $('#advanced'),
   advancedBody: $('#advanced-body'),
   match: $('#match'),
+  explain: $('#explain'),
   cards: { accel: $('#card-accel'), range: $('#card-range'), cost: $('#card-cost') },
   values: { accel: $('#val-accel'), range: $('#val-range'), cost: $('#val-cost') },
 };
@@ -679,6 +681,8 @@ function paintMatch(result, legal) {
   if (!matchUnlocked || !legal || !result) {
     els.match.hidden = true;
     els.match.innerHTML = '';
+    // 解读跟着结果区一起收起：它是锦上添花，不是首屏关键路径（板块 6 硬约定 6）
+    hideExplain(els.explain);
     return;
   }
 
@@ -699,6 +703,17 @@ function paintMatch(result, legal) {
   const matchResult = match(carInput, result, library, matchCfg, options);
   els.match.innerHTML = renderResult(matchResult, matchCfg, { isEv: state.is_ev });
   els.match.hidden = false;
+
+  // 板块 6：卡片下方补一段中文解读（600ms 防抖 + 同参数缓存；失败静默收起）
+  scheduleExplain({
+    container: els.explain,
+    engineResult: result,
+    matchResult,
+    carBrief: {
+      is_ev: state.is_ev,
+      energy_type: state.config.energy_type || itemsById.get('energy_type')?.default || 'bev',
+    },
+  });
 }
 
 function showFatal(message) {

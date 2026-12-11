@@ -17,7 +17,7 @@
 
 ---
 
-## 二、当前进度（代码基线 commit `06f9b73`）
+## 二、当前进度（代码基线 commit `1d0a818`；板块 6 改动在工作区，未提交）
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
@@ -32,10 +32,12 @@
 | 内核补排量（2026-12-12） | `engine_displacement_l` 接入：燃油/HEV 时 → 发动机整机质量（65 kg/L）+ 发动机 BOM（6500 元/L）；纯电无视该参数，排量 0 时结果与接入前逐位一致 | ✅ Python / JS 双端对齐，evaluate 基线未漂移 |
 | 结果仪表 + 匹配卡片（板块 5） | `src/match/match.js`（match.py 的 JS 翻译）+ `src/ui/result.js`（仪表 + Top3 卡片）+ `scripts/export_match.py` → `data/match_data.json` | ✅ 7 / 7 条验收已实跑 |
 | 匹配（板块 3） | `scripts/match.py` + `data/match_weights.yaml`：8 维加权欧氏距离 → Top3 + 结构化差异 JSON | ✅ 15 款跑通（40 款待补数据） |
-| P1 LLM | FastAPI / Prompt 工程 / RAG / 数字校验 | ❌ 0% |
+| LLM 解读（板块 6） | `backend/{main,prompt,verify}.py` + `src/ui/explain.js` + `.env.example`：结构化差异 → DeepSeek 一段话 → 数字白名单校验 | ✅ 7 / 7 条验收已实跑（含 ③④⑦ 降级） |
+| P1 LLM 其余 | RAG / 部署期 prompt 调优 | ❌ 0%（本板块只用单轮无状态调用） |
 | 部署 | GitHub Pages / 博客 | ❌ 0% |
 
-**一句话**：P0 全链路打通——拖参数 → 引擎算三个数 → 匹配库找最像的 3 辆真车并逐项说差在哪；下一步是板块 6（LLM 把结构化差异讲成人话，交接卡已写在第六节末尾，开工前先清两笔遗留）。
+**一句话**：P0 全链路已通——拖参数 → 引擎算三个数 → 匹配库找最像的 3 辆真车 → 逐项说差在哪 → 卡片下方一段人话解读（数字全部回查过引擎输出）。
+下一步是板块 7（部署），以及补 3.8 之后的收尾：真实 key 下的文案质量、排量对账（见已知问题 18）。
 
 ---
 
@@ -115,13 +117,36 @@
     所以燃油车的破百对功率、排量、质量都不敏感（200 kW 与 450 kW 都是 7.1 s 左右），
     排量接入后只体现在**整备质量**与**制造成本**两个数上。若要燃油破百对动力敏感，
     得回内核把 `launch_g_ice` 或 `f_max` 的建模方式改掉（属板块 1 变更，需重跑 calibrate）
+18. **排量对账仍未修**：`match.py::_run_engine` 没把 `engine_displacement_l` 传给 `simulate()`，
+    所以燃油车 `match.py --input` 的 EngineResult 与前端算出的整备质量 / 成本不一致。
+    属板块 3 变更（本板块冻结 `scripts/*`，没动）；对账时要么传现成的 `engine_result`，要么单独开板块 3 补这一行
+19. **解读只能经 uvicorn 访问**：用 `python -m http.server` 打开页面时 `/api/explain` 是 404，
+    前端按降级处理（整块隐藏 + 控制台一条 warn），三张卡片与三个数字不受影响。要看到解读必须
+    `uvicorn backend.main:app --port 8000`
+20. **`verify.py` 的白名单口径（刻意放宽的三处，别当成漏洞）**：
+    ① 容差 `0.051`，覆盖"92.94 → 92.9"这种展示取整；
+    ② 额外放行结构数字（第 1~3 名、3 辆车、8 个维度）与**车型名里的数字**（Model 3 / 2027款 / 380TSI）——
+    它们不是引擎数据，但模型点名车型时必然出现；
+    ③ 只做三类换算：元→万元、`mm` 维度→米、`similarity`/权重 0~1→百分数。
+    除此之外的数字一律回查 EngineResult / MatchResult，查不到就整段丢弃
+21. **同源静态托管只挂了 `index.html` + `/src` + `/data`**，没有整目录托管仓库根：
+    `StaticFiles(directory=仓库根)` 会让 `/.env` 可被直接下载。将来新增静态目录必须回 `backend/main.py` 加挂载
+22. **真实模型已验**：填真实 DeepSeek key 后复跑，纯电连跑 3 次全部 200（103 / 106 / 106 字，数字全命中），
+    燃油 1 次 200（68 字，无"电池/续航"）。第一次真跑时暴露过问题：模型按 60~120 字写会写到 138~150 字，
+    重试仍超 → 整段丢弃。已把系统约束收紧到"70~110 个汉字、最多 3 句"并把**上一轮不合格原因**塞进重试消息，
+    现在稳定落在 100 字上下。以后若换模型（`deepseek-reasoner` 等）需重跑一次 ①，仍超长就继续调 prompt，不许放宽校验
+23. **120 字是硬上限**，按去掉空白后的字符数计；模型超长会重试一次，仍超长就整段不显示
+    （宁可没有解读，也不截断成半句或标注"约 120 字"）
+24. **品牌会被念两遍**：匹配库的 `car_name` 自带品牌（`特斯拉 Model 3 2027款 …`），卡片渲染 brand + car_name，
+    于是卡片固定出现"特斯拉 特斯拉 Model 3"；文案是否重复取决于模型（实测 3 次里有 1 次跟着卡片重复）。
+    属板块 2/3 的数据口径（改库要重跑 `export_match.py`），本板块按"模型照抄卡面"处理，没有在前端去重
 
 ---
 
 ## 六、当前所在位置
 
-**已完成：板块 0（契约）、板块 1（内核）、板块 2（数据）、板块 3（匹配）、板块 4（造车台）、板块 4.5（步进式 + 侧视车图）、板块 5（结果仪表 + 匹配卡片）。**
-**下一步：板块 6（LLM：把 MatchResult 的结构化差异讲成人话）—— 交接卡已写在第六节末尾，照它执行即可。**
+**已完成：板块 0（契约）、板块 1（内核）、板块 2（数据）、板块 3（匹配）、板块 4（造车台）、板块 4.5（步进式 + 侧视车图）、板块 5（结果仪表 + 匹配卡片）、板块 6（LLM 解读）。**
+**下一步：板块 7（部署：Pages + 后端托管 + 博客）—— 交接卡待写。**
 契约写在 `docs/ARCH.md` 第 3 节，是全项目唯一的数据格式约定；板块 2 起所有产出必须对上它。
 板块全图见第七节，不要在别处维护第二份路线图。
 
@@ -299,7 +324,36 @@
   - 改了 `data/match_weights.yaml` 或 `data/cars_library.csv` 必须重跑 `python scripts/export_match.py`，
     否则前端仍读旧口径且**不报错**（同已知问题 16）
 
-### 板块 6 交接卡（新会话照此执行）
+### 板块 6 交接卡（已完成，留档）
+
+**完成记录（2026-12-12）**
+
+- **实际产物**：`backend/prompt.py`（上下文压缩 + 系统约束）、`backend/verify.py`（数字白名单 + 禁词 + 长度，可单跑）、
+  `backend/main.py`（FastAPI `POST /api/explain` + 同源托管）、`src/ui/explain.js`（防抖 / 缓存 / 静默降级）、
+  `index.html` 容器、`src/app.js` 触发、`src/styles.css` 排版、`.env.example`；`requirements.txt` 补 fastapi / uvicorn / httpx
+- **模型**：DeepSeek（OpenAI 兼容）。`DEEPSEEK_BASE_URL=https://api.deepseek.com` + `DEEPSEEK_MODEL=deepseek-chat`，
+  换模型只改 `.env` 两行，代码零改动
+- **与交接卡的三处偏差（都是有意的）**：
+  1. **没有整目录托管仓库根**，只挂 `index.html` + `/src` + `/data`：`StaticFiles(directory=仓库根)` 会让人直接下载 `/.env`（已知问题 21）
+  2. 超时用 `asyncio.wait_for` 包了一层并留 0.8s 取消余量：Windows 上 8s 的 socket 超时实测会拖到 8.7~9.4s，
+     扣掉余量后浏览器侧实测 **7.9s 返回 502**（验收④要求"8s 内"）
+  3. 验收⑥从"靠 prompt 自觉"落成**程序判定**：`verify.py` 对非纯电用户车直接禁"电池/续航"两个词（不通过就整段丢弃），
+     同时 `prompt.py` 把这两维从上下文里剔掉
+  4. 真实模型首跑会把"60~120 字"写成 138~150 字，重试也压不下来 → 系统约束改成"70~110 个汉字、最多 3 句"，
+     并把上一轮不合格原因（超长 / 数字对不上 / 禁词）塞进重试消息；价格只在 `inside_band=false` 时才让说
+- **验收实跑（7/7）**：
+
+  | # | 场景 | 怎么跑的 | 结果 |
+  |---|---|---|---|
+  | ① | 卡片下方出现解读，点名 Top1、说中最大差距维 | 真实 DeepSeek key + 浏览器 `?built=1` | ✅ 真模型文案 92.9% 相似度、"续航 −15.7%" 与卡片 #1 完全一致（连跑 3 次均 200） |
+  | ② | 文案喂 `verify.py --case` 逐个数字指来源 | `python backend/verify.py --case cases.json` | ✅ 7 个数字全部"← 数据里的 X" |
+  | ③ | 删 key 重启 → 静默降级 | 8001 端口无 key | ✅ 段落不出现、三卡正常、控制台一条 warn |
+  | ④ | base_url 挂住不回 → 8s 内降级 | 上游 sleep 30s 的 mock | ✅ 浏览器实测 7.9s 得 502，段落不出现，页面可滚动 |
+  | ⑤ | 拖滑块防抖 + 同参数缓存 | Node 直接跑 `explain.js`（8 次连发 / 重复参数 / 失败） | ✅ 拖动中 0 次请求、停手 1 次；同参数复用缓存 |
+  | ⑥ | 燃油车文案不出现"电池""续航" | 真实 key + `?built=1&cfg=energy_type:ice` | ✅ 文案讲「相似度 100.0%、没有明显差距项」，三卡也无电池/续航行 |
+  | ⑦ | 模型编造"零百 3.1 秒" | 上游固定返回假文案的 mock | ✅ 校验器拦下 `[3.1, 1200]`，重试 1 次后整段不显示 |
+
+- **遗留**：真实 key 下的文案质量未验（已知问题 22）；排量对账仍属板块 3（已知问题 18）
 
 **为什么有这一张卡**：板块 5 之后页面能回答"最像哪三辆、差在哪"，但全是数字和差值行，
 用户读不出"所以我这台车到底是个什么车"。本卡把 MatchResult 讲成一段人话，
@@ -382,7 +436,7 @@
 | 4 | 前端·造车台 | index.html + 滑块 + 配置面板 + URL 状态 | 0、1 | 拖滑块数字实时变；刷新恢复；控制台无错 | ✅ |
 | 4.5 | 造车台改步进式 + 侧视车图 | 6 步流程 / 4 预设 / 参数化 SVG 侧视 / 进阶设置 | 4 | 每步 1~3 个决定；车形与数字同步变；姿态只改形不改数；刷新回第 1 步参数不丢 | ✅ 6 / 6 条验收已实跑 |
 | 5 | 前端·可视化 | 结果仪表 + 匹配卡片（车图已在 4.5 完成）；`src/ui/result.js` + `src/match/match.js` + `scripts/export_match.py` → `data/match_data.json` | 0、3、4.5 | 卡片按匹配度排序且与 `match.py` 同输入一致；文案来自 JSON 而非硬编码 | ✅ 7 / 7 条验收已实跑 |
-| 6 | LLM | `backend/` FastAPI（同源托管前端）+ Prompt + `verify.py` 数字校验 → 卡片下一段 60~120 字解读 | 3、4、5 | 每个数字都能在 `engine_result` / `match_result` 里命中，命中不了整段不显示；无 key / 断网静默降级 | 📋 卡已写，未开工 |
+| 6 | LLM | `backend/` FastAPI（同源托管前端）+ Prompt + `verify.py` 数字校验 → 卡片下一段 60~120 字解读 | 3、4、5 | 每个数字都能在 `engine_result` / `match_result` 里命中，命中不了整段不显示；无 key / 断网静默降级 | ✅ 7 / 7 条验收已实跑 |
 | 7 | 部署 | Pages + 后端托管 + 博客 | 6 | 线上手机能打开 | ❌ |
 
 **依赖链**：`0 → 1 → 2 → 3 → 4 → 5 → 6 → 7`，基本串行。3 和 4 可以并行，但前提是先把 0 的契约定死；
@@ -436,5 +490,7 @@ python scripts/calibrate.py       # 重新标定常数
 python scripts/validate.py        # 校验 options.yaml 契约
 python scripts/export_options.py  # 把 options.yaml 导出成前端读的 data/options.json（改了 yaml 就要重跑）
 python scripts/export_match.py    # 把 match_weights.yaml + cars_library.csv 导出成 data/match_data.json（改了两者任一就要重跑）
-python -m http.server 8000        # 起本地静态服务，浏览器打开 http://localhost:8000/ （不能直接双击 index.html）
+uvicorn backend.main:app --port 8000   # 起带解读接口的服务，浏览器打开 http://127.0.0.1:8000/（解读唯一的打开方式）
+python backend/verify.py --case cases.json   # 单独校验一段文案的数字来源（cases.json 里放 engine_result / match_result / text）
+python -m http.server 8000        # 只看造车台与匹配卡片时可用；此模式下 /api/explain 404，解读会静默隐藏
 ```
