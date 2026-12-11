@@ -254,7 +254,7 @@
   - JS 对账：把 5 组 `DEMO_INPUTS` + 架构默认车写成 `in.json`，`python scripts/match.py --input in.json` 与浏览器同一台车的输出逐字段比
   - `python -m http.server 8000` + 浏览器实跑（`file://` 打不开 fetch）
   - 改了 `match_weights.yaml` 必须重跑 `scripts/export_match.py`，否则前端仍读旧权重且**不报错**（同已知问题 16 的静默不一致）
-- **结果**（本次会话，实测记录；代码待提交）：
+- **结果**（本次会话，实测记录；代码提交 `e9c91bd`，文档提交 `eecb905`）：
   - 产物：`scripts/export_match.py` → `data/match_data.json`（8 维 + 展示中文名 + 三档中文名 + 15 款库）；
     `src/match/match.js`（`computeDimWeights` / `buildUserVector` / `priceBand` / `zValue` / `buildDiffs` / `match` 全套翻译）；
     `src/ui/result.js`（Top1 半圆相似度仪表 + 三档权重 + 3 张卡片）；`index.html` / `src/app.js` / `src/styles.css` 接线
