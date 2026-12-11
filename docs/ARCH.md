@@ -32,19 +32,26 @@
 
 ## 2. 模块划分
 
-| 模块 | 目录 | 语言 | 职责 |
-|------|------|------|------|
-| 仿真引擎 | `src/engine/` | JS | 参数 → 性能 / 成本 |
-| 约束规则 | `src/rules/` | JS | 互斥 / 依赖 / 预算 解释器 |
-| 匹配引擎 | `src/match/` | JS | 加权欧氏距离 → Top3 |
-| 状态管理 | `src/state/` | JS | URL 编解码 |
-| 渲染 | `src/render/` | JS | SVG 三视图参数化渲染 |
-| Python 原型 | `scripts/` | Python | 引擎原型 + 标定（**参考实现**） |
-| 数据 | `data/` | YAML / CSV | 配置目录 + 车型库 |
+| 模块 | 目录 | 语言 | 职责 | 状态 |
+|------|------|------|------|------|
+| 应用入口 | `src/app.js` | JS | 装配与生命周期：事件 → 状态 → 引擎 → 渲染 → URL | ✅ 板块 4 |
+| 仿真引擎 | `src/engine/` | JS | 参数 → 性能 / 成本（`simulate.js` / `config.js` / `constants.js`） | ✅ 板块 4，与 Python 版逐位对齐 |
+| 约束规则 | `src/rules/` | JS | 互斥 / 依赖 / 预算 解释器 | ❌ 未建：规则目前分散在 `src/engine/config.js`（conflicts / requires 检查）与配置目录数据里 |
+| 匹配引擎 | `src/match/` | JS | 加权欧氏距离 → Top3 | ❌ 未建：匹配仍由 `scripts/match.py` 提供，前端移植随板块 5 |
+| 状态管理 | `src/state/` | JS | CarInput 默认值与钳位（`car_input.js`）+ URL 编解码（`url.js`） | ✅ 板块 4 |
+| 渲染 | `src/render/` | JS | SVG 参数化车图；当前只有侧视 `car_svg.js` | 🟡 侧视已交付（板块 4.5），正/俯视待做 |
+| 交互编排 | `src/ui/` | JS | 造车台步骤表（`steps.js`）：6 步 + 条件步骤 + 进阶设置分组 | ✅ 板块 4.5 |
+| 预设数据 | `src/data/` | JS | 4 个起手预设（`presets.js`）；每个值必须是 `options.yaml` 里真实存在的 choice id | ✅ 板块 4.5 |
+| 样式 | `src/styles.css` | CSS | 墨黑底 + 电光蓝仅作焦点，手机优先 | ✅ 板块 4 |
+| Python 原型 | `scripts/` | Python | 引擎原型 + 标定（**参考实现**） | ✅ |
+| 数据 | `data/` | YAML / CSV / JSON | 配置目录 + 车型库 + 前端读取的 `options.json` | ✅ |
 
 > **参考实现 vs 交付实现**：物理公式以 `scripts/` 的 Python 版为准（它用 6 款真实车标定过）。
 > 移植到 JS 时只允许"翻译"，不允许"顺手改参数"。两边必须产出第 3 节同一套 JSON 契约。
-> `src/` 目录**当前不存在**，由板块 4/5 创建；本节第 2 行起是目标架构，不是现状。
+>
+> 上表状态口径：✅ 已有代码且通过验收｜🟡 部分交付｜❌ 尚未创建，别照着 import。
+> `src/` 已按上表落地到板块 4.5，只剩 `src/rules/` 与 `src/match/` 两格未建——
+> 在它们建起来之前，约束检查走 `src/engine/config.js`，匹配走 `scripts/match.py`。
 
 ## 3. 接口契约
 
