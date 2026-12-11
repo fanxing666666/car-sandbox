@@ -1,0 +1,115 @@
+# car-sandbox 匹配权重配置 data/match_weights.yaml
+# 契约：docs/ARCH.md 3.5（MatchResult）
+#
+# 为什么单独拆一个文件：
+#   权重和归一化区间是"口径"，不是"物理定律"。口径会随用户反馈调整，
+#   物理常数会随标定调整，两者的变更节奏和风险完全不同，所以不写死在代码里。
+#   改本文件不需要动 match.py，也不需要重跑 calibrate / evaluate。
+#
+# 三条硬约定（HANDOFF 板块 3 交接卡）：
+#   1. 8 维加权欧氏距离；售价维度权重 = 其他维度的 0.5 倍（抵消品牌溢价）
+#   2. 归一化用"固定基准区间"，不用库内 min/max
+#      —— 否则库从 15 款扩到 100 款时 min/max 会变，同一台用户车的相似度整体漂移，
+#         Top3 会莫名其妙换人。固定区间保证"库变大，排序不变，只是多出新的候选"
+#   3. 权重分母是"本次实际参与的维度"（缺失维度会被剔除并重新归一化）
+
+meta:
+  version: 1
+  updated: "2026-12-11"
+  note: 权重与归一化区间唯一来源；改这里不用改 match.py
+
+match:
+  # Top N：ARCH 3.5 规定 matches 恰好 3 条（库不足 3 辆时返回实际数量）
+  top_n: 3
+  # 售价维度的降权系数：真实车价格含品牌溢价，用户车只有成本带，
+  # 价格是全维度里唯一"模型算不准 + 口径不一致"的维度，按其他维度的一半计权
+  price_dim_weight_factor: 0.5
+  # 用户车售价带的右边界倍率：band = [成本, 成本 × 1.55]
+  # 1.55 = 6 款标定车实测最大溢价率 52% + 3 个点余量（见 ARCH 3.5 / HANDOFF 三）
+  price_band_high_factor: 1.55
+  # diffs 里的"是否达标"阈值（%）：与 evaluate.py 的 15% 误差线同一口径
+  within_tolerance_pct: 15
+
+# 三档权重（面向用户的三大诉求），三者之和必须为 1
+# 输出 MatchResult.weights_used 复现的是"售价降权再归一化之后"的各档实际占比，
+# 所以纯电车型看到的三档不会刚好等于这里的 0.4 / 0.3 / 0.3，这是售价降权的正常结果
+profile:
+  performance: 0.4   # 性能：动力
+  space: 0.3         # 空间：尺寸与座位
+  economy: 0.3       # 经济：电池、续航、价格
+
+# 8 个匹配维度。顺序 = MatchResult.dimension_order（不许乱，前端和 LLM 都按这个顺序读）
+#
+# 字段说明：
+#   metric    引擎/库/契约里的字段名
+#   group     所属档位，必须在 profile 里
+#   unit      单位（只用于展示，值本身是纯数字）
+#   weight    档内相对权重：同档内各维度按此比例分该档的权重
+#   norm      固定归一化区间 [lo, hi]，用于 z = |Δ| / (hi − lo)，结果截断到 [0,1]
+#   price_dim 标记售价维度（走价带逻辑 + 降权）
+dimensions:
+  # ---- 长度（空间档，档内最重）----
+  - metric: length_mm
+    group: space
+    unit: mm
+    weight: 1.0
+    # 区间取 ARCH 3.2 CarInput 的车长滑杆范围，与用户能拖出来的范围一致
+    norm: [3800, 5300]
+
+  # ---- 轴距（空间档，档内最重）----
+  - metric: wheelbase_mm
+    group: space
+    unit: mm
+    weight: 1.0
+    # 轴距滑杆范围（ARCH 3.2）
+    norm: [2400, 3300]
+
+  # ---- 车高（空间档）----
+  - metric: height_mm
+    group: space
+    unit: mm
+    weight: 0.6
+    # 车高区分度低于车长：1450 和 1490 的轿车用户感知差别不大，降权
+    norm: [1300, 1900]
+
+  # ---- 动力（性能档）----
+  - metric: power_kw
+    group: performance
+    unit: kW
+    weight: 1.0
+    # 下限 50 覆盖小排量燃油（朗逸 81kW），上限 500 覆盖性能纯电，留 100 余量
+    norm: [50, 500]
+
+  # ---- 电池（经济档）----
+  - metric: battery_kwh
+    group: economy
+    unit: kWh
+    weight: 1.0
+    # 下限取 30：30kWh 以下只有微型车/插混，不是匹配目标（ARCH 3.2 滑杆上限 130）
+    norm: [30, 130]
+
+  # ---- 续航（经济档）----
+  - metric: range_cltc_km
+    group: economy
+    unit: km
+    weight: 1.0
+    # 300 以下当前库里没有，1000 以上是 150kWh 大电池的极限，留余量
+    norm: [300, 1000]
+
+  # ---- 售价（经济档，降权 0.5）----
+  - metric: price_cny
+    group: economy
+    unit: 元
+    weight: 1.0
+    # 8 万（库内最低 10.5 万，向下留余量）~ 40 万（库内最高 26 万，向上留余量）
+    # 这个区间同时是"价带超出量"的分母：超出 32 万 = 归一化差 1.0
+    norm: [80000, 400000]
+    price_dim: true
+
+  # ---- 座位（空间档）----
+  - metric: seats
+    group: space
+    unit: 座
+    weight: 0.6
+    # 4/5/6/7 座是硬性诉求，但只有 3 个台阶，跨度小，按 0.6 计
+    norm: [4, 7]
