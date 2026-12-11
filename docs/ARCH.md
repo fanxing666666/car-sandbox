@@ -151,13 +151,13 @@
       "diffs": [
         {"metric": "range_cltc_km", "user": 718, "car": 830,
          "delta": -112, "delta_pct": -13.5, "unit": "km",
-         "weight": 0.3, "missing": false}
+         "weight": 0.3, "missing": false, "within_tolerance": true}
       ]
     }
   ],
   "weights_used": {"performance": 0.4, "space": 0.3, "economy": 0.3},
   "dimension_order": ["length_mm", "wheelbase_mm", "height_mm", "power_kw",
-                      "battery_kwh", "range_cltc_km", "manufacturing_cost_cny", "seats"]
+                      "battery_kwh", "range_cltc_km", "price_cny", "seats"]
 }
 ```
 
@@ -167,6 +167,10 @@
 - `diffs` 按 `|delta_pct|` 从大到小排；`delta = user − car`。
 - 真实车该字段为 `null` 时：`missing: true`，`delta` / `delta_pct` 必须为 `null`，
   且该维度**不参与**距离计算（按剩余维度重新归一化权重）。
+- **`within_tolerance`（是否达标）**：每条 diff 必带。`|delta_pct| ≤ 15` → `true`，
+  阈值 15% 与 `evaluate.py` 的误差线同一口径（改阈值只改 `match_weights.yaml` 的 `within_tolerance_pct`）；
+  `missing: true` 时为 `null`（无可比性，不能当"达标"用）；售价维度按"带内即达标"判定，
+  `delta = 0` → `true`。它只表达"差得算不算多"，不参与排序。
 - **非纯电车型**：`is_ev=false` 或 `battery_kwh=0` 时，`battery_kwh` / `range_cltc_km`
   两个维度不参与匹配（等同 `missing`）。否则燃油车会拿 `0` 去和 800km 比，必然匹配到最便宜的油车。
 - **售价口径（用户语言）**：匹配距离用 `price_cny`（真实车官方指导价），不用成本。

@@ -102,8 +102,6 @@
     原因是库里 4 款纯电全是 B 级起步（bZ3 轴距 2880），而卡罗拉在 6 个可比维度上全部更近（轴距 2750 完全相同）。
     **这不是权重能修的**：无论怎么调 `match_weights.yaml`，bZ3 都无法反超（见板块 3 交接卡结果）。
     补库时优先补这一档，补完该案例的 Top1 自然会变
-16. **`match.py` 的 `within_tolerance` 字段尚未写进 `docs/ARCH.md` 3.5**：属于"下游只提需求"允许的新增输出字段，
-    但契约文档仍是唯一口径来源，下次动 ARCH 时补一行定义（阈值 15%，与 `evaluate.py` 同一口径）
 
 ---
 
@@ -140,6 +138,8 @@
   - 权重：性能 0.4 / 空间 0.3 / 经济 0.3；售价降权 0.5 后再归一化 → 实际 performance 0.421 / space 0.316 / economy 0.263
   - `diffs` 每条含 `metric / user / car / delta / delta_pct / unit / weight / missing / within_tolerance`；售价项另带 `band_low / band_high`（`user` 为 null）
   - 非纯电候选缺电池/续航两维 → 按剩余维度重新归一化，动力权重由 0.421 抬到 0.533（见已知问题 15）
+  - 契约同步：`ARCH.md` 3.5 已补 `within_tolerance` 定义（阈值 15%，与 `evaluate.py` 同口径），
+    并把示例里 `dimension_order` 误写的 `manufacturing_cost_cny` 修正为 `price_cny`（成本不参与匹配距离）
 
 ---
 
