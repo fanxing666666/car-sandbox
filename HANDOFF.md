@@ -30,12 +30,12 @@
 | 接口契约 | docs/ARCH.md 第 3 节（输入/输出/match/URL/CSV/规则）+ 第 4 节变更流程 | ✅ 已确认 |
 | 造车台（板块 4 + 4.5） | `index.html` + 6 步流程 + 4 预设 + 参数化侧视车图 + 进阶设置 + URL 状态 + JS 引擎（与 Python 逐项对齐） | ✅ 6 / 6 条验收已实跑 |
 | 内核补排量（2026-12-12） | `engine_displacement_l` 接入：燃油/HEV 时 → 发动机整机质量（65 kg/L）+ 发动机 BOM（6500 元/L）；纯电无视该参数，排量 0 时结果与接入前逐位一致 | ✅ Python / JS 双端对齐，evaluate 基线未漂移 |
-| P0 前端剩余 | 结果仪表 / 匹配卡片（板块 5） | ❌ 0% |
+| 结果仪表 + 匹配卡片（板块 5） | `src/match/match.js`（match.py 的 JS 翻译）+ `src/ui/result.js`（仪表 + Top3 卡片）+ `scripts/export_match.py` → `data/match_data.json` | ✅ 7 / 7 条验收已实跑 |
 | 匹配（板块 3） | `scripts/match.py` + `data/match_weights.yaml`：8 维加权欧氏距离 → Top3 + 结构化差异 JSON | ✅ 15 款跑通（40 款待补数据） |
 | P1 LLM | FastAPI / Prompt 工程 / RAG / 数字校验 | ❌ 0% |
 | 部署 | GitHub Pages / 博客 | ❌ 0% |
 
-**一句话**：计算内核完整（标定基线 + 配置增量），造车台能拖能算能分享、车形会跟着变，还缺匹配卡片（板块 5）。
+**一句话**：P0 全链路打通——拖参数 → 引擎算三个数 → 匹配库找最像的 3 辆真车并逐项说差在哪；下一步是板块 6（LLM 把结构化差异讲成人话）。
 
 ---
 
@@ -104,10 +104,12 @@
     原因是库里 4 款纯电全是 B 级起步（bZ3 轴距 2880），而卡罗拉在 6 个可比维度上全部更近（轴距 2750 完全相同）。
     **这不是权重能修的**：无论怎么调 `match_weights.yaml`，bZ3 都无法反超（见板块 3 交接卡结果）。
     补库时优先补这一档，补完该案例的 Top1 自然会变
-16. **`data/options.json` 是生成物，不是数据源**：它由 `scripts/export_options.py` 从 `data/options.yaml` 导出，
-    前端只读 JSON（浏览器没有 YAML 解析器，而本项目不引构建工具与第三方库）。
-    **改了 options.yaml 必须重跑该脚本**，否则造车台仍读旧目录，界面上看不到新选项——且不会报错，属静默不一致。
-    同理，新增配置项必须同时加进脚本里的 `TIER_P0/P1/P2` 清单（SPEC §9.4 的档位），否则脚本直接报错退出
+16. **`data/options.json` / `data/match_data.json` 都是生成物，不是数据源**：前者由 `scripts/export_options.py`
+    从 `data/options.yaml` 导出，后者由 `scripts/export_match.py` 从 `match_weights.yaml` + `cars_library.csv` 导出；
+    前端只读 JSON（浏览器没有 YAML / CSV 解析器，而本项目不引构建工具与第三方库）。
+    **改了源文件必须重跑对应脚本**，否则前端仍读旧数据——且不会报错，属静默不一致。
+    同理，新增配置项必须同时加进 `export_options.py` 里的 `TIER_P0/P1/P2` 清单（SPEC §9.4 的档位），
+    新增匹配维度必须同时在 `export_match.py` 的 `DIM_LABELS` 里给中文名，否则脚本直接报错退出
 17. **燃油车破百被起步抓地上限锁死**：`equivalent_launch_g_ice=0.419` 让 200 kW 的燃油车在
     整个速域都由 `F_max = g·m·g` 封顶，走的是"加速度与质量无关"的抓地力受限区间。
     所以燃油车的破百对功率、排量、质量都不敏感（200 kW 与 450 kW 都是 7.1 s 左右），
@@ -118,8 +120,8 @@
 
 ## 六、当前所在位置
 
-**已完成：板块 0（契约）、板块 1（内核）、板块 2（数据）、板块 3（匹配）、板块 4（造车台）、板块 4.5（步进式 + 侧视车图）。**
-**下一步：板块 5（结果仪表 + 匹配卡片）—— 卡已写好，见本节下方「板块 5 交接卡」，新会话直接从那张卡开始；动手前先让用户拍板卡里的「开放决策」（match 逻辑走 JS 移植还是静态预生成）。**
+**已完成：板块 0（契约）、板块 1（内核）、板块 2（数据）、板块 3（匹配）、板块 4（造车台）、板块 4.5（步进式 + 侧视车图）、板块 5（结果仪表 + 匹配卡片）。**
+**下一步：板块 6（LLM：把 MatchResult 的结构化差异讲成人话）—— 卡尚未写，开工前先照本节格式写一张。**
 契约写在 `docs/ARCH.md` 第 3 节，是全项目唯一的数据格式约定；板块 2 起所有产出必须对上它。
 板块全图见第七节，不要在别处维护第二份路线图。
 
@@ -252,7 +254,31 @@
   - JS 对账：把 5 组 `DEMO_INPUTS` + 架构默认车写成 `in.json`，`python scripts/match.py --input in.json` 与浏览器同一台车的输出逐字段比
   - `python -m http.server 8000` + 浏览器实跑（`file://` 打不开 fetch）
   - 改了 `match_weights.yaml` 必须重跑 `scripts/export_match.py`，否则前端仍读旧权重且**不报错**（同已知问题 16 的静默不一致）
-- **结果**：待填（执行完回填 commit 与 7 条验收的实跑记录）
+- **结果**（本次会话，实测记录；代码待提交）：
+  - 产物：`scripts/export_match.py` → `data/match_data.json`（8 维 + 展示中文名 + 三档中文名 + 15 款库）；
+    `src/match/match.js`（`computeDimWeights` / `buildUserVector` / `priceBand` / `zValue` / `buildDiffs` / `match` 全套翻译）；
+    `src/ui/result.js`（Top1 半圆相似度仪表 + 三档权重 + 3 张卡片）；`index.html` / `src/app.js` / `src/styles.css` 接线
+  - 7 / 7 条验收实跑：
+    ① 默认车 → 特斯拉 Model 3 92.9% / 大众 CC 92.5% / 大众 迈腾 92.5%，与 `match.py` 同输入逐字段一致
+    ② 卡片差异行严格按 `diffs` 顺序渲染；实测第 1 名 8 行与 MatchResult 逐项对上（如 `?len=5300` 第 1 名指导价
+       `+1.97 万（+10.2%）`、价带 `21.26 万 – 32.95 万`、它 `19.29 万`，与 JSON 的 19708 / +10.2% / 212608~329542 / 192900 同源）
+    ③ `?cfg=energy_type:ice` → 三张卡片只剩 6 行（指导价/功率/车高/车长/轴距/座位），电池与续航整项不出现，页头续航显示"不适用"
+    ④ `?len=5300` → 帕萨特 89.5 / CC 87.9 / 迈腾 87.9；把车长滑块拖到 3800（地址栏同步变 `?len=3800`）→
+       特斯拉 Model 3 79.7 / 高尔夫 79.5 / bZ3 78.9，两次均与 `match.py` 同输入结果一致，页面未重载
+    ⑤ 在 `?len=3800` 按 F5 → 滑块仍 3800、三张卡片与相似度全部还原
+    ⑥ `?len=5300` 的 3 辆候选都是燃油车（库里电池/续航为空）→ 每张卡片这两行显示「无此数据」且走中性灰，不标红
+    ⑦ 控制台只有浏览器自身的 `net::ERR_ABORTED`（导航/刷新中止），无应用报错
+  - 对账：5 组 `DEMO_INPUTS` + 架构默认车 + 「默认车 + 双电机四驱 + 六座」+「燃油车 + 2.0L 排量」共 8 组，
+    `match.py` 的 `match()` 与 JS `match()` 输出**逐字段相同**；`python scripts/match.py --input in.json` 与 JS 亦一致
+  - **已知写法差异（不是数值差异）**：JS 没有 int/float 之分，JSON 里 `0` 与 Python 的 `0.0` 文本不同
+    （如 `delta_pct: 0` 对 `0.0`、未参与维度的 `weight: 0` 对 `0.0`）。值相等，前端展示不受影响
+  - 与卡片文字的两处取舍（照更具体的条款执行）：
+    - 「③ 燃料车电池/续航不出现在任何卡片里」与「⑥ missing 显示无此数据」冲突的解法：**按用户车是否纯电分流**——
+      非纯电用户车整项不出现，纯电用户车遇到库内缺数据的候选车才显示「无此数据」（`result.js` 里 `EV_ONLY_METRICS`）
+    - 售价行：`user` 为 null，展示 `你的成本带 band_low – band_high · 它 指导价`，带内写「带内」，
+      带外给 `±X 万（±Y%）`；不写"贵了/不值"之类判断
+  - 改了 `data/match_weights.yaml` 或 `data/cars_library.csv` 必须重跑 `python scripts/export_match.py`，
+    否则前端仍读旧口径且**不报错**（同已知问题 16）
 
 ---
 
@@ -268,7 +294,7 @@
 | 3 | 匹配 | `scripts/match.py` + 权重配置 + Top3 差异 JSON | 1、2 | 同一输入可复现；差异是结构化 JSON 而非文案 | ✅ |
 | 4 | 前端·造车台 | index.html + 滑块 + 配置面板 + URL 状态 | 0、1 | 拖滑块数字实时变；刷新恢复；控制台无错 | ✅ |
 | 4.5 | 造车台改步进式 + 侧视车图 | 6 步流程 / 4 预设 / 参数化 SVG 侧视 / 进阶设置 | 4 | 每步 1~3 个决定；车形与数字同步变；姿态只改形不改数；刷新回第 1 步参数不丢 | ✅ 6 / 6 条验收已实跑 |
-| 5 | 前端·可视化 | 结果仪表 + 匹配卡片（车图已在 4.5 完成）；需新增 `src/ui/result.js` + 匹配数据通道（`src/match/match.js` + `scripts/export_match.py` → `data/match_data.json`，待用户拍板） | 0、3、4.5 | 卡片按匹配度排序且与 `match.py` 同输入一致；文案来自 JSON 而非硬编码 | ❌ 待开工（卡已就绪） |
+| 5 | 前端·可视化 | 结果仪表 + 匹配卡片（车图已在 4.5 完成）；`src/ui/result.js` + `src/match/match.js` + `scripts/export_match.py` → `data/match_data.json` | 0、3、4.5 | 卡片按匹配度排序且与 `match.py` 同输入一致；文案来自 JSON 而非硬编码 | ✅ 7 / 7 条验收已实跑 |
 | 6 | LLM | `backend/` FastAPI + Prompt + 数字校验 | 3、4 | 回答里每个数字都能在引擎输出中找到，否则标"估算"或拒答 | ❌ |
 | 7 | 部署 | Pages + 后端托管 + 博客 | 6 | 线上手机能打开 | ❌ |
 
@@ -322,5 +348,6 @@ python scripts/match.py --input in.json   # 只输出 MatchResult JSON（{car_in
 python scripts/calibrate.py       # 重新标定常数
 python scripts/validate.py        # 校验 options.yaml 契约
 python scripts/export_options.py  # 把 options.yaml 导出成前端读的 data/options.json（改了 yaml 就要重跑）
+python scripts/export_match.py    # 把 match_weights.yaml + cars_library.csv 导出成 data/match_data.json（改了两者任一就要重跑）
 python -m http.server 8000        # 起本地静态服务，浏览器打开 http://localhost:8000/ （不能直接双击 index.html）
 ```
