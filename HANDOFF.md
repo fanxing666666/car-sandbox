@@ -17,7 +17,7 @@
 
 ---
 
-## 二、当前进度（代码基线 commit `a2971ba`）
+## 二、当前进度（代码基线 commit `06f9b73`）
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
@@ -28,12 +28,13 @@
 | 配置 effects | config_engine.py：39 项 110 选项接入引擎 | ✅ |
 | 数据（板块 2） | cars.csv 补全 5 个 cd / 6 个 source_url / seats；新建 cars_library.csv 15 款 | ✅ |
 | 接口契约 | docs/ARCH.md 第 3 节（输入/输出/match/URL/CSV/规则）+ 第 4 节变更流程 | ✅ 已确认 |
-| P0 前端 | 造车台 / SVG 车图 / 滑块 / URL 状态 | ❌ 0% |
+| 造车台（板块 4） | `index.html` + 11 滑块 + 33 项配置面板 + URL 状态 + JS 引擎（与 Python 逐项对齐） | ✅ 三条验收已实跑 |
+| P0 前端剩余 | SVG 车图 / 结果仪表 / 匹配卡片（板块 5） | ❌ 0% |
 | 匹配（板块 3） | `scripts/match.py` + `data/match_weights.yaml`：8 维加权欧氏距离 → Top3 + 结构化差异 JSON | ✅ 15 款跑通（40 款待补数据） |
 | P1 LLM | FastAPI / Prompt 工程 / RAG / 数字校验 | ❌ 0% |
 | 部署 | GitHub Pages / 博客 | ❌ 0% |
 
-**一句话**：计算内核完整（标定基线 + 配置增量），但还没有界面。
+**一句话**：计算内核完整（标定基线 + 配置增量），造车台能拖能算能分享，还缺车图与匹配卡片（板块 5）。
 
 ---
 
@@ -102,12 +103,16 @@
     原因是库里 4 款纯电全是 B 级起步（bZ3 轴距 2880），而卡罗拉在 6 个可比维度上全部更近（轴距 2750 完全相同）。
     **这不是权重能修的**：无论怎么调 `match_weights.yaml`，bZ3 都无法反超（见板块 3 交接卡结果）。
     补库时优先补这一档，补完该案例的 Top1 自然会变
+16. **`data/options.json` 是生成物，不是数据源**：它由 `scripts/export_options.py` 从 `data/options.yaml` 导出，
+    前端只读 JSON（浏览器没有 YAML 解析器，而本项目不引构建工具与第三方库）。
+    **改了 options.yaml 必须重跑该脚本**，否则造车台仍读旧目录，界面上看不到新选项——且不会报错，属静默不一致。
+    同理，新增配置项必须同时加进脚本里的 `TIER_P0/P1/P2` 清单（SPEC §9.4 的档位），否则脚本直接报错退出
 
 ---
 
 ## 六、当前所在位置
 
-**已完成：板块 0（契约）、板块 1（内核）、板块 2（数据）、板块 3（匹配）。下一步：板块 4（造车台）；板块 5 依赖 3+4，必须等 4。**
+**已完成：板块 0（契约）、板块 1（内核）、板块 2（数据）、板块 3（匹配）、板块 4（造车台）。下一步：板块 5（SVG 车图 + 结果仪表 + 匹配卡片）。**
 契约写在 `docs/ARCH.md` 第 3 节，是全项目唯一的数据格式约定；板块 2 起所有产出必须对上它。
 板块全图见第七节，不要在别处维护第二份路线图。
 
@@ -155,6 +160,12 @@
   6. 计算防抖 100ms；配置非法（requires/conflicts）→ 黄色警示条 + 不显示性能数字（ARCH 3.8）
 - **验收**：拖滑块三个数字实时变；刷新 / 直接开链接还原同一台车；控制台无报错
 - **禁止**：改 `scripts/simulate.py`、`scripts/config_engine.py`、`data/*.csv`；不做 SVG 车图与匹配卡片（板块 5）；不接 LLM；不引框架与构建工具
+- **结果**（commit `06f9b73`）：`index.html` + `src/{engine,state,app,styles}` + `scripts/export_options.py` → `data/options.json`（39 项 / 110 选项）
+  - JS 引擎与 Python 逐项对齐：7 组固定输入（含燃油 / 插混 / 性能取向 / 经济取向）7 项物理量全部一致，
+    浏览器实际显示的 5.32s/700km/21.1万、5.03s/627km/22.9万、5.61s/1078km/24.8万 均与 `simulate.py` 同输入结果相同
+  - URL 往返：`?len=4720&wid=1848&hgt=1442&batt=78.4&kw=225&cfg=…&disp=2` 编解码一致，全默认不产生任何参数；`disp` 按 ARCH 3.6 排在 `cfg` 之后
+  - 三条验收实跑：拖车长 → 5.27s/718km/20.9万；再拖电池 130 → 5.61s/1078km/24.8万；F5 后滑块位置与三个数字全部还原；控制台全程无 error
+  - 冲突（双电机四驱 + 扭力梁）→ 黄条报两条冲突、三个数字变 `—`；`energy_type=ice` → 续航显示"不适用"、电池滑块禁用并归零
 
 ---
 
@@ -168,7 +179,7 @@
 | 1 | 内核 | simulate.py / config_engine.py / evaluate.py / calibrate.py | 0 | 4 个脚本跑通；18 项中 ≥14 项 ≤15% | ✅ 已锁定 |
 | 2 | 数据 | `cars.csv` 只补空值（5 个 `cd`、6 个 `source_url`、`seats`）；新建 `cars_library.csv` 15 款；核对 zeekr007 | 0、1 | `cars.csv` 仍 6 行、`evaluate.py` 数据检查全通过、误差不退化；新库 15 行必填无空、每行有 source_url | ✅ |
 | 3 | 匹配 | `scripts/match.py` + 权重配置 + Top3 差异 JSON | 1、2 | 同一输入可复现；差异是结构化 JSON 而非文案 | ✅ |
-| 4 | 前端·造车台 | index.html + 滑块 + 配置面板 + URL 状态 | 0、1 | 拖滑块数字实时变；刷新恢复；控制台无错 | ❌ |
+| 4 | 前端·造车台 | index.html + 滑块 + 配置面板 + URL 状态 | 0、1 | 拖滑块数字实时变；刷新恢复；控制台无错 | ✅ |
 | 5 | 前端·可视化 | SVG 车图 + 结果仪表 + 匹配卡片 | 0、3、4 | 卡片按匹配度排序；文案来自 JSON 而非硬编码 | ❌ |
 | 6 | LLM | `backend/` FastAPI + Prompt + 数字校验 | 3、4 | 回答里每个数字都能在引擎输出中找到，否则标"估算"或拒答 | ❌ |
 | 7 | 部署 | Pages + 后端托管 + 博客 | 6 | 线上手机能打开 | ❌ |
@@ -222,4 +233,6 @@ python scripts/match.py           # 匹配自检：5 组固定输入 Top3 + 可�
 python scripts/match.py --input in.json   # 只输出 MatchResult JSON（{car_input, engine_result?, top_n?}）
 python scripts/calibrate.py       # 重新标定常数
 python scripts/validate.py        # 校验 options.yaml 契约
+python scripts/export_options.py  # 把 options.yaml 导出成前端读的 data/options.json（改了 yaml 就要重跑）
+python -m http.server 8000        # 起本地静态服务，浏览器打开 http://localhost:8000/ （不能直接双击 index.html）
 ```
