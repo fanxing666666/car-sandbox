@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <h1>车沙盒<span>car-sandbox</span></h1>
-    <p>拖滑块，看它变成什么样</p>
+    <p>一步步造，车就在上面变</p>
   </header>
 
   <p id="fatal" class="fatal" hidden></p>
 
-  <!-- 顶部常驻三个数字卡片（SPEC §4.3）：破百 / 续航 / 制造成本 -->
+  <!-- 常驻三个数字卡片（SPEC §4.3）：破百 / 续航 / 制造成本 -->
   <section class="readout">
     <article class="card" id="card-accel">
       <div class="card-label">破百</div>
@@ -35,27 +35,36 @@
     </article>
   </section>
 
-  <p id="extras" class="extras"></p>
+  <!-- 车图常驻中间：由 11 个参数实时推出来的侧视轮廓（板块 4.5） -->
+  <section class="stage" id="stage" aria-label="参数化侧视车图"></section>
+
   <p id="warn" class="warn" hidden></p>
+  <p id="extras" class="extras"></p>
 
-  <!-- 车图区留给板块 5；先占位，避免假装已经画出来了 -->
-  <section class="stage">
-    <p>参数化车图与「找最像的 3 辆车」在板块 5 实现。</p>
-  </section>
+  <!-- 步骤条：可点回任意已走过的步骤 -->
+  <nav class="progress" id="progress" aria-label="造车步骤"></nav>
 
-  <nav class="tabs" role="tablist">
-    <button type="button" class="tab on" data-tab="params">参数</button>
-    <button type="button" class="tab" data-tab="config">配置</button>
-  </nav>
-
-  <main>
-    <section id="panel-params" class="panel"></section>
-    <section id="panel-config" class="panel" hidden></section>
+  <main class="step" id="step">
+    <div class="step-head">
+      <h2 id="step-title">—</h2>
+      <p id="step-sub"></p>
+    </div>
+    <div class="step-body" id="step-body"></div>
+    <div class="step-foot">
+      <button type="button" class="ghost" id="step-back">上一步</button>
+      <button type="button" class="primary" id="step-next">确定</button>
+    </div>
   </main>
+
+  <!-- 没进主流步骤的项全部收在这里，默认收起 -->
+  <details class="advanced" id="advanced">
+    <summary>进阶设置</summary>
+    <div id="advanced-body"></div>
+  </details>
 
   <footer class="foot">
     <p>破百 / 续航按 CLTC 口径由引擎公式算出；制造成本是 BOM 估算，不是售价。</p>
-    <p>轴距 / 离地间隙 / 溜背角 / 轮径 / 排量暂未接入引擎，拖动不会改变数字（ARCH 3.2 ⏳）。</p>
+    <p>轴距 / 离地间隙 / 溜背角 / 轮径只改车图轮廓，不影响数字（引擎未接入，ARCH 3.2 ⏳）。</p>
   </footer>
 
   <script type="module" src="src/app.js"></script>
