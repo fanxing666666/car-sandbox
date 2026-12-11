@@ -141,6 +141,21 @@
   - 契约同步：`ARCH.md` 3.5 已补 `within_tolerance` 定义（阈值 15%，与 `evaluate.py` 同口径），
     并把示例里 `dimension_order` 误写的 `manufacturing_cost_cny` 修正为 `price_cny`（成本不参与匹配距离）
 
+### 板块 4 交接卡（新会话照此执行）
+
+- **目标**：造车台落地页——11 个滑块 + 配置卡片 → 实时算出破百 / 续航 / 制造成本；状态写进 URL，刷新还原
+- **产物**：`index.html` + `src/`（engine / state / app / styles）+ `scripts/export_options.py` 与其生成物 `data/options.json`（前端读配置用，源仍是 `options.yaml`）
+- **依赖**：板块 0（ARCH 3.2 输入 / 3.3 输出 / 3.4 配置 / 3.6 URL / 3.8 约束）、板块 1（`simulate.py` + `config_engine.py` 的公式与口径）
+- **硬约定**（本会话已定的口径，别改）：
+  1. JS 引擎是 `simulate.py` / `config_engine.py` 的**翻译**，常数与取整口径逐项对齐，不许"顺手调参"
+  2. 配置增量一律"相对全默认"，全默认 = 零增量（与 `config_engine` 同口径，避免污染标定基线）
+  3. `is_ev` 由 `energy_type` 映射（bev/erev/phev→true，ice/hev→false）；切到燃油车必须把电池归零，否则电池质量被算两次（已知问题 7）
+  4. 引擎当前**未接入**的 5 个滑块（轴距 / 离地间隙 / 溜背角 / 轮径 / 排量）照常渲染，但必须标注"不影响结果"，不得假装有反馈（ARCH 3.2 ⏳）
+  5. URL 严格按 ARCH 3.6：只写与默认值不同的项，顺序 `len/wid/hgt/wb/gc/angle/wheel/batt/kw/cd/ev/cfg/disp`，数字 ≤2 位小数；未知项忽略并 `console.warn`
+  6. 计算防抖 100ms；配置非法（requires/conflicts）→ 黄色警示条 + 不显示性能数字（ARCH 3.8）
+- **验收**：拖滑块三个数字实时变；刷新 / 直接开链接还原同一台车；控制台无报错
+- **禁止**：改 `scripts/simulate.py`、`scripts/config_engine.py`、`data/*.csv`；不做 SVG 车图与匹配卡片（板块 5）；不接 LLM；不引框架与构建工具
+
 ---
 
 ## 七、板块划分与协作规则
