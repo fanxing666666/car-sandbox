@@ -12,8 +12,9 @@
  *   3) 尺子：车长 / 轴距 / 车高 / 离地间隙四条工程标注，拖滑块时跟着变，
  *      把"参数化"从口号变成看得见的东西。
  *
- * 性能：整张图每帧重建（app.js 的 rAF），所以**只保留 1 个 filter**（地面阴影的模糊）。
+ * 性能：整张图每帧重建（app.js 的 rAF），所以只保留 2 个 filter（地面阴影与倒影的模糊）。
  * 灯晕用静态 radialGradient 椭圆实现，避免每帧申请滤镜缓冲（SPEC §13.4 #2 要求拖动 60fps）。
+ * 轮毂、立柱、门缝全部是纯路径/圆，不加滤镜。
  */
 
 const VW = 1000;      // viewBox 宽
@@ -25,18 +26,43 @@ const MAX_H = 236;    // 车身最多占多少像素（车顶与顶部尺寸线�
 const clamp = (v, a, b) => Math.min(Math.max(Number(v) || 0, a), b);
 const r1 = (n) => Math.round(n * 10) / 10;
 
-/** 5 辐轮毂的辐条（角度均分，纯几何） */
+/** 10 辐轮毂的辐条：内窄外宽的细长条，角度均分（参考图的多辐轻量化轮圈） */
 function spokes(cx, cy, radius) {
+  const N = 10;
+  const rIn = radius * 0.26;
+  const rOut = radius * 0.99;
+  const wIn = radius * 0.042;
+  const wOut = radius * 0.085;
   const out = [];
-  for (let i = 0; i < 5; i += 1) {
-    const a = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+  for (let i = 0; i < N; i += 1) {
+    const a = (Math.PI * 2 * i) / N - Math.PI / 2;
+    const c = Math.cos(a);
+    const sn = Math.sin(a);
+    const nx = -sn;   // 辐条宽度方向
+    const ny = c;
+    const pt = (r, w) => `${r1(cx + c * r + nx * w)} ${r1(cy + sn * r + ny * w)}`;
     out.push(
-      `<line x1="${r1(cx)}" y1="${r1(cy)}" x2="${r1(cx + Math.cos(a) * radius)}" y2="${r1(
-        cy + Math.sin(a) * radius,
-      )}" stroke="#b9c6da" stroke-width="4" stroke-linecap="round"/>`,
+      `<path d="M ${pt(rIn, wIn)} L ${pt(rOut, wOut)} L ${pt(rOut, -wOut)} L ${pt(
+        rIn,
+        -wIn,
+      )} Z" fill="#b9c6da"/>`,
     );
   }
   return out.join('');
+}
+
+/**
+ * 刹车卡钳：盘沿上一段四分之一圆弧（橙色）
+ * 画在辐条之前，所以只在辐条缝隙里透出来，不会糊成一坨亮色。
+ */
+function caliper(cx, cy, radius) {
+  const a0 = (132 * Math.PI) / 180;
+  const a1 = (222 * Math.PI) / 180;
+  const p0 = `${r1(cx + Math.cos(a0) * radius)} ${r1(cy + Math.sin(a0) * radius)}`;
+  const p1 = `${r1(cx + Math.cos(a1) * radius)} ${r1(cy + Math.sin(a1) * radius)}`;
+  return `<path d="M ${p0} A ${r1(radius)} ${r1(radius)} 0 0 1 ${p1}"
+            fill="none" stroke="#ff8a3d" stroke-width="${r1(radius * 0.17)}"
+            stroke-linecap="round"/>`;
 }
 
 /**
@@ -78,8 +104,8 @@ export function buildCarSvg(p) {
   const uDeckFront = 0.2;                        // 尾箱与 C 柱的交界
   const uRoofRear = 0.41 - 0.1 * coupe;          // 溜背越大，车顶越靠前
   const uPeak = 0.545;                           // 车顶最高点
-  const uRoofFront = 0.653;                      // 车顶前沿
-  const uCowl = 0.79 + 0.03 * rake;              // A 柱落点（前风挡下沿）
+  const uRoofFront = 0.632;                      // 车顶前沿
+  const uCowl = 0.72 + 0.03 * rake;              // A 柱落点（前风挡下沿）：往后挪，机盖变长、座舱靠后
   const uHood = 0.937;                           // 机盖前沿
 
   const pC1 = { u: uDeckFront + (uRoofRear - uDeckFront) * 0.34, t: 0.635 + (0.974 - 0.635) * 0.4 };
@@ -138,7 +164,7 @@ export function buildCarSvg(p) {
   const xRearAxle = x0 + over;
   const xFrontAxle = x1 - over;
   const axleY = GROUND - rTire;
-  const archR = rTire * 1.216;
+  const archR = rTire * 1.14;   // 轮眉贴紧轮胎（参考图：缝隙只有一个指头宽）
   const archChord = Math.sqrt(Math.max(0, archR * archR - (yBottom - axleY) * (yBottom - axleY)));
 
   /** 轮拱：从车身下沿起拱到另一侧下沿（sweep=1 = 走上半圆） */
@@ -152,7 +178,7 @@ export function buildCarSvg(p) {
   const doorH = r1(ty(0.06));
   const handleY = r1(ty(0.582));
   const handleW = r1(carW * 0.04);
-  const handleH = r1(Math.max(4, Hpx * 0.024));
+  const handleH = r1(Math.max(3.2, Hpx * 0.019));
   const portR = r1(Math.max(4, carW * 0.0117));
 
   const frontDetail = isIce
@@ -171,6 +197,26 @@ export function buildCarSvg(p) {
   // ---- 地面阴影 / 倒影 / 聚光 ----
   const cxCar = r1((x0 + x1) / 2);
   const shadowRy = r1(Math.max(5, Hpx * 0.042));
+
+  /** 一只车轮：胎 → 胎侧沟 → 轮辋亮圈 → 轮辋 → 卡钳 → 辐条 → 中心盖 */
+  const wheelG = (cx) => {
+    const r = rTire;
+    return `
+  <g>
+    <circle cx="${r1(cx)}" cy="${r1(axleY)}" r="${r1(r)}" fill="#0a0c12"
+            stroke="#2b3444" stroke-width="1.8"/>
+    <circle cx="${r1(cx)}" cy="${r1(axleY)}" r="${r1(r * 0.82)}" fill="none"
+            stroke="#161d27" stroke-width="${r1(r * 0.07)}"/>
+    <circle cx="${r1(cx)}" cy="${r1(axleY)}" r="${r1(r * 0.735)}" fill="none"
+            stroke="#a9b8cd" stroke-width="1.8"/>
+    <circle cx="${r1(cx)}" cy="${r1(axleY)}" r="${r1(r * 0.70)}" fill="#0d131c"/>
+    <circle cx="${r1(cx)}" cy="${r1(axleY)}" r="${r1(r * 0.655)}" fill="url(#csRim)"/>
+    ${caliper(cx, axleY, r * 0.58)}
+    ${spokes(cx, axleY, r * 0.62)}
+    <circle cx="${r1(cx)}" cy="${r1(axleY)}" r="${r1(r * 0.118)}" fill="#cfdaea"/>
+    <circle cx="${r1(cx)}" cy="${r1(axleY)}" r="${r1(r * 0.042)}" fill="#2a3444"/>
+  </g>`;
+  };
 
   // ---- 文字标注（全部来自参数，不是编的数字）----
   const energyLabel = {
@@ -302,25 +348,45 @@ export function buildCarSvg(p) {
              L ${r1(ux(guBase) + carW * 0.145)} ${r1(ty(0.64))} Z" fill="url(#csGlare)"/>
     <path d="M ${P(0.58, 0.594)} L ${P(0.705, 1.05)} L ${P(0.756, 0.967)} L ${P(0.628, 0.584)} Z"
           fill="#ffffff" opacity="0.05"/>
+    <!-- 立柱：A 柱沿前风挡斜边（被玻璃裁掉外侧一半，正好压在玻璃边沿上）-->
+    <path d="M ${P(guFrontTop, 0.936)} L ${P(guCowl, 0.667)} L ${P(guCowl, beltT)}"
+          fill="none" stroke="#0b111a" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M ${P(guFrontTop - 0.006, 0.930)} L ${P(guCowl - 0.006, 0.667)}"
+          fill="none" stroke="#6f829f" stroke-opacity="0.5" stroke-width="1"/>
+    <!-- B 柱 -->
+    <path d="M ${P(0.502, 0.95)} L ${P(0.498, beltT)}" fill="none" stroke="#0b111a"
+          stroke-width="7"/>
+    <!-- C 柱（后三角窗前方的粗柱）-->
+    <path d="M ${P(guRearTop - 0.006, 0.912)} L ${P(guBase + 0.008, beltT)}" fill="none"
+          stroke="#0b111a" stroke-width="20"/>
+    <!-- 后门后沿：把后三角窗从后门玻璃里切出来 -->
+    <path d="M ${P(0.272, 0.95)} L ${P(0.274, beltT)}" fill="none" stroke="#0b111a"
+          stroke-width="4.5"/>
   </g>
   <path d="M ${P(guBase, beltT)} L ${P(guCowl, beltT)}" stroke="#ffffff"
         stroke-opacity="0.12" stroke-width="1.2"/>
-  <rect x="${r1(ux(0.477) - 4)}" y="${r1(ty(0.945))}" width="8"
-        height="${r1(ty(beltT) - ty(0.945))}" fill="#0b111a"/>
 
-  <!-- 门缝 / 门把手 / 后视镜 -->
-  <path d="M ${P(0.253, beltT)} C ${P(0.251, 0.5)} ${P(0.252, 0.3)} ${P(0.251, 0.06)}"
-        fill="none" stroke="#212b39" stroke-width="1.6"/>
-  <path d="M ${P(0.683, beltT)} C ${P(0.684, 0.5)} ${P(0.685, 0.3)} ${P(0.683, 0.06)}"
-        fill="none" stroke="#212b39" stroke-width="1.6"/>
-  <rect x="${r1(ux(0.297))}" y="${handleY}" width="${handleW}" height="${handleH}"
-        rx="${r1(handleH / 2)}" fill="#6b7b96"/>
-  <rect x="${r1(ux(0.707))}" y="${r1(Number(handleY) - 1)}" width="${handleW}"
-        height="${handleH}" rx="${r1(handleH / 2)}" fill="#6b7b96"/>
-  <path d="M ${P(uCowl - 0.012, 0.668)} L ${P(uCowl + 0.014, 0.686)} L ${P(
-    uCowl + 0.019,
-    0.632,
-  )} L ${P(uCowl - 0.002, 0.612)} Z" fill="#2e3a4e" stroke="#566a88" stroke-width="1.2"/>
+  <!-- 门缝 / 门把手 / 后视镜（门缝用车身 mask 裁一刀，永远不会画到轮子上去）-->
+  <g mask="url(#csShellMask)">
+    <path d="M ${P(0.272, beltT)} C ${P(0.271, 0.5)} ${P(0.272, 0.3)} ${P(0.271, 0.02)}"
+          fill="none" stroke="#212b39" stroke-width="1.6"/>
+    <path d="M ${P(0.498, beltT)} C ${P(0.497, 0.5)} ${P(0.498, 0.3)} ${P(0.497, 0.02)}"
+          fill="none" stroke="#212b39" stroke-width="1.6"/>
+    <path d="M ${P(guCowl, beltT)} C ${P(guCowl - 0.004, 0.5)} ${P(guCowl - 0.008, 0.3)}
+             ${P(guCowl - 0.012, 0.02)}" fill="none" stroke="#212b39" stroke-width="1.6"/>
+    <rect x="${r1(ux(0.512))}" y="${handleY}" width="${handleW}" height="${handleH}"
+          rx="${r1(Number(handleH) / 2)}" fill="#71819c" stroke="#39465c" stroke-width="1"/>
+    <rect x="${r1(ux(0.284))}" y="${handleY}" width="${handleW}" height="${handleH}"
+          rx="${r1(Number(handleH) / 2)}" fill="#71819c" stroke="#39465c" stroke-width="1"/>
+  </g>
+  <path d="M ${P(uCowl + 0.002, 0.636)} L ${P(uCowl + 0.012, 0.654)}" fill="none"
+        stroke="#3a4659" stroke-width="3"/>
+  <path d="M ${P(uCowl - 0.004, 0.644)} C ${P(uCowl + 0.006, 0.682)} ${P(uCowl + 0.030, 0.684)}
+           ${P(uCowl + 0.036, 0.658)} C ${P(uCowl + 0.040, 0.638)} ${P(uCowl + 0.010, 0.629)}
+           ${P(uCowl - 0.004, 0.644)} Z" fill="#334156" stroke="#5f7295" stroke-width="1.2"/>
+  <path d="M ${P(uCowl + 0.002, 0.653)} C ${P(uCowl + 0.012, 0.674)} ${P(uCowl + 0.026, 0.674)}
+           ${P(uCowl + 0.033, 0.661)}" fill="none" stroke="#93a8c8" stroke-opacity="0.55"
+        stroke-width="1.2"/>
 
   <!-- 轮拱：径向阴影 + 轮眉立边 -->
   <circle cx="${r1(xRearAxle)}" cy="${r1(axleY)}" r="${r1(archR * 0.98)}" fill="url(#csArch)"/>
@@ -329,26 +395,7 @@ export function buildCarSvg(p) {
   <path d="${archD(xFrontAxle)}" fill="none" stroke="#3a4659" stroke-width="2"/>
 
   <!-- 车轮 -->
-  <g>
-    <circle cx="${r1(xRearAxle)}" cy="${r1(axleY)}" r="${r1(rTire)}" fill="#080a0e"
-            stroke="#2b3444" stroke-width="2"/>
-    <circle cx="${r1(xRearAxle)}" cy="${r1(axleY)}" r="${r1(rTire * 0.82)}" fill="none"
-            stroke="#1b222c" stroke-width="1.4"/>
-    <circle cx="${r1(xRearAxle)}" cy="${r1(axleY)}" r="${r1(rTire * 0.64)}" fill="url(#csRim)"
-            stroke="#5b6b85" stroke-width="1.4"/>
-    ${spokes(xRearAxle, axleY, rTire * 0.58)}
-    <circle cx="${r1(xRearAxle)}" cy="${r1(axleY)}" r="${r1(rTire * 0.134)}" fill="#d7e0ee"/>
-  </g>
-  <g>
-    <circle cx="${r1(xFrontAxle)}" cy="${r1(axleY)}" r="${r1(rTire)}" fill="#080a0e"
-            stroke="#2b3444" stroke-width="2"/>
-    <circle cx="${r1(xFrontAxle)}" cy="${r1(axleY)}" r="${r1(rTire * 0.82)}" fill="none"
-            stroke="#1b222c" stroke-width="1.4"/>
-    <circle cx="${r1(xFrontAxle)}" cy="${r1(axleY)}" r="${r1(rTire * 0.64)}" fill="url(#csRim)"
-            stroke="#5b6b85" stroke-width="1.4"/>
-    ${spokes(xFrontAxle, axleY, rTire * 0.58)}
-    <circle cx="${r1(xFrontAxle)}" cy="${r1(axleY)}" r="${r1(rTire * 0.134)}" fill="#d7e0ee"/>
-  </g>
+  ${wheelG(xRearAxle)}${wheelG(xFrontAxle)}
 
   <!-- 前灯（冷白）/ 尾灯（红）：柔光在外，实心灯体用车身 mask 裁一刀，保证永远长在车身上 -->
   <ellipse cx="${r1(ux(0.93))}" cy="${r1(ty(0.54))}" rx="${r1(carW * 0.075)}"
@@ -356,10 +403,12 @@ export function buildCarSvg(p) {
   <ellipse cx="${r1(ux(0.03))}" cy="${r1(ty(0.4))}" rx="${r1(carW * 0.05)}"
            ry="${r1(Hpx * 0.08)}" fill="url(#csLampWarm)"/>
   <g mask="url(#csShellMask)">
-    <path d="M ${P(0.9, 0.575)} L ${P(0.955, 0.545)} L ${P(0.958, 0.5)} L ${P(0.905, 0.518)} Z"
-          fill="#e8f1ff"/>
-    <path d="M ${P(0.905, 0.556)} L ${P(0.951, 0.532)}" stroke="#8fb4e8" stroke-width="1.4"
-          opacity="0.8"/>
+    <path d="M ${P(0.888, 0.522)} C ${P(0.914, 0.568)} ${P(0.944, 0.582)} ${P(0.968, 0.556)}
+             C ${P(0.958, 0.530)} ${P(0.926, 0.510)} ${P(0.888, 0.522)} Z" fill="#e8f1ff"/>
+    <path d="M ${P(0.898, 0.532)} C ${P(0.920, 0.564)} ${P(0.943, 0.573)} ${P(0.961, 0.556)}"
+          fill="none" stroke="#8fb4e8" stroke-width="2" stroke-opacity="0.85"/>
+    <ellipse cx="${r1(ux(0.943))}" cy="${r1(ty(0.549))}" rx="4" ry="2.4" fill="#ffffff"
+             opacity="0.85"/>
     <rect x="${r1(ux(0.012))}" y="${r1(ty(0.47))}" width="${r1(carW * 0.033)}"
           height="${r1(Hpx * 0.17)}" rx="2.5" fill="#c94a44"/>
     <path d="M ${r1(ux(0.024))} ${r1(ty(0.445))} L ${r1(ux(0.024))} ${r1(ty(0.325))}"
