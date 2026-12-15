@@ -199,6 +199,9 @@
   `delta_pct` = 超出量 / 真实车售价 × 100，带内为 0。
 - 匹配的 8 个维度：`length_mm` / `wheelbase_mm` / `height_mm` / `power_kw` /
   `battery_kwh` / `range_cltc_km` / `price_cny` / `seats`
+- **`car_name` 含品牌前缀**（与 `cars_library.csv` 的 `name` 一致，如"特斯拉 Model 3 …"）。
+  展示层负责去重，不改本字段：`src/ui/result.js` 的 `nameWithoutBrand()`（卡片，brand 单独渲染）
+  与 `backend/prompt.py` 的 `_name_without_brand()`（给模型的上下文）。
 
 **实现**：`scripts/match.py`（参考实现，CLI 可跑）与 `src/match/match.js`（前端交付实现，
 逐项翻译，同一输入两边输出逐字段相同）。口径数字（权重、归一化区间、降权系数、价带倍率、
@@ -247,6 +250,8 @@
 - 加行会让 `calibrate.py` 用新样本重拟合，**全局常数会变**，14/18 的基线随之失效。
 - 改任何数值后必须重跑 `calibrate.py` + `evaluate.py`，并在 HANDOFF 记录新常数。
 - 燃油车 `battery_kwh` / `range_cltc_km` 留空，不填 0。
+- **例外（仅此一次）**：板块 6.5 的 P0 正确性批次按公开来源修正过 `a4l40` / `c200l` 的 `cd`
+  （0.30→0.27、0.25→0.24），改前/改后误差对照记在 HANDOFF 6.5「P0 结果」；其余数值仍冻结。
 
 #### 3.7.2 匹配库 `data/cars_library.csv`（15 款 → 40 款）
 

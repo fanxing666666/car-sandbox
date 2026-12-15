@@ -260,6 +260,9 @@ def _run_engine(car_input: dict) -> dict:
                                             CAR_INPUT_DEFAULTS["motor_power_kw"])),
         cd=float(car_input.get("cd", CAR_INPUT_DEFAULTS["cd"])),
         is_ev=_resolve_is_ev(car_input),
+        # 排量只对燃油 / HEV 生效（ARCH 3.2）：漏传会让 CLI 算出的整备质量与成本
+        # 和前端同输入的结果不一致（HANDOFF 已知问题 18）
+        engine_displacement_l=float(car_input.get("engine_displacement_l", 0.0)),
         config=car_input.get("config"),
     )
 

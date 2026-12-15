@@ -66,6 +66,15 @@ def _label_of(metric: str) -> tuple[str, str]:
     return str(spec.get("label") or metric), str(spec.get("unit") or "")
 
 
+def _name_without_brand(car_name, brand) -> str:
+    """车型名去品牌前缀（已知问题 24）：上下文里 brand 已单列，避免模型念两遍"""
+    name = str(car_name or "")
+    b = str(brand or "")
+    if not b or not name.startswith(b):
+        return name
+    return name[len(b):].lstrip() or name
+
+
 def build_context(engine_result: dict, match_result: dict, car_brief: dict | None = None) -> dict:
     """
     把两份结果压成模型能读的最小上下文
@@ -133,7 +142,10 @@ def build_context(engine_result: dict, match_result: dict, car_brief: dict | Non
         "your_car": your_car,
         "best_match": {
             "brand": top.get("brand"),
-            "car_name": top.get("car_name"),
+            # 库里的 car_name 自带品牌前缀，而上下文已单列 brand（HANDOFF 已知问题 24）。
+            # 这里在"给模型的上下文"里去掉前缀，模型就不会念成「特斯拉 特斯拉 Model 3」；
+            # MatchResult 的 car_name 原值不动（ARCH 3.5 契约）。
+            "car_name": _name_without_brand(top.get("car_name"), top.get("brand")),
             "similarity_pct": round(float(top.get("similarity") or 0) * 100, 1),
         },
         "gaps": gaps,

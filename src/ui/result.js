@@ -140,6 +140,20 @@ function gaugeMarkup(best, weightsUsed, cfg) {
   <div class="w-row">${weightChips}</div>`;
 }
 
+/**
+ * 车型名去掉品牌前缀（HANDOFF 已知问题 24）
+ *
+ * data/cars_library.csv 的 name 自带品牌（`特斯拉 Model 3 …`），卡片又单独渲染 brand，
+ * 直接拼接会变成「特斯拉 特斯拉 Model 3」。这里只负责展示层的去重：
+ * MatchResult 的 car_name 原值不动（ARCH 3.5 契约与 match.py 对账都按原值）。
+ */
+function nameWithoutBrand(item) {
+  const name = String(item.car_name ?? '');
+  const brand = String(item.brand ?? '');
+  if (!brand || !name.startsWith(brand)) return name;
+  return name.slice(brand.length).replace(/^\s+/, '') || name;
+}
+
 /** 单张匹配卡片 */
 function cardMarkup(item, specByMetric, isEv) {
   const sim = Math.max(0, Math.min(1, Number(item.similarity))) * 100;
@@ -153,7 +167,7 @@ function cardMarkup(item, specByMetric, isEv) {
       <span class="mc-rank">${item.rank}</span>
       <span class="mc-id">
         <span class="mc-brand">${esc(item.brand)}</span>
-        <span class="mc-name">${esc(item.car_name)}</span>
+        <span class="mc-name">${esc(nameWithoutBrand(item))}</span>
       </span>
       <span class="mc-sim"><b>${sim.toFixed(1)}</b><em>%</em></span>
     </header>

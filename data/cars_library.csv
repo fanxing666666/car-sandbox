@@ -1,7 +1,7 @@
 id,name,brand,year,energy_type,length_mm,width_mm,height_mm,wheelbase_mm,power_kw,battery_kwh,range_cltc_km,seats,price_cny,source_url
-lib_model3,特斯拉 Model 3 2027款 长续航后轮驱动版,特斯拉,2027,bev,4720,1848,1442,2875,225,78.4,830,5,259500,https://www.dongchedi.com/auto/params-carIds-x-3762
-lib_su7pro,小米SU7 2026款 后驱Pro版,小米,2026,bev,4997,1963,1445,3000,235,96.3,902,5,249900,https://www.dongchedi.com/auto/params-carIds-x-6187
-lib_zeekr007,ZEEKR 007 2026款 长续航后驱Max版 103kWh,极氪,2026,bev,4858,1900,1450,2925,370,103,905,5,223900,https://www.dongchedi.com/auto/params-carIds-x-9128
+lib_model3,特斯拉 Model 3 2027款 长续航后轮驱动版,特斯拉,2027,bev,4720,1848,1442,2875,225,78.4,830,5,259500,https://car.yiche.com/model3/m192231/peizhi/
+lib_su7pro,小米SU7 2026款 后驱Pro版,小米,2026,bev,4997,1963,1445,3000,235,96.3,902,5,249900,https://www.dongchedi.com/auto/params-carIds-255154
+lib_zeekr007,ZEEKR 007 2026款 长续航后驱Max版 103kWh,极氪,2026,bev,4858,1900,1450,2925,370,103,905,5,223900,https://www.dongchedi.com/auto/params-carIds-256138
 lib_magotan,大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型,大众,2026,ice,4866,1832,1479,2871,162,,,5,206900,https://www.dongchedi.com/auto/params-carIds-x-415
 lib_passat,大众 帕萨特 2026款 出众款 380TSI 星空龙耀版,大众,2026,ice,4948,1836,1469,2871,162,,,5,192900,https://www.dongchedi.com/auto/params-carIds-x-398
 lib_golf,大众 高尔夫 2026款 300TSI R-Line,大众,2026,ice,4289,1788,1479,2631,118,,,5,158900,https://www.dongchedi.com/auto/params-carIds-x-410
