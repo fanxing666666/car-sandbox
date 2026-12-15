@@ -216,7 +216,7 @@ function bindChrome() {
   // 预算滑块（P1）：只影响进度条与成本卡片标红，不参与任何计算
   els.bbBudget?.addEventListener('input', () => {
     budgetWan = Number(els.bbBudget.value);
-    render();
+    scheduleRender();   // 和滑块同一档 100ms 防抖，别每帧重建结果区
   });
 
   els.back.addEventListener('click', () => {
