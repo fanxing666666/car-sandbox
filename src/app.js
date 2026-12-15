@@ -8,7 +8,7 @@
  *   同一份 CarInput → buildCarSvg() → 参数化侧视车图
  *
  * 与板块 4 的差别只在呈现层：
- * - 44 个决定不再一屏平铺，改成 6 步 + 第 0 步预设，下方每次只出 1~3 个；
+ * - 44 个决定不再一屏平铺，改成 7 步 + 第 0 步预设，下方每次只出 1~3 个；
  * - 「确定」只翻页，不锁定任何参数；步骤条可点回已走过的步骤改；
  * - 步骤状态**不进 URL**（ARCH 3.6 没有 step 键）：刷新回第 1 步，参数与配置全部保留；
  * - 姿态 4 项只改车图，不给数字反馈。
@@ -19,7 +19,7 @@ import { simulate } from './engine/simulate.js';
 import { configEffects } from './engine/config.js';
 import { DEFAULTS, SLIDERS, clampValue, isEvFromEnergyType } from './state/car_input.js';
 import { encodeState, decodeState } from './state/url.js';
-import { stepPlan, requiredGroups, SHAPE_KEYS } from './ui/steps.js';
+import { stepPlan, requiredGroups, ENERGY_CARDS, SHAPE_KEYS } from './ui/steps.js';
 import { PRESETS } from './data/presets.js';
 import { buildCarSvg } from './render/car_svg.js';
 import { buildFrontSvg, buildTopSvg } from './render/car_views.js';
@@ -49,7 +49,7 @@ let accelTarget = null;                     // 当前破百目标值（秒，来
 let timingRaf = 0;                          // 0–100 计时动画的 rAF 句柄
 let matchCfg = null;                       // data/match_data.json：匹配口径 + 候选库
 let library = [];                          // 候选车型（来自 matchCfg.library）
-let matchUnlocked = false;                  // 只有走完 7 步整备后才出现结果区（验收①）
+let matchUnlocked = false;                  // 只有走完 8 步整备后才出现结果区（验收①）
 let view = 'side';                          // 当前车图视图：side / front / top（UI 状态，不进 URL）
 const DEFAULT_BUDGET = 25;                  // 预算默认值（万元）；只是提示线，不进 CarInput
 let budgetWan = DEFAULT_BUDGET;             // 用户拖的预算（UI 状态，ARCH 3.6 以 budget 键存 URL）
@@ -156,7 +156,7 @@ async function init() {
   stepIndex = custom ? Math.min(1, steps.length - 1) : 0;
   maxStep = custom ? steps.length - 1 : 0;
 
-  // built=1 = 别人分享的是一台已整备完的车：直接进完成态，不逼对方再走一遍 7 步
+  // built=1 = 别人分享的是一台已整备完的车：直接进完成态，不逼对方再走一遍 8 步
   if (matchUnlocked) {
     done = true;
     stepIndex = steps.length - 1;
@@ -252,7 +252,7 @@ function bindChrome() {
       return;
     }
     done = true;
-    matchUnlocked = true;   // 走完 7 步才解锁结果区，之后回退改参数也留着并实时重算
+    matchUnlocked = true;   // 走完 8 步才解锁结果区，之后回退改参数也留着并实时重算
     paintStep();
     render();               // 解锁后立刻算一次，别等下一次滑块输入
     playAccelTiming();      // P1：整备完成时放一次 0–100 计时
@@ -582,9 +582,41 @@ function presetMarkup() {
   </div>`;
 }
 
-/** 单个决定：滑块 or 选项组 */
+/** 单个决定：滑块 or 选项组 or 大卡片 */
 function controlMarkup(ctl) {
-  return ctl.kind === 'slider' ? sliderMarkup(ctl.spec) : choiceMarkup(itemsById.get(ctl.item));
+  if (ctl.kind === 'slider') return sliderMarkup(ctl.spec);
+  if (ctl.kind === 'cards') return energyCardsMarkup(itemsById.get(ctl.key));
+  return choiceMarkup(itemsById.get(ctl.item));
+}
+
+/**
+ * 能源类型：五张大卡片，每张写清"由什么组成"和"最占便宜的地方"
+ *
+ * 复用 .chip 的选中 / 置灰逻辑（onChipClick 认 .chip + [data-item]），
+ * 所以卡片也走同一套约束判定，不用另写事件。
+ */
+function energyCardsMarkup(item) {
+  if (!item) return '';
+  const picked = state.config[item.id] || item.default;
+  const blocked = blockedChoices(item.id, state.config, options);
+  return `
+    <div class="ctl" data-item="${item.id}">
+      <div class="energy-cards">
+        ${item.choices.map((c) => {
+          const meta = ENERGY_CARDS[c.id] || {};
+          const cls = c.id === picked ? 'chip ecard on' : blocked.has(c.id) ? 'chip ecard off' : 'chip ecard';
+          const block = blocked.get(c.id);
+          const extra = block ? ` data-block="${escAttr(block)}" title="${escAttr(block)}"
+            aria-disabled="true"` : '';
+          return `<button type="button" class="${cls}" data-choice="${c.id}"${extra}>
+            <span class="ec-name">${c.name}${c.id === picked ? '<em>当前</em>' : ''}</span>
+            <span class="ec-role">${meta.role || ''}</span>
+            <span class="ec-pros"><i>优点</i>${meta.pros || ''}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      ${blocked.size ? '<div class="ctl-why">灰色卡片与当前选择冲突，点一下看原因</div>' : ''}
+    </div>`;
 }
 
 function sliderMarkup(s) {
@@ -875,7 +907,7 @@ function paintExtras(result, effects, legal) {
  *
  * 数字全部来自 match.js（match.py 的翻译）：本函数只负责把 CarInput + EngineResult
  * 递进去、把 MatchResult 交给 result.js 渲染，不在前端重算距离、重排、截断。
- * 出现时机：走完 7 步整备才解锁（验收①），解锁后回退改参数时留着并跟着实时重算。
+ * 出现时机：走完 8 步整备才解锁（验收①），解锁后回退改参数时留着并跟着实时重算。
  * 配置非法时（ARCH 3.8）没有可信的 EngineResult，匹配区整块隐藏，不给旧结果充数。
  */
 function paintMatch(result, legal, configScore = 0) {

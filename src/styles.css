@@ -315,6 +315,52 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
 }
 .ctl-why { margin-top: 4px; font-size: 11px; color: #5f6673; }
 
+/* ===== 能源类型卡片（五个动力形式，一行说明 + 一条优点）===== */
+.energy-cards {
+  display: grid;
+  /* 宽屏两列、窄屏单列：5 张卡不必滚一屏才看全 */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+/* 卡片也是 .chip，选中 / 置灰沿用同一套状态色，这里只改排版 */
+.ecard {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: left;
+}
+.ecard .ec-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ecard .ec-name em {
+  padding: 1px 6px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--accent);
+  background: rgba(42, 107, 255, 0.14);
+  border-radius: 999px;
+}
+.ecard .ec-role { font-size: 11px; line-height: 1.5; color: var(--muted); }
+.ecard .ec-pros { font-size: 11px; line-height: 1.5; color: #7f8a9c; }
+.ecard .ec-pros i {
+  margin-right: 5px;
+  padding: 0 4px;
+  font-style: normal;
+  font-size: 10px;
+  color: #8fb4e8;
+  background: rgba(143, 180, 232, 0.12);
+  border-radius: 4px;
+}
+.ecard.on .ec-role { color: #a9b6c8; }
+.ecard.on .ec-pros { color: #93a0b3; }
+
 /* ===== 预设卡片 ===== */
 /* 懒人入口（P1）：一句话 → 参数，放在第 0 步预设上方 */
 .oneline {
