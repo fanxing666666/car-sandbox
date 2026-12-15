@@ -4,12 +4,12 @@
  * 把 33 个决定拆成「每次 1~3 个」的组，顺序由 HANDOFF 板块 4.5 卡硬约定 1 定死：
  *   第 0 步 预设 → ①尺寸 ②姿态 ③能源类型 ④动力 ⑤电池/发动机 ⑥底盘 ⑦智驾
  *
- * 三条口径：
+ * 四条口径：
  * - 能源类型单独占一步（5 张大卡片），动力里的驱动形式 / 电机布局 / 功率再单独一步；
- * - 动力步定下 energy_type 后，第 ⑤ 步在「电池」与「发动机」之间切换（约定 7）；
- *   不出现的步骤不进 steps 数组，所以总步数会从 8 变成 8（数组长度不变，只换内容）；
- * - 基础设置（上面 7 步）装完全部 P0 项；剩下的 P1 16 项落到基础设置之后的「必选设置」，
- *   按 options.json 的 category 分组，且不再是"可不改"，而是必须逐项有值（2026-12-15 用户要求）；
+ * - 燃油与 HEV 不提供「电机布局」，发动机项并进动力页；电驱才有「电池」步（约定 7）；
+ *   所以不含预设的总页数：电驱 11 页、燃油与 HEV 10 页（含第 0 步预设是 12 / 11）；
+ * - 基础设置 7 步装完全部 P0 项；剩下 P1 16 项是同一条步骤条上的 4 页（座舱内选配 / 座椅 / 音响 / 外观），
+ *   一组一页，点圆点就能翻页（2026-12-16 用户要求：页面太长），且必须逐项有值（2026-12-15 用户要求）；
  * - 姿态 4 项（轴距/离地间隙/溜背角/轮径）引擎未接入，界面必须标注"只改车图"
  *   （ARCH 3.2 ⏳），不许给它们编造数字反馈（约定 3）。
  */
@@ -88,7 +88,7 @@ export const ENERGY_CARDS = {
  * @param {{isEv: boolean}} ctx isEv 来自 energy_type（ARCH 3.2）
  * @returns {Array<{id:string,title:string,sub:string,controls:Array}>}
  */
-export function stepPlan({ isEv }) {
+export function stepPlan({ isEv, items }) {
   // 只有电驱侧才单开「电池」步；燃油 / HEV 的发动机项并进「动力」页（用户要求：动力和发动机在一起）
   const batteryStep = isEv
     ? {
@@ -166,7 +166,21 @@ export function stepPlan({ isEv }) {
       sub: '高等级能力需要激光雷达支撑，选错会被拦下',
       controls: [pick('adas_solution'), pick('lidar_count'), pick('adas_level')],
     },
+    // 必选设置并入同一套步骤：一组一页，点圆点就能翻过去（页面不再一屏铺 16 项）
+    ...requiredSteps(items),
   ];
+}
+
+/** 必选设置的 4 组成步骤：座舱内选配 / 座椅 / 音响 / 外观 */
+function requiredSteps(items) {
+  if (!Array.isArray(items) || !items.length) return [];
+  const groups = requiredGroups(items);
+  return groups.map((g, i) => ({
+    id: `required-${i}`,
+    title: g.category === '座舱' ? '座舱内选配' : g.category,
+    sub: `必选设置 ${i + 1}/${groups.length} · ${g.items.length} 项，全部都要选`,
+    controls: g.items.map((it) => pick(it.id)),
+  }));
 }
 
 /**
