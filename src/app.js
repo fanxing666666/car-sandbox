@@ -721,14 +721,17 @@ function paintRequired() {
   const openCats = new Set(
     [...els.advancedBody.querySelectorAll('details.adv-group[open]')].map((d) => d.dataset.cat),
   );
+  // 跟着基础设置的 1..7 接着编号；座舱这一组按用户要求写成「座舱内选配」
+  const label = (cat) => (cat === '座舱' ? '座舱内选配' : cat);
   els.advancedBody.innerHTML = groups
-    .map(
-      // P1「配置分组折叠」：每个类别一个可折叠分组，默认收起，避免一屏几十个 chip
-      (g) => `<details class="adv-group" data-cat="${g.category}"${openCats.has(g.category) ? ' open' : ''}>
-        <summary>${g.category}<em>${g.items.length} 项</em></summary>
+    .map((g, i) => {
+      // 首屏四组全展开（必选项要逐项确认），用户手动收起后按他的状态还原
+      const isOpen = openCats.size ? openCats.has(g.category) : true;
+      return `<details class="adv-group" data-cat="${g.category}"${isOpen ? ' open' : ''}>
+        <summary><span class="adv-no">${i + 1}</span>${label(g.category)}<em>${g.items.length} 项</em></summary>
         <div class="adv-body">${g.items.map(choiceMarkup).join('')}</div>
-      </details>`,
-    )
+      </details>`;
+    })
     .join('');
   els.advanced.querySelector('summary').textContent = `必选设置（${count} 项，全部要选）`;
   els.advanced.open = open;

@@ -485,6 +485,21 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
   list-style: none;
 }
 .adv-group > summary::-webkit-details-marker { display: none; }
+/* 必选设置接着基础设置编号：1 座舱内选配 / 2 座椅 / 3 音响 / 4 外观 */
+.adv-no {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin-right: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #cfe0ff;
+  background: rgba(42, 107, 255, 0.2);
+  border-radius: 50%;
+  vertical-align: 1px;
+}
 .adv-group > summary > em {
   margin-left: 6px;
   font-style: normal;
