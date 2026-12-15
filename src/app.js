@@ -644,14 +644,12 @@ function sliderMarkup(s) {
 function choiceMarkup(item) {
   if (!item) return '';
   const picked = state.config[item.id] || item.default;
-  const tags = item.choices.find((c) => c.id === picked)?.tags || [];
   // 不兼容选项置灰：原因由 rules/constraints.js 现算，规则仍来自 options.yaml
   const blocked = blockedChoices(item.id, state.config, options);
   return `
     <div class="ctl" data-item="${item.id}">
       <div class="ctl-head">
         <span class="ctl-label">${item.name}</span>
-        <span class="ctl-tags">${tags.join(' · ')}</span>
       </div>
       <div class="choices">
         ${item.choices.map((c) => {
@@ -659,7 +657,17 @@ function choiceMarkup(item) {
           const block = blocked.get(c.id);
           const extra = block ? ` data-block="${escAttr(block)}" title="${escAttr(block)}"
             aria-disabled="true"` : '';
-          return `<button type="button" class="${cls}" data-choice="${c.id}"${extra}>${c.name}</button>`;
+          // 说明直接用数据里的 tags（本来就是「结构简单 · 成本低」这种大白话），
+          // 有价差的再补一行 +5000 元 / −2000 元，别让用户自己去猜贵在哪
+          const desc = (c.tags || []).join(' · ');
+          const delta = Number(c.effects?.price_delta ?? 0);
+          const price = delta
+            ? `<span class="ch-price">${delta > 0 ? '+' : '−'}${Math.abs(delta)} 元</span>`
+            : '';
+          return `<button type="button" class="${cls}" data-choice="${c.id}"${extra}>
+            <span class="ch-name">${c.name}</span>
+            <span class="ch-desc">${desc}</span>${price}
+          </button>`;
         }).join('')}
       </div>
       ${blocked.size ? '<div class="ctl-why">灰色选项与当前选择冲突，点一下看原因</div>' : ''}
