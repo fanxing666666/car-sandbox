@@ -101,27 +101,40 @@ export function blockedChoices(itemId, selection, items) {
   if (!item) return blocked;
 
   const full = fullSelection(selection, items);
+  // 只检查用户显式选过的项，与引擎运行时口径一致（app.js 传进来的 state.config 只含偏离默认的项）。
+  // 否则"补全过来的默认值"会被当成用户选择：燃油车的 engine_form 默认是 none，
+  // 而 none 与 energy_type=bev 冲突，于是纯电会被自己的默认值锁死、永远点不了。
+  const explicit = new Set(
+    Object.keys(selection || {}).filter((k) => items.some((it) => it.id === k)),
+  );
   // 当前选择本来就可能不合法（链接直达 / 老数据），先记下来，后面做差集
-  const baseline = new Set(checkSelection(full, items, null));
+  const baseline = new Set(checkSelection(full, items, explicit));
 
   for (const choice of item.choices || []) {
     if (choice.id === full[itemId]) continue; // 已选中的永远可点
 
     let candidate = { ...full, [itemId]: choice.id };
-    // 切能源类型时，界面会自动清掉对方那一组（app.js::pruneDriveConfig），
-    // 这里先按同样的规则清一遍，否则「燃油」会被电池选项莫名卡住。
+    const only = new Set(explicit);
+    only.add(itemId);
     if (itemId === 'energy_type') {
-      const drop = isEvOf(candidate) ? ENGINE_ITEMS : BATTERY_ITEMS;
+      const ev = isEvOf(candidate);
+      const drop = ev ? [...ENGINE_ITEMS, 'motor_layout'] : BATTERY_ITEMS;
       candidate = { ...candidate };
       // 回落到默认值而不是删键：tokenActive 把"缺键"也当偏离默认，删了反而误报冲突
       for (const id of drop) {
         const it = items.find((x) => x.id === id);
-        if (it) candidate[id] = it.default;
+        if (!it) continue;
+        // 纯电只清"无电机布局"这一种（燃油车专属），用户真选了双电机就该保留并照常校验
+        if (id === 'motor_layout' && candidate[id] !== 'none') continue;
+        candidate[id] = it.default;
+        // 运行时这些项会被 pruneDriveConfig 删掉，不再参与校验；
+        // 否则燃油车的 engine_form=none 默认值会把「纯电」锁死
+        only.delete(id);
       }
     }
 
     const fresh = dedupe(
-      checkSelection(candidate, items, null).filter((msg) => !baseline.has(msg)),
+      checkSelection(candidate, items, only).filter((msg) => !baseline.has(msg)),
     ).map((msg) => humanize(msg, items));
 
     if (fresh.length) blocked.set(choice.id, [...new Set(fresh)].join('；'));

@@ -367,6 +367,8 @@ function syncIsEv() {
 function pruneDriveConfig() {
   if (state.is_ev) {
     for (const id of ENGINE_ITEMS) delete state.config[id];
+    // 燃油车选过「电机布局 = 无」，切纯电后这条会与 energy_type=bev 冲突，必须回落默认
+    if (state.config.motor_layout === 'none') delete state.config.motor_layout;
     if (batteryConfigStash) {
       for (const [itemId, choiceId] of Object.entries(batteryConfigStash)) {
         const item = itemsById.get(itemId);
