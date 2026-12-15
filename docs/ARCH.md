@@ -40,7 +40,7 @@
 | 匹配引擎 | `src/match/` | JS | 加权欧氏距离 → Top3（`match.js`，`scripts/match.py` 的逐项翻译） | ✅ 板块 5，与 Python 版逐字段对齐 |
 | 状态管理 | `src/state/` | JS | CarInput 默认值与钳位（`car_input.js`）+ URL 编解码（`url.js`） | ✅ 板块 4 |
 | 渲染 | `src/render/` | JS | SVG 参数化车图：侧视 `car_svg.js`，正视 / 俯视 `car_views.js` | ✅ P1 三视图已交付 |
-| 交互编排 | `src/ui/` | JS | 造车台步骤表（`steps.js`）：7 步 + 条件步骤 + 必选设置分组（`requiredGroups`，P1 16 项）；能源类型 5 张卡片文案（`ENERGY_CARDS`，纯展示不改数）；结果仪表、雷达图与匹配卡片（`result.js`，只吃 MatchResult 不改数）；AI 解读段（`explain.js`，防抖 / 缓存 / 静默降级）；懒人入口解析（`oneliner.js`，本地关键词、不联网） | ✅ 板块 4.5 / 5 / 6 + P1 |
+| 交互编排 | `src/ui/` | JS | 造车台步骤表（`steps.js`）：步数随动力类型变（电驱 7 步 / 燃油与 HEV 6 步）+ 条件步骤 + 必选设置分组（`requiredGroups`，P1 16 项）；能源类型 5 张卡片文案（`ENERGY_CARDS`，纯展示不改数）；结果仪表、雷达图与匹配卡片（`result.js`，只吃 MatchResult 不改数）；AI 解读段（`explain.js`，防抖 / 缓存 / 静默降级）；懒人入口解析（`oneliner.js`，本地关键词、不联网） | ✅ 板块 4.5 / 5 / 6 + P1 |
 | 解读服务 | `backend/` | Python | `main.py`（FastAPI `POST /api/explain` + 同源托管）、`prompt.py`（上下文压缩 + 系统约束）、`verify.py`（数字白名单 / 禁词 / 长度，可单跑） | ✅ 板块 6 |
 | 预设数据 | `src/data/` | JS | 4 个起手预设（`presets.js`）；每个值必须是 `options.yaml` 里真实存在的 choice id | ✅ 板块 4.5 |
 | 样式 | `src/styles.css` | CSS | 墨黑底 + 电光蓝仅作焦点，手机优先 | ✅ 板块 4 |
@@ -233,7 +233,7 @@
 - 解码：缺省项用默认值；越界值 clamp；未知 `item_id` / `choice_id` 忽略并 `console.warn`，
   **不得让页面崩掉**或静默改用户的其他参数。
 - 编码后长度超过 2000 字符视为异常（当前不可能，留作防御）。
-- **`built=1`（UI 状态，不是 CarInput 字段）**：整备完成（走完 8 步）后由 `app.js` 追加到末尾，
+- **`built=1`（UI 状态，不是 CarInput 字段）**：整备完成（走完全部步骤）后由 `app.js` 追加到末尾，
   表示"这台车已整备，结果区可展开"。刷新/分享时读到它就跳过门禁直接显示匹配结果；
   它不参与 `decodeState`（`app.js` 解码前先把它摘掉），也不影响任何车辆参数，缺省即"未整备"。
 - **`budget`（UI 状态，不是 CarInput 字段）**：预算（万元，5–40，默认 25）由底部悬浮条的滑块产生，

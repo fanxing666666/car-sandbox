@@ -89,19 +89,15 @@ export const ENERGY_CARDS = {
  * @returns {Array<{id:string,title:string,sub:string,controls:Array}>}
  */
 export function stepPlan({ isEv }) {
-  const energyStep = isEv
+  // 只有电驱侧才单开「电池」步；燃油 / HEV 的发动机项并进「动力」页（用户要求：动力和发动机在一起）
+  const batteryStep = isEv
     ? {
         id: 'battery',
         title: '电池',
         sub: '容量定续航，化学体系定单价与折损',
         controls: [pick('battery_chemistry'), pick('battery_brand'), slider('battery_kwh'), pick('voltage_platform')],
       }
-    : {
-        id: 'engine',
-        title: '发动机',
-        sub: '形式与排量都进物理：形式改功率增量，排量改整备质量与发动机成本',
-        controls: [pick('engine_form'), pick('intake_form'), slider('engine_displacement_l')],
-      };
+    : null;
 
   return [
     {
@@ -136,14 +132,21 @@ export function stepPlan({ isEv }) {
     {
       id: 'power',
       title: '动力',
-      sub: '驱动形式与电机布局决定抓地力、成本，也和后悬架互相约束',
-      controls: [
-        pick('drivetrain'),
-        pick('motor_layout'),
-        slider('motor_power_kw'),
-      ],
+      sub: isEv
+        ? '驱动形式与电机布局决定抓地力、成本，也和后悬架互相约束'
+        : '驱动形式、发动机形式与排量一起进物理：排量改整备质量与发动机成本',
+      // 燃油 / HEV 没有电机布局可选（HEV 的小电机固定不可选），功率按发动机功率算
+      controls: isEv
+        ? [pick('drivetrain'), pick('motor_layout'), slider('motor_power_kw')]
+        : [
+            pick('drivetrain'),
+            slider('motor_power_kw'),
+            pick('engine_form'),
+            pick('intake_form'),
+            slider('engine_displacement_l'),
+          ],
     },
-    energyStep,
+    ...(batteryStep ? [batteryStep] : []),
     {
       id: 'chassis',
       title: '底盘',

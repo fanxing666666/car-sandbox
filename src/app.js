@@ -49,7 +49,7 @@ let accelTarget = null;                     // 当前破百目标值（秒，来
 let timingRaf = 0;                          // 0–100 计时动画的 rAF 句柄
 let matchCfg = null;                       // data/match_data.json：匹配口径 + 候选库
 let library = [];                          // 候选车型（来自 matchCfg.library）
-let matchUnlocked = false;                  // 只有走完 8 步整备后才出现结果区（验收①）
+let matchUnlocked = false;                  // 只有走完全部步骤后才出现结果区（验收①）
 let view = 'side';                          // 当前车图视图：side / front / top（UI 状态，不进 URL）
 const DEFAULT_BUDGET = 25;                  // 预算默认值（万元）；只是提示线，不进 CarInput
 let budgetWan = DEFAULT_BUDGET;             // 用户拖的预算（UI 状态，ARCH 3.6 以 budget 键存 URL）
@@ -252,7 +252,7 @@ function bindChrome() {
       return;
     }
     done = true;
-    matchUnlocked = true;   // 走完 8 步才解锁结果区，之后回退改参数也留着并实时重算
+    matchUnlocked = true;   // 走完全部步骤才解锁结果区，之后回退改参数也留着并实时重算
     paintStep();
     render();               // 解锁后立刻算一次，别等下一次滑块输入
     playAccelTiming();      // P1：整备完成时放一次 0–100 计时
@@ -385,6 +385,8 @@ function pruneDriveConfig() {
       delete state.config[id];
     }
   }
+  // 燃油 / HEV 不提供电机布局，残留的「双电机」会和后悬架互斥、界面上却看不到，直接回落默认
+  delete state.config.motor_layout;
 }
 
 /** 套用预设：整车参数 + 配置一起换，之后每步照常可改（不锁定） */
@@ -546,7 +548,10 @@ function paintStep() {
 function paintStepHead() {
   const step = steps[stepIndex];
   if (!step) return;
-  els.title.textContent = `${stepIndex + 1}/${steps.length} · ${step.title}`;
+  // 分母不含第 0 步预设，和上方圆点编号（起 / 1..N）对齐，别让人看到"5/7 却高亮 4"
+  const total = steps.length - 1;
+  const now = stepIndex === 0 ? '起点' : stepIndex;
+  els.title.textContent = `${now}/${total} · ${step.title}`;
   els.sub.textContent = step.sub || '';
 }
 
@@ -621,6 +626,8 @@ function energyCardsMarkup(item) {
 
 function sliderMarkup(s) {
   const disabled = s.key === 'battery_kwh' && !state.is_ev;
+  // 燃油 / HEV 的 powerKw 是发动机功率，标签跟着改，别让人以为还有电机
+  const label = s.key === 'motor_power_kw' && !state.is_ev ? '发动机功率' : s.label;
   const shapeOnly = SHAPE_KEYS.has(s.key);
   const badge = shapeOnly
     ? '<i class="badge">只改车图</i>'
@@ -630,7 +637,7 @@ function sliderMarkup(s) {
   return `
     <div class="ctl" data-key="${s.key}">
       <div class="ctl-head">
-        <span class="ctl-label">${s.label}${badge}</span>
+        <span class="ctl-label">${label}${badge}</span>
         <span class="ctl-value"><b>${disabled ? '0' : fmtSlider(s.key, state[s.key])}</b><em>${s.unit}</em></span>
       </div>
       <input type="range" min="${s.min}" max="${s.max}" step="${s.step}"
@@ -915,7 +922,7 @@ function paintExtras(result, effects, legal) {
  *
  * 数字全部来自 match.js（match.py 的翻译）：本函数只负责把 CarInput + EngineResult
  * 递进去、把 MatchResult 交给 result.js 渲染，不在前端重算距离、重排、截断。
- * 出现时机：走完 8 步整备才解锁（验收①），解锁后回退改参数时留着并跟着实时重算。
+ * 出现时机：走完全部步骤才解锁（验收①），解锁后回退改参数时留着并跟着实时重算。
  * 配置非法时（ARCH 3.8）没有可信的 EngineResult，匹配区整块隐藏，不给旧结果充数。
  */
 function paintMatch(result, legal, configScore = 0) {

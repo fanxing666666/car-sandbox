@@ -118,14 +118,14 @@ export function blockedChoices(itemId, selection, items) {
     only.add(itemId);
     if (itemId === 'energy_type') {
       const ev = isEvOf(candidate);
-      const drop = ev ? [...ENGINE_ITEMS, 'motor_layout'] : BATTERY_ITEMS;
+      const drop = ev ? [...ENGINE_ITEMS, 'motor_layout'] : [...BATTERY_ITEMS, 'motor_layout'];
       candidate = { ...candidate };
       // 回落到默认值而不是删键：tokenActive 把"缺键"也当偏离默认，删了反而误报冲突
       for (const id of drop) {
         const it = items.find((x) => x.id === id);
         if (!it) continue;
-        // 纯电只清"无电机布局"这一种（燃油车专属），用户真选了双电机就该保留并照常校验
-        if (id === 'motor_layout' && candidate[id] !== 'none') continue;
+        // 纯电要保留用户真正选的「有电机」布局；燃油 / HEV 界面不提供这一项，一律清掉
+        if (id === 'motor_layout' && ev && candidate[id] !== 'none') continue;
         candidate[id] = it.default;
         // 运行时这些项会被 pruneDriveConfig 删掉，不再参与校验；
         // 否则燃油车的 engine_form=none 默认值会把「纯电」锁死
