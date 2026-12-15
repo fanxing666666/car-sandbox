@@ -22,9 +22,12 @@ import { encodeState, decodeState } from './state/url.js';
 import { stepPlan, advancedGroups, SHAPE_KEYS } from './ui/steps.js';
 import { PRESETS } from './data/presets.js';
 import { buildCarSvg } from './render/car_svg.js';
+import { buildFrontSvg, buildTopSvg } from './render/car_views.js';
 import { match } from './match/match.js';
 import { renderResult } from './ui/result.js';
 import { scheduleExplain, hideExplain } from './ui/explain.js';
+import { blockedChoices } from './rules/constraints.js';
+import { parseSentence } from './ui/oneliner.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -42,15 +45,22 @@ let batteryStash = DEFAULTS.battery_kwh;   // 切燃油时暂存电量，切回�
 let timer = null;                          // 100ms 防抖（算数字）
 let rafId = 0;                             // 车图按帧刷新，跟手
 let last = { accel: null, range: null, cost: null };
+let accelTarget = null;                     // 当前破百目标值（秒，来自引擎；不是估算）
+let timingRaf = 0;                          // 0–100 计时动画的 rAF 句柄
 let matchCfg = null;                       // data/match_data.json：匹配口径 + 候选库
 let library = [];                          // 候选车型（来自 matchCfg.library）
 let matchUnlocked = false;                  // 只有走完 7 步整备后才出现结果区（验收①）
+let view = 'side';                          // 当前车图视图：side / front / top（UI 状态，不进 URL）
+const DEFAULT_BUDGET = 15;                  // 预算默认值（万元）；只是提示线，不进 CarInput
+let budgetWan = DEFAULT_BUDGET;             // 用户拖的预算（UI 状态，ARCH 3.6 以 budget 键存 URL）
 
 const els = {
   fatal: $('#fatal'),
   warn: $('#warn'),
+  why: $('#why'),
   extras: $('#extras'),
   stage: $('#stage'),
+  viewTabs: $('#view-tabs'),
   progress: $('#progress'),
   title: $('#step-title'),
   sub: $('#step-sub'),
@@ -61,8 +71,14 @@ const els = {
   advancedBody: $('#advanced-body'),
   match: $('#match'),
   explain: $('#explain'),
+  bbTotal: $('#bb-total'),
+  bbFill: $('#bb-fill'),
+  bbOver: $('#bb-over'),
+  bbBudget: $('#bb-budget'),
+  bbBudgetVal: $('#bb-budget-val'),
   cards: { accel: $('#card-accel'), range: $('#card-range'), cost: $('#card-cost') },
   values: { accel: $('#val-accel'), range: $('#val-range'), cost: $('#val-cost') },
+  timing: $('#btn-timing'),
 };
 
 // ============ 启动 ============
@@ -106,6 +122,14 @@ async function init() {
   const urlParams = new URLSearchParams(location.search);
   if (urlParams.get('built') === '1') matchUnlocked = true;
   urlParams.delete('built');
+  // 预算也是 UI 状态（不是 CarInput）：单独放一个 budget 键，刷新后还在
+  const budgetRaw = Number(urlParams.get('budget'));
+  if (Number.isFinite(budgetRaw) && budgetRaw > 0) {
+    budgetWan = Math.min(Math.max(budgetRaw, 5), 40);
+  }
+  urlParams.delete('budget');
+  if (els.bbBudget) els.bbBudget.value = String(budgetWan);
+  if (els.bbBudgetVal) els.bbBudgetVal.textContent = String(budgetWan);
   const restoredSearch = urlParams.toString() ? `?${urlParams.toString()}` : '';
 
   const restored = decodeState(restoredSearch, (itemId, choiceId) =>
@@ -127,7 +151,7 @@ async function init() {
   pruneDriveConfig();
 
   // 链接里带了参数 = 是一台已经造了一半 / 别人分享的车：直接进第 1 步，全部步骤放开
-  const custom = location.search.length > 1;
+  const custom = restoredSearch.length > 1;
   buildPlan();
   stepIndex = custom ? Math.min(1, steps.length - 1) : 0;
   maxStep = custom ? steps.length - 1 : 0;
@@ -158,6 +182,12 @@ function buildPlan() {
 function bindChrome() {
   els.body.addEventListener('input', onSliderInput);
   els.body.addEventListener('click', onBodyClick);
+  // 懒人入口：回车即应用（输入框随步骤重绘，所以用委托）
+  els.body.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.target.id !== 'ol-input') return;
+    e.preventDefault();
+    applyOneline(e.target.value);
+  });
   els.advancedBody.addEventListener('input', onSliderInput);
   els.advancedBody.addEventListener('click', onChipClick);
 
@@ -167,6 +197,26 @@ function bindChrome() {
     done = false;
     stepIndex = Number(btn.dataset.step);
     paintStep();
+  });
+
+  // 破百计时重播（P1）：数字本身永远来自引擎，这里只做"跑表"过程
+  els.timing?.addEventListener('click', playAccelTiming);
+
+  // 三视图切换（P1）：只换渲染函数，参数与数字一律不动
+  els.viewTabs?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-view]');
+    if (!btn) return;
+    view = btn.dataset.view;
+    for (const b of els.viewTabs.querySelectorAll('[data-view]')) {
+      b.classList.toggle('on', b === btn);
+    }
+    paintCar();
+  });
+
+  // 预算滑块（P1）：只影响进度条与成本卡片标红，不参与任何计算
+  els.bbBudget?.addEventListener('input', () => {
+    budgetWan = Number(els.bbBudget.value);
+    render();
   });
 
   els.back.addEventListener('click', () => {
@@ -205,6 +255,7 @@ function bindChrome() {
     matchUnlocked = true;   // 走完 7 步才解锁结果区，之后回退改参数也留着并实时重算
     paintStep();
     render();               // 解锁后立刻算一次，别等下一次滑块输入
+    playAccelTiming();      // P1：整备完成时放一次 0–100 计时
     // 整备完成后把结果区带进视野（匹配卡片就在步骤卡片下方）
     if (!els.match.hidden) els.match.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
@@ -226,6 +277,11 @@ function onSliderInput(e) {
 }
 
 function onBodyClick(e) {
+  const oneline = e.target.closest('[data-oneline]');
+  if (oneline) {
+    applyOneline(els.body.querySelector('#ol-input')?.value || '');
+    return;
+  }
   const preset = e.target.closest('[data-preset]');
   if (preset) {
     applyPreset(preset.dataset.preset);
@@ -239,7 +295,21 @@ function onChipClick(e) {
   if (!btn) return;
   const card = btn.closest('[data-item]');
   if (!card) return;
+  // 置灰的选项：只解释为什么不给选，不改任何状态（SPEC P1「置灰 + 解释」）
+  if (btn.classList.contains('off')) {
+    showWhy(btn.dataset.block);
+    return;
+  }
   choose(card.dataset.item, btn.dataset.choice);
+}
+
+let whyTimer = null;
+function showWhy(text) {
+  if (!els.why || !text) return;
+  els.why.textContent = text;
+  els.why.hidden = false;
+  clearTimeout(whyTimer);
+  whyTimer = setTimeout(() => { els.why.hidden = true; }, 4000);
 }
 
 // ============ 选择与状态 ============
@@ -254,20 +324,12 @@ function choose(itemId, choiceId) {
   if (choiceId === item.default) delete state.config[itemId];
   else state.config[itemId] = choiceId;
 
-  const evChanged = syncIsEv();
-  const beforeLen = steps.length;
+  syncIsEv();
   buildPlan();
 
-  syncChips(els.body);
-  syncChips(els.advancedBody);
-
-  // 能源类型变了 → 第 4 步在「电池」「发动机」之间换，进阶设置里的电池项也跟着变
-  if (evChanged || steps.length !== beforeLen) {
-    paintAdvanced();
-    paintStep();
-  } else {
-    paintStepHead();
-  }
+  // 每次选择都整体重绘：置灰状态取决于"当前选择"，同一组里选一项会改变另一项的可选性
+  paintAdvanced();
+  paintStep();
 
   scheduleCar();
   scheduleRender();
@@ -362,8 +424,65 @@ function applyPreset(presetId) {
   scheduleRender();
 }
 
-// ============ 渲染：车图 ============
+/**
+ * 懒人入口（P1）：把一句话解析成参数并落到当前状态
+ *
+ * 先套最像的预设包，再用具体关键词覆盖（"奶爸车但要五座"也成立）。
+ * 解析器只给"想改什么"，合法性仍由 pruneDriveConfig + 引擎兜底。
+ */
+function applyOneline(text) {
+  const out = parseSentence(text);
+  if (!out.hits.length) {
+    showWhy('没听懂这句话。可以试试「六座、空气悬架、四驱，预算 25 万」。');
+    return;
+  }
 
+  if (out.preset) applyPreset(out.preset);
+
+  Object.assign(state, out.car);
+  for (const [itemId, choiceId] of Object.entries(out.config)) {
+    const item = itemsById.get(itemId);
+    if (!item || !item.choices.some((c) => c.id === choiceId)) continue;
+    if (choiceId === item.default) delete state.config[itemId];
+    else state.config[itemId] = choiceId;
+  }
+  // 听懂了四驱，就把旧的扭力梁撤掉，不然一进来就是配置不合法
+  if (
+    ['dual_awd', 'tri_awd', 'quad_wheel'].includes(state.config.motor_layout) &&
+    state.config.rear_suspension === 'torsion'
+  ) {
+    delete state.config.rear_suspension;
+  }
+
+  const energy = state.config.energy_type || itemsById.get('energy_type')?.default || 'bev';
+  const ev = isEvFromEnergyType(energy);
+  if (ev !== state.is_ev) {
+    state.is_ev = ev;
+    if (ev) {
+      state.battery_kwh = batteryStash > 0 ? batteryStash : DEFAULTS.battery_kwh;
+    } else {
+      batteryStash = state.battery_kwh > 0 ? state.battery_kwh : DEFAULTS.battery_kwh;
+      state.battery_kwh = 0;
+    }
+  }
+  pruneDriveConfig();
+
+  if (out.budget) {
+    budgetWan = out.budget;
+    if (els.bbBudget) els.bbBudget.value = String(budgetWan);
+  }
+
+  buildPlan();
+  stepIndex = Math.min(1, steps.length - 1);
+  maxStep = Math.max(maxStep, stepIndex);
+  paintAdvanced();
+  paintCar();
+  paintStep();
+  scheduleRender();
+  showWhy(`听懂：${out.hits.join(' · ')}`);
+}
+
+// ============ 渲染：车图 ============
 function scheduleCar() {
   if (rafId) return;
   rafId = requestAnimationFrame(() => {
@@ -375,7 +494,9 @@ function scheduleCar() {
 function paintCar() {
   const energyType =
     state.config.energy_type || itemsById.get('energy_type')?.default || 'bev';
-  els.stage.innerHTML = buildCarSvg({
+  const seatLayout =
+    state.config.seat_layout || itemsById.get('seat_layout')?.default || 's5';
+  const params = {
     length_mm: state.length_mm,
     width_mm: state.width_mm,
     height_mm: state.height_mm,
@@ -388,7 +509,14 @@ function paintCar() {
     motor_power_kw: state.motor_power_kw,
     battery_kwh: state.battery_kwh,
     engine_displacement_l: state.engine_displacement_l,
-  });
+    seat_layout: seatLayout,
+  };
+  // 三视图（SPEC §13.3）：侧视是主视图，正视补车宽 / 轮距，俯视补座椅布局
+  els.stage.innerHTML = view === 'front'
+    ? buildFrontSvg(params)
+    : view === 'top'
+      ? buildTopSvg(params)
+      : buildCarSvg(params);
 }
 
 // ============ 渲染：步骤 ============
@@ -431,7 +559,18 @@ function paintProgress() {
 }
 
 function presetMarkup() {
-  return `<div class="preset">${PRESETS.map((p) => `
+  return `
+  <!-- 懒人入口（P1）：一句话 → 参数，手段是本地关键词匹配，不联网 -->
+  <div class="oneline">
+    <label class="ol-label" for="ol-input">懒人入口 · 一句话造车</label>
+    <div class="ol-row">
+      <input id="ol-input" type="text" maxlength="60" autocomplete="off"
+             placeholder="六座、空气悬架、四驱，预算 25 万" />
+      <button type="button" class="ol-go" data-oneline="1">照这个造</button>
+    </div>
+    <p class="ol-hint">本地关键词匹配，不联网；听懂了直接跳到第 1 步，听不懂就不改。</p>
+  </div>
+  <div class="preset">${PRESETS.map((p) => `
     <button type="button" data-preset="${p.id}">
       <span class="p-name">${p.name}</span>
       <span class="p-tag">${p.tagline}</span>
@@ -472,6 +611,8 @@ function choiceMarkup(item) {
   if (!item) return '';
   const picked = state.config[item.id] || item.default;
   const tags = item.choices.find((c) => c.id === picked)?.tags || [];
+  // 不兼容选项置灰：原因由 rules/constraints.js 现算，规则仍来自 options.yaml
+  const blocked = blockedChoices(item.id, state.config, options);
   return `
     <div class="ctl" data-item="${item.id}">
       <div class="ctl-head">
@@ -479,27 +620,25 @@ function choiceMarkup(item) {
         <span class="ctl-tags">${tags.join(' · ')}</span>
       </div>
       <div class="choices">
-        ${item.choices.map((c) => `<button type="button" class="chip ${c.id === picked ? 'on' : ''}"
-          data-choice="${c.id}">${c.name}</button>`).join('')}
+        ${item.choices.map((c) => {
+          const cls = c.id === picked ? 'chip on' : blocked.has(c.id) ? 'chip off' : 'chip';
+          const block = blocked.get(c.id);
+          const extra = block ? ` data-block="${escAttr(block)}" title="${escAttr(block)}"
+            aria-disabled="true"` : '';
+          return `<button type="button" class="${cls}" data-choice="${c.id}"${extra}>${c.name}</button>`;
+        }).join('')}
       </div>
+      ${blocked.size ? '<div class="ctl-why">灰色选项与当前选择冲突，点一下看原因</div>' : ''}
     </div>`;
 }
 
-/** 只刷新高亮与标签，不重建 DOM（避免拖动时闪） */
-function syncChips(root) {
-  if (!root) return;
-  for (const card of root.querySelectorAll('[data-item]')) {
-    const item = itemsById.get(card.dataset.item);
-    if (!item) continue;
-    const picked = state.config[item.id] || item.default;
-    for (const btn of card.querySelectorAll('.chip')) {
-      btn.classList.toggle('on', btn.dataset.choice === picked);
-    }
-    const tagsEl = card.querySelector('.ctl-tags');
-    if (tagsEl) {
-      tagsEl.textContent = (item.choices.find((c) => c.id === picked)?.tags || []).join(' · ');
-    }
-  }
+/** 属性值转义（原因文案里含中文书名号与分号，不该破坏属性） */
+function escAttr(text) {
+  return String(text ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
 /** 完成后的小结：只复述用户自己的输入，不新增任何数字 */
@@ -529,10 +668,17 @@ function paintAdvanced() {
   const groups = advancedGroups(options, { isEv: state.is_ev });
   const count = groups.reduce((n, g) => n + g.items.length, 0);
   const open = els.advanced.open;
+  // 记住哪些类别的折叠组是打开的：重绘后还原，别让用户选一项就被弹回收起
+  const openCats = new Set(
+    [...els.advancedBody.querySelectorAll('details.adv-group[open]')].map((d) => d.dataset.cat),
+  );
   els.advancedBody.innerHTML = groups
     .map(
-      (g) => `<section class="adv-group"><h3>${g.category}</h3>
-        ${g.items.map(choiceMarkup).join('')}</section>`,
+      // P1「配置分组折叠」：每个类别一个可折叠分组，默认收起，避免一屏几十个 chip
+      (g) => `<details class="adv-group" data-cat="${g.category}"${openCats.has(g.category) ? ' open' : ''}>
+        <summary>${g.category}<em>${g.items.length} 项</em></summary>
+        <div class="adv-body">${g.items.map(choiceMarkup).join('')}</div>
+      </details>`,
     )
     .join('');
   els.advanced.querySelector('summary').textContent = `进阶设置（${count} 项，可不改）`;
@@ -586,14 +732,16 @@ function render() {
   els.warn.textContent = legal ? '' : '配置不合法：' + errors.join('；');
 
   paintNumbers(result, legal);
+  paintBudget(result, legal);
   paintExtras(result, effects, legal);
-  paintMatch(result, legal);
+  paintMatch(result, legal, effects?.config_score ?? 0);
 
   // 状态进 URL：只写与默认不同的项，刷新与分享都能还原（ARCH 3.6，无 step 键）
-  // built=1 是 UI 状态而非车辆参数：整备完成后才写，分享/刷新时据此直接展开结果区
+  // built=1 / budget 是 UI 状态而非车辆参数：整备完成后才写 built
   const qs = encodeState(state, configOrder);
   const parts = qs ? [qs.slice(1)] : [];
   if (matchUnlocked) parts.push('built=1');
+  if (budgetWan !== DEFAULT_BUDGET) parts.push(`budget=${budgetWan}`);
   const search = parts.length ? `?${parts.join('&')}` : '';
   try {
     history.replaceState(null, '', search || location.pathname);
@@ -617,6 +765,10 @@ function paintNumbers(result, legal) {
     !legal || !result ? '—' : state.is_ev ? String(Math.round(result.range_cltc_km)) : '不适用';
   const cost = !legal || !result ? '—' : result.manufacturing_cost_wan.toFixed(1);
 
+  // 计时动画的目标值：重算时先停掉上一轮，避免两段动画抢同一个数字
+  cancelAnimationFrame(timingRaf);
+  accelTarget = canDrive ? result.acceleration_0_100s : null;
+
   els.values.accel.textContent = accel;
   els.values.range.textContent = range;
   els.values.cost.textContent = cost;
@@ -629,6 +781,54 @@ function paintNumbers(result, legal) {
   last.accel = canDrive ? result.acceleration_0_100s : null;
   last.range = legal && result && state.is_ev ? result.range_cltc_km : null;
   last.cost = legal && result ? result.manufacturing_cost_wan : null;
+}
+
+/**
+ * 预算进度条 + 悬浮总价条（P1）
+ *
+ * 总价 = 制造成本 + 选装价差（SPEC §4.3 的"超预算 → 成本卡片变红"），
+ * 是造车口径的估算，不是售价；超了只标红，不拦着用户继续选（SPEC 硬约定：不阻止）。
+ */
+function paintBudget(result, legal) {
+  const total =
+    legal && result
+      ? result.manufacturing_cost_wan + (result.config?.price_delta_cny || 0) / 10000
+      : null;
+  const ratio = total === null ? 0 : total / budgetWan;
+  const over = ratio > 1;
+
+  els.bbBudgetVal.textContent = String(budgetWan);
+  els.bbTotal.textContent = total === null ? '—' : total.toFixed(1);
+  els.bbFill.style.width = `${Math.min(ratio * 100, 100).toFixed(1)}%`;
+  els.bbOver.hidden = !over;
+  els.bbFill.classList.toggle('over', over);
+  els.cards.cost.classList.toggle('over', over);
+}
+
+/**
+ * 0–100 计时动画（P1）
+ *
+ * 数字从 0 跑到引擎算出的值，终点严格等于引擎结果（不插值、不美化）。
+ * 这一段只改显示：动画结束写回 target.toFixed(2)，与静态渲染完全一致。
+ */
+function playAccelTiming() {
+  if (accelTarget === null || !Number.isFinite(accelTarget)) return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+  cancelAnimationFrame(timingRaf);
+  const target = accelTarget;
+  const dur = Math.min(1400, Math.max(520, target * 190));
+  const t0 = performance.now();
+  const tick = (now) => {
+    const k = Math.min((now - t0) / dur, 1);
+    const eased = 1 - Math.pow(1 - k, 2.2);   // 先快后慢，像跑表
+    els.values.accel.textContent = (target * eased).toFixed(2);
+    if (k < 1) {
+      timingRaf = requestAnimationFrame(tick);
+    } else {
+      els.values.accel.textContent = target.toFixed(2);
+    }
+  };
+  timingRaf = requestAnimationFrame(tick);
 }
 
 /**
@@ -676,7 +876,7 @@ function paintExtras(result, effects, legal) {
  * 出现时机：走完 7 步整备才解锁（验收①），解锁后回退改参数时留着并跟着实时重算。
  * 配置非法时（ARCH 3.8）没有可信的 EngineResult，匹配区整块隐藏，不给旧结果充数。
  */
-function paintMatch(result, legal) {
+function paintMatch(result, legal, configScore = 0) {
   if (!matchCfg) return;                   // 数据没加载成功时保留 init 里的说明，不覆盖
   if (!matchUnlocked || !legal || !result) {
     els.match.hidden = true;
@@ -701,7 +901,10 @@ function paintMatch(result, legal) {
   };
 
   const matchResult = match(carInput, result, library, matchCfg, options);
-  els.match.innerHTML = renderResult(matchResult, matchCfg, { isEv: state.is_ev });
+  els.match.innerHTML = renderResult(matchResult, matchCfg, {
+    isEv: state.is_ev,
+    configScore,
+  });
   els.match.hidden = false;
 
   // 板块 6：卡片下方补一段中文解读（600ms 防抖 + 同参数缓存；失败静默收起）

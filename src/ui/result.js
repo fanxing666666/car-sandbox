@@ -177,6 +177,150 @@ function cardMarkup(item, specByMetric, isEv) {
 }
 
 /**
+ * 雷达图五轴（P1）
+ *
+ * 轴名与 SPEC §4.5 对齐：动力 / 空间 / 续航 / 成本 / 配置丰富度。
+ * 归一化区间是**展示口径**，只用于画图，不参与匹配排序、不改任何数字：
+ *   power_kw 0–800、wheelbase_mm 2400–3300、range_cltc_km 0–1000、
+ *   成本 0–50 万元（反过来算，越低分越高）、配置丰富度 0–120。
+ * 真实车没有 config_score，该轴只有用户车有值；缺值的顶点直接不给。
+ */
+const RADAR_AXES = [
+  { metric: 'power_kw', label: '动力', min: 0, max: 800 },
+  { metric: 'wheelbase_mm', label: '空间', min: 2400, max: 3300 },
+  { metric: 'range_cltc_km', label: '续航', min: 0, max: 1000 },
+  { metric: 'price_cny', label: '成本（省）', min: 0, max: 500000, invert: true, price: true },
+  { metric: 'config_score', label: '配置', min: 0, max: 120 },
+];
+
+const RADAR_COLORS = ['#2a6bff', '#6aa2ff', '#6f8fae', '#7d8798'];
+
+/** 归一化到 0–1，超出区间按端点算（不因为参数极端把图形画出边界） */
+function normAxis(axis, value) {
+  const t = (Number(value) - axis.min) / (axis.max - axis.min);
+  const clamped = Math.min(Math.max(t, 0), 1);
+  return axis.invert ? 1 - clamped : clamped;
+}
+
+/**
+ * 雷达图（P1）：你的车 + 最多 3 辆真实车
+ *
+ * 值全部从 MatchResult.diffs 里取（用户车的成本用价带中点，绝不编单点售价），
+ * missing / 不适用（非纯电的续航）直接跳过该顶点。
+ */
+function radarMarkup(matches, { isEv, configScore }) {
+  const axes = RADAR_AXES.filter((a) => isEv || a.metric !== 'range_cltc_km');
+  if (axes.length < 3) return '';
+
+  const diffMap = (m) => new Map((m.diffs || []).map((d) => [d.metric, d]));
+  const ref = diffMap(matches[0]);          // 用户侧的值对每辆车都一样，取 Top1 这份
+  const series = [
+    { name: '你', color: RADAR_COLORS[0], fill: true, user: true, map: ref },
+    ...matches.slice(0, 3).map((m, i) => ({
+      name: `${m.rank} ${m.brand}`,
+      color: RADAR_COLORS[i + 1],
+      fill: false,
+      user: false,
+      map: diffMap(m),
+    })),
+  ];
+
+  const W = 260;
+  const H = 240;
+  const cx = W / 2;
+  const cy = 118;
+  const R = 78;
+  const n = axes.length;
+  const angle = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  const point = (t, i) => [
+    cx + R * t * Math.cos(angle(i)),
+    cy + R * t * Math.sin(angle(i)),
+  ];
+
+  /** 某一辆车在每条轴上的原始值（null = 没数据 / 不适用） */
+  const valuesOf = (s) =>
+    axes.map((axis) => {
+      if (axis.metric === 'config_score') {
+        const v = s.user ? Number(configScore) : NaN;
+        return Number.isFinite(v) ? v : null;
+      }
+      const d = s.map.get(axis.metric);
+      if (!d || d.missing) return null;
+      if (axis.price) {
+        return s.user
+          ? (Number(d.band_low) + Number(d.band_high)) / 2
+          : Number(d.car);
+      }
+      const v = s.user ? d.user : d.car;
+      return Number.isFinite(Number(v)) ? Number(v) : null;
+    });
+
+  const grid = [0.25, 0.5, 0.75, 1]
+    .map((t) => {
+      const d = axes.map((_, i) => point(t, i).map((v) => v.toFixed(1)).join(',')).join(' ');
+      return `<polygon points="${d}" fill="none" stroke="#2b3444" stroke-width="1"
+        ${t === 1 ? 'stroke-opacity="0.9"' : 'stroke-opacity="0.55"'}/>`;
+    })
+    .join('');
+
+  const spokes = axes
+    .map((_, i) => {
+      const [x, y] = point(1, i);
+      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"
+        stroke="#2b3444" stroke-width="1"/>`;
+    })
+    .join('');
+
+  const labels = axes
+    .map((axis, i) => {
+      const a = angle(i);
+      const x = cx + (R + 18) * Math.cos(a);
+      const y = cy + (R + 18) * Math.sin(a) + 4;
+      const anchor = Math.cos(a) > 0.3 ? 'start' : Math.cos(a) < -0.3 ? 'end' : 'middle';
+      return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"
+        fill="#8a90a0" font-size="11">${axis.label}</text>`;
+    })
+    .join('');
+
+  const shapes = series
+    .map((s) => {
+      const vals = valuesOf(s);
+      const pts = vals
+        .map((v, i) => (v === null ? null : point(normAxis(axes[i], v), i)))
+        .filter(Boolean);
+      if (pts.length < 3) return '';
+      const d = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+      const dots = pts
+        .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="${s.color}"/>`)
+        .join('');
+      return `<polygon points="${d}" fill="${s.fill ? s.color : 'none'}"
+          fill-opacity="${s.fill ? 0.16 : 0}" stroke="${s.color}"
+          stroke-width="${s.fill ? 2 : 1.3}" stroke-opacity="${s.fill ? 1 : 0.85}"/>${dots}`;
+    })
+    .join('');
+
+  const legend = series
+    .map((s) => `<span class="rlg"><i style="background:${s.color}"></i>${esc(s.name)}</span>`)
+    .join('');
+
+  return `<div class="radar">
+    <div class="radar-head">
+      <h3>五维对比</h3>
+      <span>归一化 0–100 · 成本轴越低分越高</span>
+    </div>
+    <div class="radar-body">
+      <svg class="radar-svg" viewBox="0 0 ${W} ${H}" role="img"
+           aria-label="你的车与最像的三辆车在动力、空间、续航、成本、配置五个维度上的对比">
+        ${grid}${spokes}${shapes}${labels}
+      </svg>
+      <div class="radar-legend">${legend}</div>
+    </div>
+    <p class="radar-cap">真实车没有配置丰富度数据，该轴只有你的车有点；非纯电的续航轴不画。
+      雷达图只帮助看形状，不参与匹配排序。</p>
+  </div>`;
+}
+
+/**
  * 渲染整块结果区
  *
  * @param {object} matchResult MatchResult（ARCH 3.5）
@@ -184,7 +328,7 @@ function cardMarkup(item, specByMetric, isEv) {
  * @param {{isEv: boolean}} ctx 用户车的动力类型（决定电池 / 续航两维是否出现）
  * @returns {string} HTML
  */
-export function renderResult(matchResult, cfg, { isEv = true } = {}) {
+export function renderResult(matchResult, cfg, { isEv = true, configScore = 0 } = {}) {
   const specByMetric = new Map(cfg.dimensions.map((d) => [d.metric, d]));
   const matches = matchResult.matches || [];
   if (!matches.length) {
@@ -200,6 +344,7 @@ export function renderResult(matchResult, cfg, { isEv = true } = {}) {
       <p class="match-sub">按 8 维加权距离排序；相似度只由匹配引擎给出，页面不重算</p>
     </div>
     ${gaugeMarkup(matches[0], matchResult.weights_used, cfg)}
+    ${radarMarkup(matches, { isEv, configScore })}
     <div class="mcards">${cards}</div>
     <p class="match-note">「你」= 按你造的参数算出的车。「它的指导价」是真实车官方价；
       你这边没有单点售价，用制造成本带（BOM 估算 ~ 成本 × 溢价上限）表达不确定性，

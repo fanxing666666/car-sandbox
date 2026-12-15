@@ -607,3 +607,32 @@ uvicorn backend.main:app --port 8000   # 起带解读接口的服务，浏览器
 python backend/verify.py --case cases.json   # 单独校验一段文案的数字来源（cases.json 里放 engine_result / match_result / text）
 python -m http.server 8000        # 只看造车台与匹配卡片时可用；此模式下 /api/explain 404，解读会静默隐藏
 ```
+
+## 九、P1 功能批次（SPEC §15 P1）交付记录
+
+2026-12-15 按 §15 的 P1 清单落地。**未改引擎、未改数据、未放宽任何验收线**；
+`data/match_data.json` 与 `options.json` 均无 diff。
+
+| P1 项 | 落点 | 说明 |
+|---|---|---|
+| 参数化三视图 | `src/render/car_views.js` + `index.html` 视图标签 | 侧视 / 正视 / 俯视；正视补车宽 / 轮距 / 离地，俯视补车长 / 轴距 / 座椅布局。不加滤镜，灯晕用静态 radialGradient（沿用 60fps 约定） |
+| 体验型 16 项 | `options.json` 原有 + 进阶设置 | 数据早已在；本批把进阶设置改成"总折叠 + 每类目折叠"（`details.adv-group`），一屏不再铺几十个 chip |
+| 对比页雷达图 | `src/ui/result.js::radarMarkup` | 五轴（动力 / 空间 / 续航 / 成本 / 配置），你的车填色 + Top3 描边；缺值不补 0；区间口径记在 ARCH 3.10 |
+| LLM 总评 | `src/ui/explain.js`（原有） | 雷达图不替代解读段；无 key / 501 时整段静默隐藏，不影响布局 |
+| 懒人入口 | `src/ui/oneliner.js` | 一句话 → 参数，本地关键词匹配、不联网；先套最像的预设再让具体词覆盖；解析结果仍走 `pruneDriveConfig` 与引擎校验 |
+| 约束提示 | `src/rules/constraints.js` | 不兼容选项置灰（`aria-disabled`），点一下在 `#why` 里说人话；判定复用 `engine/config.js`，只挑"选了它才会出现的新错误" |
+| 预设套餐 ×4 | `src/data/presets.js`（原有） | 本批未改；懒人入口会把"奶爸 / 家用 / 通勤 / 性能"映射到对应套装 |
+| 预算进度条 | `index.html` 底部悬浮条 + `app.js::paintBudget` | 默认 15 万，5–40 万可调；总价 = BOM + 选装价差；超预算标红 + 徽章，**不拦人**；预算进 URL（`budget`，UI 状态） |
+| 0–100 计时 | `app.js::playAccelTiming` + 破百卡片 ▶ | 数字从 0 跑到引擎值，终点 `toFixed(2)` 与静态渲染一致；`prefers-reduced-motion` 时直接不播 |
+
+**验证记录（本批实跑）**
+- `python scripts/evaluate.py`：18 项仍 ≥14 项 ≤15%（引擎未动，逐项与 P0 结果表一致）
+- `python scripts/match.py`：5 组自检通过，两次运行完全一致
+- `python scripts/export_match.py`：`data/match_data.json` 零 diff
+- `python scripts/validate.py`：39 项 / 110 选项，effects key 全在白名单
+- 浏览器（8124 端口新 origin，避开模块缓存）：正视 / 俯视渲染、轴距标注不裁切、置灰 chip 点击出解释、预算 5 万时"超预算"徽章 + 成本卡片变红、雷达图与图例"你"、3 张匹配卡片均在
+
+**已知边界**
+- 雷达图的归一化区间是展示口径（ARCH 3.10），不参与排序；真实车没有 `config_score`，配置轴只有用户车有点
+- "总价"是 BOM + 选装价差，不是售价；预算只做提示
+- `index.html` 引 `styles.css`、`app.js` 引各模块都没有版本参数，改完前端后浏览器可能跑旧模块；验证时要么强刷，要么换端口 / 临时 `?v=`（本批用 8124 新 origin 规避）

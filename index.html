@@ -21,7 +21,9 @@
     <article class="card" id="card-accel">
       <div class="card-label">破百</div>
       <div class="card-value"><span id="val-accel">—</span><em>s</em></div>
-      <div class="card-sub">0–100 km/h</div>
+      <div class="card-sub">0–100 km/h
+        <button type="button" class="timing" id="btn-timing" title="重播 0–100 计时">▶</button>
+      </div>
     </article>
     <article class="card" id="card-range">
       <div class="card-label">续航</div>
@@ -35,10 +37,19 @@
     </article>
   </section>
 
-  <!-- 车图常驻中间：由 11 个参数实时推出来的侧视轮廓（板块 4.5） -->
-  <section class="stage" id="stage" aria-label="参数化侧视车图"></section>
+  <!-- 三视图切换（P1）：侧视为主，正视看车宽 / 轮距，俯视看座椅布局 -->
+  <nav class="view-tabs" id="view-tabs" aria-label="车图视图切换">
+    <button type="button" data-view="side" class="on">侧视</button>
+    <button type="button" data-view="front">正视</button>
+    <button type="button" data-view="top">俯视</button>
+  </nav>
+
+  <!-- 车图常驻中间：由 11 个参数实时推出来的参数化轮廓（板块 4.5 / P1 三视图） -->
+  <section class="stage" id="stage" aria-label="参数化车图"></section>
 
   <p id="warn" class="warn" hidden></p>
+  <!-- 点了置灰选项时的解释（P1：置灰 + 解释），4 秒后自动收起 -->
+  <p id="why" class="why" hidden aria-live="polite"></p>
   <p id="extras" class="extras"></p>
 
   <!-- 步骤条：可点回任意已走过的步骤 -->
@@ -68,9 +79,24 @@
     <div id="advanced-body"></div>
   </details>
 
+  <!-- 预算进度条 + 悬浮总价条（P1）。总价 = BOM 成本 + 选装价差，是造车口径，不是售价 -->
+  <section class="budgetbar" id="budgetbar" aria-label="预算与总价">
+    <div class="bb-row">
+      <span class="bb-total-label">总价</span>
+      <b class="bb-total" id="bb-total">—</b><em class="bb-unit">万</em>
+      <span class="bb-over" id="bb-over" hidden>超预算</span>
+      <label class="bb-budget" for="bb-budget">预算
+        <input type="range" id="bb-budget" min="5" max="40" step="0.5" value="15" />
+        <b id="bb-budget-val">15</b> 万
+      </label>
+    </div>
+    <div class="bb-track" aria-hidden="true"><i id="bb-fill"></i></div>
+  </section>
+
   <footer class="foot">
     <p>破百 / 续航按 CLTC 口径由引擎公式算出；制造成本是 BOM 估算，不是售价。</p>
     <p>轴距 / 离地间隙 / 溜背角 / 轮径只改车图轮廓，不影响数字（引擎未接入，ARCH 3.2 ⏳）。</p>
+    <p>总价 = BOM 成本 + 选装价差，不是售价；预算只用来提示超支，不会拦着你选。</p>
   </footer>
 
   <script type="module" src="src/app.js"></script>

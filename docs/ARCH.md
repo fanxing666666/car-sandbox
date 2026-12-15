@@ -36,11 +36,11 @@
 |------|------|------|------|------|
 | 应用入口 | `src/app.js` | JS | 装配与生命周期：事件 → 状态 → 引擎 → 渲染 → URL | ✅ 板块 4 |
 | 仿真引擎 | `src/engine/` | JS | 参数 → 性能 / 成本（`simulate.js` / `config.js` / `constants.js`） | ✅ 板块 4，与 Python 版逐位对齐 |
-| 约束规则 | `src/rules/` | JS | 互斥 / 依赖 / 预算 解释器 | ❌ 未建：规则目前分散在 `src/engine/config.js`（conflicts / requires 检查）与配置目录数据里 |
+| 约束规则 | `src/rules/` | JS | 把 requires / conflicts 翻译成"为什么不能选"（`constraints.js`） | ✅ P1：判定仍复用 `src/engine/config.js`，不新增规则 |
 | 匹配引擎 | `src/match/` | JS | 加权欧氏距离 → Top3（`match.js`，`scripts/match.py` 的逐项翻译） | ✅ 板块 5，与 Python 版逐字段对齐 |
 | 状态管理 | `src/state/` | JS | CarInput 默认值与钳位（`car_input.js`）+ URL 编解码（`url.js`） | ✅ 板块 4 |
-| 渲染 | `src/render/` | JS | SVG 参数化车图；当前只有侧视 `car_svg.js` | 🟡 侧视已交付（板块 4.5），正/俯视待做 |
-| 交互编排 | `src/ui/` | JS | 造车台步骤表（`steps.js`）：6 步 + 条件步骤 + 进阶设置分组；结果仪表与匹配卡片（`result.js`，只吃 MatchResult 不改数）；AI 解读段（`explain.js`，防抖 / 缓存 / 静默降级） | ✅ 板块 4.5 / 5 / 6 |
+| 渲染 | `src/render/` | JS | SVG 参数化车图：侧视 `car_svg.js`，正视 / 俯视 `car_views.js` | ✅ P1 三视图已交付 |
+| 交互编排 | `src/ui/` | JS | 造车台步骤表（`steps.js`）：6 步 + 条件步骤 + 进阶设置分组；结果仪表、雷达图与匹配卡片（`result.js`，只吃 MatchResult 不改数）；AI 解读段（`explain.js`，防抖 / 缓存 / 静默降级）；懒人入口解析（`oneliner.js`，本地关键词、不联网） | ✅ 板块 4.5 / 5 / 6 + P1 |
 | 解读服务 | `backend/` | Python | `main.py`（FastAPI `POST /api/explain` + 同源托管）、`prompt.py`（上下文压缩 + 系统约束）、`verify.py`（数字白名单 / 禁词 / 长度，可单跑） | ✅ 板块 6 |
 | 预设数据 | `src/data/` | JS | 4 个起手预设（`presets.js`）；每个值必须是 `options.yaml` 里真实存在的 choice id | ✅ 板块 4.5 |
 | 样式 | `src/styles.css` | CSS | 墨黑底 + 电光蓝仅作焦点，手机优先 | ✅ 板块 4 |
@@ -51,8 +51,8 @@
 > 移植到 JS 时只允许"翻译"，不允许"顺手改参数"。两边必须产出第 3 节同一套 JSON 契约。
 >
 > 上表状态口径：✅ 已有代码且通过验收｜🟡 部分交付｜❌ 尚未创建，别照着 import。
-> `src/` 已落地到板块 5，只剩 `src/rules/` 一格未建——在它建起来之前，
-> 约束检查走 `src/engine/config.js`。`data/options.json` 与 `data/match_data.json` 都是
+> `src/` 已落地到板块 5；`src/rules/` 于 P1 建起来（只做解释层，判定仍走 `src/engine/config.js`）。
+> `data/options.json` 与 `data/match_data.json` 都是
 > 由 `scripts/export_options.py` / `scripts/export_match.py` 生成的只读副本，改源文件必须重跑。
 
 ## 3. 接口契约
@@ -236,6 +236,10 @@
 - **`built=1`（UI 状态，不是 CarInput 字段）**：整备完成（走完 7 步）后由 `app.js` 追加到末尾，
   表示"这台车已整备，结果区可展开"。刷新/分享时读到它就跳过门禁直接显示匹配结果；
   它不参与 `decodeState`（`app.js` 解码前先把它摘掉），也不影响任何车辆参数，缺省即"未整备"。
+- **`budget`（UI 状态，不是 CarInput 字段）**：预算（万元，5–40，默认 15）由底部悬浮条的滑块产生，
+  只用于总价进度条与"超预算"提示，不参与引擎 / 匹配 / 解读的任何计算。缺省不写；`app.js`
+  解码前同样先摘掉，和 `built` 一样不污染 `decodeState`。
+- **`view`（UI 状态）不进 URL**：侧视 / 正视 / 俯视只是渲染函数切换，刷新回侧视，不影响参数。
 
 ### 3.7 两个数据文件，不许混用
 
@@ -337,8 +341,20 @@
 - **价格**：只有 `price_gap.inside_band=false` 才让模型说一句贵 / 便宜多少；落在成本带内就不提价格。
 - **key 不进仓库**：`backend/main.py` 读 `.env`（已被 `.gitignore`），仓库只留 `.env.example`；日志不打 key。
 
-## 4. 契约变更流程
+### 3.10 展示层补充（P1，非契约）
 
+以下都是**只影响显示**的口径，不新增引擎字段、不参与匹配排序；改它们不需要动第 3 节契约。
+
+| 项 | 位置 | 口径 |
+|---|---|---|
+| 雷达图五轴 | `src/ui/result.js::RADAR_AXES` | 动力 `0–800 kW`、空间 `2400–3300 mm`（轴距）、续航 `0–1000 km`、成本 `0–50 万元`（越低分越高）、配置丰富度 `0–120`；归一化到 0–100 仅用于画图 |
+| 雷达图取值 | 同上 | 用户车与真实车都从 `MatchResult.diffs` 取；用户车成本用价带中点 `(band_low+band_high)/2`，真实车用 `price_cny`；`missing` / 非纯电续航直接不给顶点 |
+| 雷达图缺值 | 同上 | 真实车没有 `config_score`，该轴只有用户车有点；不补 0、不猜 |
+| 预算与总价 | `src/app.js::paintBudget` | `总价 = manufacturing_cost_wan + price_delta_cny/10000`，是 BOM + 选装口径，不是售价；超预算只标红 + 显示徽章，**不阻止**继续选（SPEC §4.3） |
+| 三视图 | `src/render/car_views.js` | 正视补车宽 / 轮距 / 离地，俯视补车长 / 轴距 / 座椅布局；轴距、离地、溜背角、轮径仍只改形不改数（ARCH 3.2） |
+| 懒人入口 | `src/ui/oneliner.js` | 本地关键词匹配，不联网、不调 LLM；只产出"想改的项"，合法性仍由 `pruneDriveConfig` 与引擎兜底 |
+
+## 4. 契约变更流程
 | 变更类型 | 例子 | 要求 |
 |---|---|---|
 | 新增字段 | 引擎多输出一个 `seats` | 兼容，直接加；下游可忽略 |

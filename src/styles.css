@@ -102,6 +102,29 @@ body {
 }
 .stage svg { display: block; width: 100%; height: auto; }
 
+/* 三视图切换（P1）：小胶囊标签，当前视图用电光蓝描边 */
+.view-tabs {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin: 2px 0 0;
+}
+.view-tabs button {
+  padding: 4px 11px;
+  font-size: 11px;
+  font-family: inherit;
+  color: var(--muted);
+  background: #1a1d24;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.view-tabs button.on {
+  color: #fff;
+  background: rgba(42, 107, 255, 0.18);
+  border-color: var(--accent);
+}
+
 /* 窄屏：车图整体缩到 ~0.34 倍，尺寸标注按 viewBox 单位放大，保证落到 9px 以上 */
 @media (max-width: 700px) {
   .stage svg .cs-dim { font-size: 27px; }
@@ -116,6 +139,19 @@ body {
   line-height: 1.6;
   color: #2a1f00;
   background: var(--warn);
+  border-radius: 10px;
+}
+
+/* 置灰选项的解释条（P1）：和"配置不合法"分开，只解释为什么这一项不给选 */
+.why {
+  margin: 0 0 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text);
+  background: #23272f;
+  border: 1px solid #3a4150;
+  border-left: 3px solid var(--warn);
   border-radius: 10px;
 }
 
@@ -266,8 +302,64 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
   background: rgba(42, 107, 255, 0.2);
   border-color: var(--accent);
 }
+/* 与当前选择互斥 / 依赖没满足：置灰但仍可点（点了只解释，不改状态） */
+.chip.off {
+  color: #565d6b;
+  background: #1b1f26;
+  border-color: #242932;
+  cursor: not-allowed;
+}
+.chip.off::after {
+  content: ' ·';
+  color: var(--warn);
+}
+.ctl-why { margin-top: 4px; font-size: 11px; color: #5f6673; }
 
 /* ===== 预设卡片 ===== */
+/* 懒人入口（P1）：一句话 → 参数，放在第 0 步预设上方 */
+.oneline {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.ol-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.ol-row { display: flex; gap: 8px; }
+.ol-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+  background: #141821;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+}
+.ol-row input:focus { border-color: var(--accent); }
+.ol-row input::placeholder { color: #5f6673; }
+.ol-go {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.ol-hint { margin: 6px 0 0; font-size: 10.5px; color: #5f6673; }
+
 .preset { display: grid; gap: 8px; }
 .preset button {
   display: grid;
@@ -313,13 +405,29 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
 .advanced summary::-webkit-details-marker { display: none; }
 .advanced summary::after { content: ' ▾'; font-size: 10px; }
 .advanced[open] summary::after { content: ' ▴'; }
-.adv-group h3 {
-  margin: 12px 0 4px;
+/* P1「配置分组折叠」：overall 一个 details，内部每个类别再一个 details */
+.adv-group { border-top: 1px solid var(--line); }
+.adv-group:first-child { border-top: 0; }
+.adv-group > summary {
+  padding: 11px 0;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--muted);
+  cursor: pointer;
+  list-style: none;
 }
+.adv-group > summary::-webkit-details-marker { display: none; }
+.adv-group > summary > em {
+  margin-left: 6px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #5f6673;
+}
+.adv-group > summary::after { content: ' ▾'; font-size: 10px; }
+.adv-group[open] > summary::after { content: ' ▴'; }
+.adv-body { padding-bottom: 6px; }
 .advanced .step-body, .advanced #advanced-body { padding-bottom: 12px; }
 
 /* ===== 结果仪表 + 匹配卡片（板块 5）===== */
@@ -398,6 +506,48 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
 }
 
 /* 匹配卡片：手机竖排单列（SPEC §19 #11），桌面三列 */
+/* 雷达图（P1）：五维对比，你的车填色 + 3 辆真实车描边 */
+.radar {
+  margin-top: 10px;
+  padding: 10px 12px 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.radar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.radar-head h3 { margin: 0; font-size: 13px; font-weight: 600; }
+.radar-head span { font-size: 10.5px; color: var(--muted); }
+.radar-body { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.radar-svg { width: 208px; flex: 0 0 auto; }
+.radar-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.rlg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rlg i { width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; }
+.radar-cap {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #5f6673;
+}
+
 .mcards { display: grid; gap: 10px; }
 .mcard {
   padding: 12px;
@@ -506,6 +656,78 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
 }
 
 /* ===== 页脚 ===== */
+/* 破百计时重播按钮（P1）：只重播动画，数字依旧来自引擎 */
+.timing {
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid #2f3542;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.timing:hover { color: var(--text); border-color: var(--accent); }
+
+/* ===== 预算进度条 + 悬浮总价条（P1）===== */
+.budgetbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 9;
+  margin: 16px 0 10px;
+  padding: 10px 12px 9px;
+  background: rgba(20, 23, 30, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+}
+.bb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.bb-total-label { letter-spacing: 0.08em; }
+.bb-total { color: var(--text); font-size: 18px; font-variant-numeric: tabular-nums; }
+.bb-unit { font-style: normal; color: var(--muted); }
+.bb-over {
+  margin-left: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  color: #fff;
+  background: var(--bad);
+  border-radius: 999px;
+}
+.bb-budget {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+.bb-budget input[type='range'] { width: 92px; accent-color: var(--accent); }
+.bb-budget b { color: var(--text); font-weight: 600; }
+.bb-track {
+  margin-top: 8px;
+  height: 5px;
+  border-radius: 999px;
+  background: #242a35;
+  overflow: hidden;
+}
+.bb-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #2a6bff, #6aa2ff);
+  transition: width 0.2s ease;
+}
+.bb-track i.over { background: linear-gradient(90deg, #ff5c5c, #ff8a8a); }
+.card.over .card-value { color: var(--bad); }
+
 .foot {
   margin-top: 18px;
   padding-top: 12px;
