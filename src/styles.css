@@ -513,8 +513,8 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
 @media (min-width: 900px) {
   body { max-width: 1000px; }
   .card-value span { font-size: 30px; }
-  .stage { max-height: 320px; display: flex; justify-content: center; }
-  .stage svg { height: 320px; width: auto; }
+  .stage { max-height: 360px; display: flex; justify-content: center; }
+  .stage svg { height: 360px; width: auto; }
   /* 桌面三列并排（SPEC §19 #11），卡片等高 */
   .mcards { grid-template-columns: repeat(3, 1fr); align-items: start; }
 }
