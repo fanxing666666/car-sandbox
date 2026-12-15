@@ -32,8 +32,13 @@ CONSTANTS = {
     # 实际 RWD Model 3 后驱版 起步 ≈ 0.54g，四驱版 ≈ 0.75g，高性能版 ≈ 1.1g
     # 后续标定用 15 款车反推
     "equivalent_launch_g": 0.588,    # —    纯电 等效起步加速度 (g)，3款纯电拟合误差 6.8%
-    # 燃油车起步受变速箱一档齿比、涡轮迟滞影响，等效起步加速度明显更低
-    "equivalent_launch_g_ice": 0.419,  # —  燃油 等效起步加速度 (g)，3款燃油拟合误差 12.8%
+    # 燃油车起步上限随比功率上升（轮胎附着利用率），不再是一个常数：
+    #   g = min(base + slope × (kW/kg), cap)
+    # 3 台燃油车拟合 MAPE 0.5%；留出验证（2 台拟合、第 3 台验证）误差 1.0%，
+    # 旧常数 0.419 在同一台留出车上误差 12.0%
+    "launch_g_ice_base": 0.145,     # —    零功率截距 (g)
+    "launch_g_ice_slope": 2.6,      # —    g / (kW/kg)
+    "launch_g_cap": 0.75,           # —    轮胎附着上限 (g)，保守值
 
     # 迎风面积经验系数
     "frontal_area_coef": 0.85,      # —    迎风面积 ≈ 车宽 × 车高 × 此系数
@@ -47,9 +52,15 @@ CONSTANTS = {
     "mass_d": 1090.8,           # kg      固定质量（拟合值：座椅/内饰/玻璃/线束等）
 
     # 发动机（只在 is_ev=False 时计；纯电没有发动机，增程/插混按 is_ev 口径归到纯电侧）
-    # 2.0 L 四缸整机含缸体、缸盖、曲轴、进排气歧管约 130 kg，取 65 kg/L 线性近似
-    "engine_mass_per_l": 65.0,  # kg/L    发动机整机质量
-    "engine_cost_per_l": 6500,  # 元/L    发动机 BOM（2.0 L ≈ 1.3 万元）
+    # 发动机整机质量：不是一条直线，边际质量随排量上升
+    #   1.0–3.0 L（绝大多数量产机）每升 35 kg
+    #   超过 3.0 L 进入多缸大排量，边际按 35 + 20×(L−3) kg/L 增长
+    # 旧的 65 kg/L 线性近似让 6.5 L 比 2.0 L 重 292 kg，明显偏重
+    "engine_mass_per_l": 35.0,  # kg/L    3.0 L 以内的边际质量
+    "engine_mass_over_coef": 10.0,  # kg/L²  3.0 L 以上二次项系数
+    "engine_cost_per_l": 6500,  # 元/L    发动机 BOM 线性部分（2.0 L ≈ 1.3 万元）
+    # 3.0 L 以上的大排量溢价（2026-12-16）：5.0 L 3.25 → 8.05 万；6.5 L 4.22 → 18.93 万
+    "engine_cost_over_coef": 12000,  # 元/L²  3.0 L 以上二次项系数
 
     # 能耗模型（CLTC 循环平均）
     # 第一版标定：3 款纯电车拟合，误差 3.8%
@@ -66,9 +77,75 @@ CONSTANTS = {
     # 注意：这些是行业口径假设，无官方真值可校验，页面必须标注"估算"
     "base_body_cost_per_kg": 35, # 元/kg  车身材料成本
     "battery_cost_per_kwh": 500, # 元/kWh 电池成本（LFP平均）
-    "motor_cost_per_kw": 120,   # 元/kW  电机成本
+    "motor_cost_per_kw": 120,   # 元/kW  燃油 / HEV 动力总成成本（200 kW 以内的线性部分）
+    # 功率成本凸增（2026-12-16）：燃油 / HEV 在 200 kW 以内线性，超出部分乘 (1 + α·((P−200)/200)²)
+    #   燃油 α = 0.8：500 kW 约 16.8 万（线性只有 6 万）
+    "motor_cost_knee_kw": 200,  # kW   凸增起点
+    "motor_cost_curve_ice": 0.8,  # —  燃油 / HEV 二次项系数
+    # 纯电动力总成（2026-12-16 改口径）：电驱总成近似「固定成本 + 每 kW 少量」，不凸增
+    #   100 kW = 2.5 万、200 kW = 3.0 万、500 kW = 4.5 万、1200 kW = 8.0 万
+    "motor_cost_ev_fixed": 20000,  # 元   电驱总成固定成本（电机+电控+减速器）
+    "motor_cost_ev_per_kw": 50,    # 元/kW 电驱边际成本
     "fixed_cost": 80000,        # 元     研发/工厂/物流摊销（估）
 }
+
+
+def engine_mass_kg(displacement_l: float) -> float:
+    """
+    发动机整机质量（kg，SPEC §10.3）
+
+    分两段：3.0 L 以内每升 35 kg（正常排量区，变化平缓）；
+    3.0 L 以上进入多缸大排量，边际质量按 35 + 20×(L−3) 递增——越往后每升加得越多，
+    到 6.5 L 约 350 kg（V12 量级），而旧的 65 kg/L 线性会算到 422 kg。
+    """
+    c = CONSTANTS
+    d = max(float(displacement_l or 0), 0.0)
+    base = c["engine_mass_per_l"]
+    if d <= 3:
+        return base * d
+    over = d - 3
+    return base * d + c["engine_mass_over_coef"] * over * over
+
+
+def engine_cost_cny(displacement_l: float) -> float:
+    """
+    发动机 BOM 成本（元，SPEC §10.5）
+
+    3.0 L 以内每升 6500 元（2.0 L ≈ 1.3 万元）；
+    3.0 L 以上进入多缸大排量，缸数、缸体工艺、配气机构按二次增长：
+    5.0 L 3.25 → 8.05 万，6.5 L 4.22 → 18.93 万。
+    """
+    c = CONSTANTS
+    d = max(float(displacement_l or 0), 0.0)
+    base = c["engine_cost_per_l"] * d
+    if d <= 3:
+        return base
+    over = d - 3
+    return base + c["engine_cost_over_coef"] * over * over
+
+
+def powertrain_cost_cny(power_kw: float, is_ev: bool = False) -> float:
+    """
+    动力总成 BOM 成本（元，SPEC §10.5）
+
+    纯电：电驱总成按「固定 + 每 kW 少量」，不凸增——100 kW 2.5 万 / 200 kW 3.0 万 /
+          1200 kW 8.0 万。电机加功率主要是绕组与逆变器加料，边际远小于内燃机。
+    燃油 / HEV：200 kW 以内按 120 元/kW；超出部分按 (1 + α·((P−200)/200)²) 凸增，
+          高功率内燃机的缸体加强、增压、散热与变速箱匹配都更贵。
+
+    用 is_ev 而不是「排量 > 0」判能源：燃油车可能没声明排量（标定集就没有这一列），
+    靠排量推断会把它们算成纯电。
+    """
+    c = CONSTANTS
+    p = max(float(power_kw or 0), 0.0)
+    if is_ev:
+        return c["motor_cost_ev_fixed"] + c["motor_cost_ev_per_kw"] * p
+    linear = p * c["motor_cost_per_kw"]
+    knee = c["motor_cost_knee_kw"]
+    if p <= knee:
+        return linear
+    excess = (p - knee) / knee
+    return linear * (1 + c["motor_cost_curve_ice"] * excess * excess)
 
 
 def base_mass(length_mm: int, width_mm: int, height_mm: int,
@@ -93,7 +170,7 @@ def base_mass(length_mm: int, width_mm: int, height_mm: int,
     battery_mass = c["mass_b"] * battery_kwh
     motor_mass = c["mass_c"] * motor_power_kw
     fixed_mass = c["mass_d"]
-    engine_mass = c["engine_mass_per_l"] * max(displacement_l, 0.0)
+    engine_mass = engine_mass_kg(displacement_l)
     return body_mass + battery_mass + motor_mass + fixed_mass + engine_mass
 
 
@@ -108,6 +185,23 @@ def frontal_area(width_mm: int, height_mm: int) -> float:
     """
     c = CONSTANTS
     return (width_mm / 1000) * (height_mm / 1000) * c["frontal_area_coef"]
+
+
+def launch_g(power_kw: float, mass_kg: float, is_ev: bool) -> float:
+    """
+    等效起步加速度（SPEC §10.3）
+
+    纯电：常数（电机扭矩瞬时可用的近似）。
+    燃油：随比功率线性上升并封顶——轮胎附着利用率随驱动力提高，
+          超过附着极限后加功率毫无作用。取代原来那个 0.419 g 常值
+          （常值让 200 kW 以上全部锁死在 7.1 s）。
+    """
+    c = CONSTANTS
+    if is_ev:
+        return c["equivalent_launch_g"]
+    p2w = power_kw / mass_kg  # kW/kg
+    return min(c["launch_g_ice_base"] + c["launch_g_ice_slope"] * p2w,
+               c["launch_g_cap"])
 
 
 def acceleration_0_100(motor_power_kw: float, curb_mass_kg: float,
@@ -219,7 +313,8 @@ def range_cltc(battery_kwh: float, consumption_per_100km_val: float) -> float:
 def manufacturing_cost(curb_mass_kg: float, battery_kwh: float,
                         motor_power_kw: float,
                         battery_price_delta: float = 0.0,
-                        displacement_l: float = 0.0) -> float:
+                        displacement_l: float = 0.0,
+                        is_ev: bool = False) -> float:
     """
     制造成本估算（SPEC §10.5）
 
@@ -234,13 +329,15 @@ def manufacturing_cost(curb_mass_kg: float, battery_kwh: float,
     所以默认配置下为 0，不会改变既有的成本结果。
 
     displacement_l：排量（L），燃油/HEV 才有；排量 0 表示未声明，不计发动机成本
+    is_ev：能源类型，决定动力总成走电驱还是内燃机成本曲线（不能靠排量推断，
+           标定集的燃油车没有排量列）
     """
     c = CONSTANTS
     body_cost = curb_mass_kg * c["base_body_cost_per_kg"]
     battery_unit_price = c["battery_cost_per_kwh"] + battery_price_delta
     battery_cost = battery_kwh * battery_unit_price
-    motor_cost = motor_power_kw * c["motor_cost_per_kw"]
-    engine_cost = c["engine_cost_per_l"] * max(displacement_l, 0.0)
+    motor_cost = powertrain_cost_cny(motor_power_kw, is_ev)
+    engine_cost = engine_cost_cny(displacement_l)
     return body_cost + battery_cost + motor_cost + engine_cost + c["fixed_cost"]
 
 
@@ -313,15 +410,16 @@ def simulate(
         # 续航乘数：电池化学体系差异（如 LFP 比 NCM 略短），相对默认配置
         rng = round(range_cltc(battery_kwh, cons) * range_multiplier, 0)
     else:
-        # 燃油车：发动机功率经变速箱到车轮，效率按传动效率算
+        # 燃油车：发动机功率经变速箱到车轮，效率按传动效率算；
+        # 起步上限按比功率现算（不再是常数）
         acc = acceleration_0_100(power_kw, curb_mass, cd_eff, area,
-                                 launch_g=c["equivalent_launch_g_ice"],
+                                 launch_g=launch_g(power_kw, curb_mass, False),
                                  eta=c["eta_transmission"])
         cons = 0.0
         rng = 0.0
 
     cost = manufacturing_cost(curb_mass, battery_kwh, power_kw,
-                              battery_price_delta, disp_l)
+                              battery_price_delta, disp_l, is_ev)
 
     result = {
         "curb_weight_kg": round(curb_mass, 0),

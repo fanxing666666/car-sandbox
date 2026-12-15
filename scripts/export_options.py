@@ -82,6 +82,13 @@ def build_payload(items: list[dict]) -> dict:
                 "tags": ch.get("tags") or [],
                 "requires": ch.get("requires") or [],
                 "conflicts": ch.get("conflicts") or [],
+                # 数值型约束（可选）：目前只用于 engine_form 的排量下限，
+                # 不参与 effects 累加，只给前端 constraints.js 做置灰判定
+                **(  # noqa: E225
+                    {"min_displacement_l": ch["min_displacement_l"]}
+                    if "min_displacement_l" in ch
+                    else {}
+                ),
             })
         out_items.append({
             "id": it["id"],

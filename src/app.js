@@ -145,6 +145,9 @@ async function init() {
     batteryStash = state.battery_kwh > 0 ? state.battery_kwh : DEFAULTS.battery_kwh;
     state.battery_kwh = 0;
   }
+  // 排量按动力类型归一（老链接里可能写着 0 或 <1.0 的排量）
+  normalizeDisplacement();
+  normalizePower();
   // 链接里可能同时写了 ice 与电池类配置：先清掉互斥项，避免一进页面就报非法
   pruneDriveConfig();
 
@@ -320,6 +323,8 @@ function choose(itemId, choiceId) {
   else state.config[itemId] = choiceId;
 
   syncIsEv();
+  // 换发动机形式后把排量抬到该形式的下限（V12 → 5.0 L），只抬不降
+  if (itemId === 'engine_form') liftDisplacementToFloor();
   buildPlan();
 
   // 每次选择都整体重绘：置灰状态取决于"当前选择"，同一组里选一项会改变另一项的可选性
@@ -334,6 +339,51 @@ const ENGINE_ITEMS = ['engine_form', 'intake_form'];
 const BATTERY_ITEMS = ['battery_chemistry', 'voltage_platform', 'battery_brand'];
 let batteryConfigStash = null;  // 切燃油时暂存电池类选择，切回纯电还原
 
+/** 切到燃油 / HEV 时的默认排量（发动机形式已没有「无」选项，排量不能是 0） */
+const DISP_MIN_L = 2;
+
+/** 当前发动机形式要求的排量下限（纯电 / 找不到 → 0），来自 options.yaml 的 min_displacement_l */
+function engineFormFloor() {
+  if (state.is_ev) return 0;
+  const item = itemsById.get('engine_form');
+  if (!item) return 0;
+  const picked = state.config.engine_form || item.default;
+  const choice = (item.choices || []).find((c) => c.id === picked);
+  return Number(choice?.min_displacement_l ?? 0) || 0;
+}
+
+/**
+ * 把排量抬到当前发动机形式的下限（只抬不降）。
+ * 选 V12 时排量自动跳到 5.0 L，避免出现「1.0 L 的 V12」这种组合；
+ * 用户自己填的大排量不会被压回来。
+ */
+function liftDisplacementToFloor() {
+  if (state.is_ev) return;
+  const floor = engineFormFloor();
+  if (Number(state.engine_displacement_l) < floor) state.engine_displacement_l = floor;
+}
+
+/** 按当前动力类型把排量归一到合法值（纯电 → 0；燃油 / HEV → 不低于默认值，也不低于形式下限） */
+function normalizeDisplacement() {
+  state.engine_displacement_l = state.is_ev
+    ? 0
+    : Math.max(Number(state.engine_displacement_l) || 0, DISP_MIN_L, engineFormFloor());
+}
+
+/**
+ * 燃油 / HEV 的功率上限（2026-12-16）
+ *
+ * 内燃机做到 500 kW 已经是量产天花板级别，1200 kW 只有电机才谈得上；
+ * 而且起步在 0.75 g 抓地封顶后，再往上加功率对破百毫无作用（约 500 kW 触顶）。
+ * 老链接里的 `kw=1200` 会在切能源 / 加载时被压回上限。
+ */
+const POWER_MAX_ICE_KW = 500;
+
+function normalizePower() {
+  if (state.is_ev) return;
+  if (Number(state.motor_power_kw) > POWER_MAX_ICE_KW) state.motor_power_kw = POWER_MAX_ICE_KW;
+}
+
 /** 能源类型是 is_ev 的唯一来源（ARCH 3.2），同时管住电池容量与电池类配置 */
 function syncIsEv() {
   const et = state.config.energy_type || itemsById.get('energy_type')?.default || 'bev';
@@ -347,6 +397,8 @@ function syncIsEv() {
     state.battery_kwh = 0;
   }
   state.is_ev = ev;
+  normalizeDisplacement();
+  normalizePower();
   pruneDriveConfig();
   return true;
 }
@@ -361,8 +413,6 @@ function syncIsEv() {
 function pruneDriveConfig() {
   if (state.is_ev) {
     for (const id of ENGINE_ITEMS) delete state.config[id];
-    // 燃油车选过「电机布局 = 无」，切纯电后这条会与 energy_type=bev 冲突，必须回落默认
-    if (state.config.motor_layout === 'none') delete state.config.motor_layout;
     if (batteryConfigStash) {
       for (const [itemId, choiceId] of Object.entries(batteryConfigStash)) {
         const item = itemsById.get(itemId);
@@ -409,6 +459,8 @@ function applyPreset(presetId) {
     batteryStash = state.battery_kwh > 0 ? state.battery_kwh : DEFAULTS.battery_kwh;
     state.battery_kwh = 0;
   }
+  normalizeDisplacement();
+  normalizePower();
   pruneDriveConfig();
 
   buildPlan();
@@ -618,8 +670,24 @@ function energyCardsMarkup(item) {
 
 function sliderMarkup(s) {
   const disabled = s.key === 'battery_kwh' && !state.is_ev;
+  // 排量对纯电没有意义（引擎按 is_ev 直接归 0）：和"燃油时电池置灰"对称，纯电时也置灰，
+  // 并且这一步必须把渲染下限降到 0——滑块 spec 的下限已经改成 1.0，否则拇指会贴在 1.0
+  // 而读数写 0，看起来像坏了。
+  const dispOfEv = s.key === 'engine_displacement_l' && state.is_ev;
+  // 排量滑块的下限跟着发动机形式走：选了 V12 就拉不到 5.0 L 以下，
+  // 这样「形式」和「排量」不会出现互相矛盾的状态，也不需要在卡片上置灰
+  const floor = s.key === 'engine_displacement_l' && !state.is_ev ? engineFormFloor() : 0;
+  const min = dispOfEv ? 0 : Math.max(s.min, floor);
+  const value = dispOfEv ? 0 : state[s.key];
+  // 燃油 / HEV 的功率上限比纯电低（内燃机 500 kW 已是量产天花板，再多也受抓地上限约束）
+  const max = s.key === 'motor_power_kw' && !state.is_ev
+    ? Math.min(s.max, POWER_MAX_ICE_KW)
+    : s.max;
   // 燃油 / HEV 的 powerKw 是发动机功率，标签跟着改，别让人以为还有电机
   const label = s.key === 'motor_power_kw' && !state.is_ev ? '发动机功率' : s.label;
+  const hint = s.key === 'motor_power_kw' && !state.is_ev
+    ? `内燃机上限 ${POWER_MAX_ICE_KW} kW；再往上也受轮胎抓地约束，破百不再变快`
+    : s.hint;
   const shapeOnly = SHAPE_KEYS.has(s.key);
   const badge = shapeOnly
     ? '<i class="badge">只改车图</i>'
@@ -630,14 +698,103 @@ function sliderMarkup(s) {
     <div class="ctl" data-key="${s.key}">
       <div class="ctl-head">
         <span class="ctl-label">${label}${badge}</span>
-        <span class="ctl-value"><b>${disabled ? '0' : fmtSlider(s.key, state[s.key])}</b><em>${s.unit}</em></span>
+        <span class="ctl-value"><b>${disabled || dispOfEv ? '0' : fmtSlider(s.key, state[s.key])}</b><em>${s.unit}</em></span>
       </div>
-      <input type="range" min="${s.min}" max="${s.max}" step="${s.step}"
-             value="${state[s.key]}" ${disabled ? 'disabled' : ''} />
-      <div class="ctl-hint">${disabled
-        ? '当前为燃油 / HEV，动力电池按 0 计（切回纯电自动还原）'
-        : s.hint}</div>
+      <input type="range" min="${min}" max="${max}" step="${s.step}"
+             value="${value}" ${disabled || dispOfEv ? 'disabled' : ''} />
+      <div class="ctl-hint">${dispOfEv
+        ? '当前为纯电，没有发动机（切回燃油 / HEV 会自动回到 2.0 L 起）'
+        : disabled
+          ? '当前为燃油 / HEV，动力电池按 0 计（切回纯电自动还原）'
+          : hint}</div>
     </div>`;
+}
+
+// ===== 选项对「总价」的影响（2026-12-16 口径 A）=====
+// 总价 = BOM 成本 + 选装价差。某个选项的影响 =「BOM 变化」+「价差变化」，
+// 两者都相对该配置项的默认选项、且其余选择保持不变。
+// 为什么两项都要算：双电机 / V8 / 空气悬架这类是材料成本真的变高（价差却是 0），
+// 真皮 / 音响 / 冰箱这类只动价差（BOM 恰好不变）。只显示其中一项，
+// 右上角的总价增量就永远和卡片数字对不上。
+
+let bomCache = new Map();
+let bomCacheSig = '';
+
+/** 当前滑块参数（不含配置），算某一选项的 BOM 影响时作为底座 */
+function carInputBase() {
+  return {
+    length_mm: state.length_mm,
+    width_mm: state.width_mm,
+    height_mm: state.height_mm,
+    battery_kwh: state.is_ev ? state.battery_kwh : 0,
+    motor_power_kw: state.motor_power_kw,
+    cd: state.cd,
+    is_ev: state.is_ev,
+    engine_displacement_l: state.engine_displacement_l,
+  };
+}
+
+/**
+ * 能源类型这一项会连带改动力形式（syncIsEv 干的就是这件事）。
+ * 算它的 BOM 影响时必须先按候选类型切 is_ev / 电池 / 排量，
+ * 否则会拿纯电的电机成本去算燃油车，得出一个不存在的价差。
+ */
+function inputForEnergyType(input, energyType) {
+  const ev = isEvFromEnergyType(energyType);
+  return {
+    ...input,
+    is_ev: ev,
+    battery_kwh: ev ? (batteryStash > 0 ? batteryStash : DEFAULTS.battery_kwh) : 0,
+    engine_displacement_l: ev
+      ? 0
+      : Math.max(Number(state.engine_displacement_l) || 0, DISP_MIN_L),
+  };
+}
+
+/** 在"当前选择"基础上把某配置项钉成指定选项后的 BOM 成本（元）；组合非法时返回 null */
+function bomWith(itemId, choiceId, input, sig) {
+  if (sig !== bomCacheSig) {
+    bomCache = new Map();
+    bomCacheSig = sig;
+  }
+  const key = `${itemId}:${choiceId}`;
+  if (bomCache.has(key)) return bomCache.get(key);
+  let value = null;
+  try {
+    const base = itemId === 'energy_type' ? inputForEnergyType(input, choiceId) : input;
+    value = simulate(
+      { ...base, config: { ...state.config, [itemId]: choiceId } },
+      options,
+    ).manufacturing_cost_cny;
+  } catch (err) {
+    value = null; // requires 没满足等非法组合：不给数字，后面退回只显示价差
+  }
+  bomCache.set(key, value);
+  return value;
+}
+
+/**
+ * 某选项对总价的影响（元）= BOM 变化 + 价差变化，**相对当前已选的那一项**。
+ * 相对"当前"而不是"默认"：用户点一下卡片，右上角变多少，卡片就该写多少。
+ * 若相对默认，从 Nappa 换成织物时卡片写 −4000，右上角却掉 1 万，反而更乱。
+ */
+function choiceTotalDelta(item, choice, input, sig) {
+  const pickedId = state.config[item.id] || item.default;
+  const picked = item.choices.find((c) => c.id === pickedId);
+  if (!picked || choice.id === picked.id) return 0;
+  const dPrice =
+    Number(choice.effects?.price_delta ?? 0) - Number(picked.effects?.price_delta ?? 0);
+  const withChoice = bomWith(item.id, choice.id, input, sig);
+  const withPicked = bomWith(item.id, picked.id, input, sig);
+  if (withChoice === null || withPicked === null) return dPrice;
+  return Math.round(withChoice - withPicked) + dPrice;
+}
+
+/** 钱：一万以上用「万」，避免卡片上出现 +18140 元 这种长数字 */
+function fmtMoney(yuan) {
+  const abs = Math.abs(yuan);
+  const sign = yuan > 0 ? '+' : '−';
+  return abs >= 10000 ? `${sign}${(abs / 10000).toFixed(1)} 万` : `${sign}${abs} 元`;
 }
 
 function choiceMarkup(item) {
@@ -645,6 +802,9 @@ function choiceMarkup(item) {
   const picked = state.config[item.id] || item.default;
   // 不兼容选项置灰：原因由 rules/constraints.js 现算，规则仍来自 options.yaml
   const blocked = blockedChoices(item.id, state.config, options);
+  // 卡片数字的口径和右上角一致：都相对"默认选项"、都含 BOM 变化
+  const input = carInputBase();
+  const sig = JSON.stringify(input);
   return `
     <div class="ctl" data-item="${item.id}">
       <div class="ctl-head">
@@ -656,13 +816,11 @@ function choiceMarkup(item) {
           const block = blocked.get(c.id);
           const extra = block ? ` data-block="${escAttr(block)}" title="${escAttr(block)}"
             aria-disabled="true"` : '';
-          // 说明直接用数据里的 tags（本来就是「结构简单 · 成本低」这种大白话），
-          // 有价差的再补一行 +5000 元 / −2000 元，别让用户自己去猜贵在哪
+          // 说明直接用数据里的 tags（「结构简单 · 成本低」这种大白话），
+          // 再补一行这个选项对总价的影响：BOM 变化 + 选装价差，合起来才是右上角会变的数
           const desc = (c.tags || []).join(' · ');
-          const delta = Number(c.effects?.price_delta ?? 0);
-          const price = delta
-            ? `<span class="ch-price">${delta > 0 ? '+' : '−'}${Math.abs(delta)} 元</span>`
-            : '';
+          const delta = choiceTotalDelta(item, c, input, sig);
+          const price = delta ? `<span class="ch-price">${fmtMoney(delta)}</span>` : '';
           return `<button type="button" class="${cls}" data-choice="${c.id}"${extra}>
             <span class="ch-name">${c.name}</span>
             <span class="ch-desc">${desc}</span>${price}
@@ -784,7 +942,12 @@ function paintNumbers(result, legal) {
   // 燃油车续航 = 0 表示"这个量不存在"（ARCH 3.3），界面显示"不适用"而不是 0
   const range =
     !legal || !result ? '—' : state.is_ev ? String(Math.round(result.range_cltc_km)) : '不适用';
-  const cost = !legal || !result ? '—' : result.manufacturing_cost_wan.toFixed(1);
+  // 制造成本卡显示的是「总价」= BOM 成本 + 选装价差（2026-12-16 口径 A）。
+  // 理由：BOM 里没有选装溢价，光显示 BOM 的话，选真皮 / 音响时卡片写 +1 万、
+  // 这个数字却一动不动；反过来双电机这种材料真变贵的，卡片又写 +0。两个数永远不相等。
+  const totalWan =
+    !legal || !result ? null : result.manufacturing_cost_wan + (result.config?.price_delta_cny || 0) / 10000;
+  const cost = totalWan === null ? '—' : totalWan.toFixed(1);
 
   // 计时动画的目标值：重算时先停掉上一轮，避免两段动画抢同一个数字
   cancelAnimationFrame(timingRaf);
@@ -797,11 +960,11 @@ function paintNumbers(result, legal) {
   // 涨跌高亮：利好=绿 / 利空=红（SPEC §19 #12）
   flash(els.cards.accel, last.accel, canDrive ? result.acceleration_0_100s : null, true);
   flash(els.cards.range, last.range, legal && result && state.is_ev ? result.range_cltc_km : null, false);
-  flash(els.cards.cost, last.cost, legal && result ? result.manufacturing_cost_wan : null, true);
+  flash(els.cards.cost, last.cost, totalWan, true);
 
   last.accel = canDrive ? result.acceleration_0_100s : null;
   last.range = legal && result && state.is_ev ? result.range_cltc_km : null;
-  last.cost = legal && result ? result.manufacturing_cost_wan : null;
+  last.cost = totalWan;
 }
 
 /**
@@ -879,12 +1042,12 @@ function paintExtras(result, effects, legal) {
     `迎风面积 ${result.frontal_area_m2} m²`,
   ];
   if (state.is_ev) parts.push(`能耗 ${result.consumption_kwh_per_100km} kWh/100km`);
+  // 右上角那张卡现在是「总价」，这里把它的构成摊开：BOM 成本 + 选装价差。
+  // 不写成"比默认配置 ±X"——卡片上的数字是"换成这个会变多少"（相对当前选择），
+  // 两者本来就不能相加，写成同比口径会让人误算。
   const priceDelta = result.config?.price_delta_cny || 0;
-  parts.push(
-    priceDelta === 0
-      ? '配置价差 0 元'
-      : `配置价差 ${priceDelta > 0 ? '+' : '−'}${Math.abs(priceDelta / 10000).toFixed(1)} 万元`,
-  );
+  parts.push(`BOM 成本 ${result.manufacturing_cost_wan.toFixed(1)} 万`);
+  parts.push(priceDelta ? `选装价差 ${fmtMoney(priceDelta)}` : '选装价差 0 元');
   parts.push(`配置丰富度 ${effects.config_score} 分`);
   els.extras.textContent = parts.join('　·　');
 }

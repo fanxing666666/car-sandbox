@@ -135,6 +135,58 @@ def fit_launch_g(rows: list[dict], is_ev: bool) -> tuple[float, float]:
     return g, float(np.mean(errors))
 
 
+def fit_launch_curve_ice(rows: list[dict]) -> tuple[dict, float]:
+    """
+    拟合燃油起步曲线 g = min(base + slope·(kW/kg), cap)
+
+    为什么不是一个常数：旧的 single-g 拟合把 3 台车的比功率差异全压进一个
+    平均值里，结果 200 kW 的车偏慢 11%、125 kW 的车偏快 16%。物理上起步受
+    轮胎附着利用率约束，而附着利用率随驱动力（即比功率）上升，所以用一条
+    带截距的直线 + 物理上限来描述。cap 不参与拟合（它是轮胎极限，取常数）。
+    """
+    from simulate import acceleration_0_100, frontal_area
+
+    c = CONSTANTS
+    cap = c["launch_g_cap"]
+    eta = c["eta_transmission"]
+
+    pre = []
+    for r in rows:
+        pre.append((
+            float(r["power_kw"]),
+            float(r["curb_weight_kg"]),
+            float(r["cd"]) if r["cd"].strip() else 0.25,
+            frontal_area(int(r["width_mm"]), int(r["height_mm"])),
+            float(r["accel_0_100_s"]),
+        ))
+
+    def loss(base: float, slope: float) -> float:
+        total = 0.0
+        for power, mass, cd_val, area, official in pre:
+            g = min(base + slope * (power / mass), cap)
+            sim_t = acceleration_0_100(power, mass, cd_val, area, launch_g=g, eta=eta)
+            total += ((sim_t - official) / official) ** 2
+        return total
+
+    # 二维粗网格（不依赖 scipy）
+    best = (float("inf"), 0.0, 0.0)
+    for base in np.arange(0.00, 0.31, 0.005):
+        for slope in np.arange(0.00, 6.01, 0.05):
+            v = loss(float(base), float(slope))
+            if v < best[0]:
+                best = (v, float(base), float(slope))
+
+    _, base, slope = best
+
+    errors = []
+    for power, mass, cd_val, area, official in pre:
+        g = min(base + slope * (power / mass), cap)
+        sim_t = acceleration_0_100(power, mass, cd_val, area, launch_g=g, eta=eta)
+        errors.append(abs(sim_t - official) / official * 100)
+
+    return {"base": base, "slope": slope, "cap": cap}, float(np.mean(errors))
+
+
 def fit_cycle_factor(evs: list[dict]) -> tuple[float, float]:
     """最小二乘拟合 CLTC 工况系数 k"""
     c = CONSTANTS
@@ -199,9 +251,12 @@ def main():
     print("=" * 60)
     ice = [r for r in rows if not r["battery_kwh"].strip()]
     g_ev, e_ev = fit_launch_g(evs, is_ev=True)
-    print(f"  纯电 equivalent_launch_g     = {g_ev:.3f}  → 误差 {e_ev:.1f}%")
-    g_ice, e_ice = fit_launch_g(ice, is_ev=False)
-    print(f"  燃油 equivalent_launch_g_ice = {g_ice:.3f}  → 误差 {e_ice:.1f}%")
+    print(f"  纯电 equivalent_launch_g = {g_ev:.3f}  → 误差 {e_ev:.1f}%")
+    curve, e_ice = fit_launch_curve_ice(ice)
+    print(f"  燃油 launch_g_ice_base   = {curve['base']:.3f}")
+    print(f"       launch_g_ice_slope  = {curve['slope']:.2f}  g/(kW/kg)")
+    print(f"       launch_g_cap        = {curve['cap']:.2f}（固定值，不参与拟合）")
+    print(f"       → 误差 {e_ice:.1f}%（旧常数 0.419 为 13.1%）")
 
     print("\n" + "=" * 60)
     print("拟合结果（复制到 simulate.py 的 CONSTANTS）")
@@ -212,7 +267,9 @@ def main():
     print(f'  "mass_d": {d:.1f},')
     print(f'  "cltc_drive_cycle_factor": {k:.3f},')
     print(f'  "equivalent_launch_g": {g_ev:.3f},')
-    print(f'  "equivalent_launch_g_ice": {g_ice:.3f},')
+    print(f'  "launch_g_ice_base": {curve["base"]:.3f},')
+    print(f'  "launch_g_ice_slope": {curve["slope"]:.2f},')
+    print(f'  "launch_g_cap": {curve["cap"]:.2f},')
 
 
 if __name__ == "__main__":

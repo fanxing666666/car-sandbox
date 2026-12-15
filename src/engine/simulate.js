@@ -32,8 +32,23 @@ export function roundTo(x, d) {
  */
 export function baseMass(lengthMm, widthMm, heightMm, batteryKwh, motorPowerKw, displacementL = 0) {
   const bodyMass = C.mass_a * (lengthMm * widthMm * heightMm) * 1e-6;
-  const engineMass = C.engine_mass_per_l * Math.max(displacementL, 0);
+  const engineMass = engineMassKg(displacementL);
   return bodyMass + C.mass_b * batteryKwh + C.mass_c * motorPowerKw + C.mass_d + engineMass;
+}
+
+/**
+ * 发动机整机质量（kg，SPEC §10.3）
+ *
+ * 分两段：3.0 L 以内每升 35 kg（正常排量区，变化平缓）；
+ * 3.0 L 以上进入多缸大排量，边际质量按 35 + 20×(L−3) 递增——越往后每升加得越多，
+ * 到 6.5 L 约 350 kg（V12 量级），而旧的 65 kg/L 线性会算到 422 kg。
+ */
+export function engineMassKg(displacementL) {
+  const d = Math.max(Number(displacementL) || 0, 0);
+  const base = C.engine_mass_per_l; // 35 kg/L
+  if (d <= 3) return base * d;
+  const over = d - 3;
+  return base * d + C.engine_mass_over_coef * over * over;
 }
 
 /**
@@ -42,6 +57,20 @@ export function baseMass(lengthMm, widthMm, heightMm, batteryKwh, motorPowerKw, 
  */
 export function frontalArea(widthMm, heightMm) {
   return (widthMm / 1000) * (heightMm / 1000) * C.frontal_area_coef;
+}
+
+/**
+ * 等效起步加速度（SPEC §10.3）
+ *
+ * 纯电：常数（电机扭矩瞬时可用的近似）。
+ * 燃油：随比功率线性上升并封顶——轮胎附着利用率随驱动力提高，
+ *       但超过附着极限后加功率毫无作用，所以慢车由功率决定、快车由轮胎决定。
+ *       这取代了原来那个 0.419 g 的常值：常值让 200 kW 以上全部锁死在 7.1 s。
+ */
+export function launchG(powerKw, massKg, isEv) {
+  if (isEv) return C.equivalent_launch_g;
+  const p2w = powerKw / massKg; // kW/kg
+  return Math.min(C.launch_g_ice_base + C.launch_g_ice_slope * p2w, C.launch_g_cap);
 }
 
 /**
@@ -124,11 +153,45 @@ export function rangeCltc(batteryKwh, consPer100km) {
  * batteryPriceDelta：电池单价增量（元/kWh），来自配置项，是"相对默认配置"的差值。
  * displacementL：排量（L），燃油/HEV 才有；排量 0 表示未声明，不计发动机成本。
  */
-export function manufacturingCost(curbMassKg, batteryKwh, motorPowerKw, batteryPriceDelta = 0, displacementL = 0) {
+/**
+ * 发动机 BOM 成本（SPEC §10.5）
+ *
+ * 3.0 L 以内线性 6500 元/L；3.0 L 以上叠加 quadratic 项——缸数、缸体工艺、
+ * 配气与冷却系统的增量不是线性的，6.5 L（V12 量级）从 4.22 万涨到 18.93 万。
+ */
+export function engineCostCny(displacementL) {
+  const d = Math.max(Number(displacementL) || 0, 0);
+  const base = C.engine_cost_per_l * d;
+  if (d <= 3) return base;
+  const over = d - 3;
+  return base + C.engine_cost_over_coef * over * over;
+}
+
+/**
+ * 动力总成 BOM 成本（SPEC §10.5）
+ *
+ * 纯电：电驱总成按「固定 + 每 kW 少量」，不凸增——100 kW 2.5 万 / 200 kW 3.0 万 /
+ *       1200 kW 8.0 万。电机加功率主要是绕组与逆变器加料，边际远小于内燃机。
+ * 燃油 / HEV：200 kW 以内按 120 元/kW；超出部分按 (1 + α·((P−200)/200)²) 凸增，
+ *       高功率内燃机的缸体加强、增压、散热与变速箱匹配都更贵。
+ *
+ * 用 isEv 而不是「排量 > 0」判能源：燃油车可能没声明排量（标定集就没有这一列），
+ * 靠排量推断会把它们算成纯电。
+ */
+export function powertrainCostCny(powerKw, isEv = false) {
+  const p = Math.max(Number(powerKw) || 0, 0);
+  if (isEv) return C.motor_cost_ev_fixed + C.motor_cost_ev_per_kw * p;
+  const linear = p * C.motor_cost_per_kw;
+  if (p <= C.motor_cost_knee_kw) return linear;
+  const excess = (p - C.motor_cost_knee_kw) / C.motor_cost_knee_kw;
+  return linear * (1 + C.motor_cost_curve_ice * excess * excess);
+}
+
+export function manufacturingCost(curbMassKg, batteryKwh, motorPowerKw, batteryPriceDelta = 0, displacementL = 0, isEv = false) {
   const bodyCost = curbMassKg * C.base_body_cost_per_kg;
   const batteryCost = batteryKwh * (C.battery_cost_per_kwh + batteryPriceDelta);
-  const motorCost = motorPowerKw * C.motor_cost_per_kw;
-  const engineCost = C.engine_cost_per_l * Math.max(displacementL, 0);
+  const motorCost = powertrainCostCny(motorPowerKw, isEv);
+  const engineCost = engineCostCny(displacementL);
   return bodyCost + batteryCost + motorCost + engineCost + C.fixed_cost;
 }
 
@@ -190,14 +253,14 @@ export function simulate(input, options) {
     // 电池化学体系带来的续航乘数（LFP 略短），相对默认配置
     rng = roundTo(rangeCltc(battery_kwh, cons) * rangeMultiplier, 0);
   } else {
-    // 燃油车：功率经变速箱到车轮，效率只算传动；起步系数用燃油标定值
+    // 燃油车：功率经变速箱到车轮，效率只算传动；起步上限按比功率现算
     acc = acceleration0100(powerKw, curbMass, cdEff, area,
-      C.equivalent_launch_g_ice, C.eta_transmission);
+      launchG(powerKw, curbMass, false), C.eta_transmission);
     cons = 0;
     rng = 0;
   }
 
-  const cost = manufacturingCost(curbMass, battery_kwh, powerKw, batteryPriceDelta, dispL);
+  const cost = manufacturingCost(curbMass, battery_kwh, powerKw, batteryPriceDelta, dispL, is_ev);
 
   const result = {
     curb_weight_kg: roundTo(curbMass, 0),

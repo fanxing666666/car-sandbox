@@ -39,6 +39,9 @@ ALLOWED_EFFECTS = {
 # 合法的配置项顶层字段
 ALLOWED_ITEM_KEYS = {"id", "name", "category", "type", "default", "choices"}
 ALLOWED_CHOICE_KEYS = {"id", "name", "icon", "effects", "tags", "requires", "conflicts"}
+# 可选字段：不要求每个选项都写，写了也不进 effects 累加。
+# min_displacement_l 目前只给 engine_form 用（V12 至少 5.0 L），判定在 src/rules/constraints.js
+OPTIONAL_CHOICE_KEYS = {"min_displacement_l"}
 
 
 def load_options(path: Path) -> list[dict]:
@@ -77,6 +80,9 @@ def validate_config_item(item: dict, index: int) -> list[str]:
         cmissing = ALLOWED_CHOICE_KEYS - set(choice.keys())
         if cmissing:
             errors.append(f"  [{item_id}.{choice_id}] 缺少字段: {cmissing}")
+        cextra = set(choice.keys()) - ALLOWED_CHOICE_KEYS - OPTIONAL_CHOICE_KEYS
+        if cextra:
+            errors.append(f"  [{item_id}.{choice_id}] 多余字段: {cextra}")
 
         # 检查 effects key 是否在白名单
         effects = choice.get("effects", {})

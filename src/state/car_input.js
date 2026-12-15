@@ -75,13 +75,16 @@ export const SLIDERS = [
   },
   {
     key: 'motor_power_kw', url: 'kw', label: '电机总功率', unit: 'kW',
+    // max 是纯电上限；燃油 / HEV 在 app.js 里压到 500 kW（POWER_MAX_ICE_KW）
     min: 0, max: 1200, step: 5, wired: true,
     hint: '家用 150 够，5 秒破百要 300+',
   },
   {
     key: 'engine_displacement_l', url: 'disp', label: '发动机排量', unit: 'L',
-    min: 0, max: 6.5, step: 0.1, wired: true,
-    hint: '只对燃油 / HEV 生效：排量进整备质量与发动机成本，功率仍由你声明',
+    // 下限 1.0（2026-12-16）：发动机形式已不许选「无」，排量为 0 就等于"有车没发动机"。
+    // 纯电不显示这一项的有效值（渲染时按 0 处理），详见 app.js 的 normalizeDisplacement。
+    min: 1, max: 6.5, step: 0.1, wired: true,
+    hint: '排量只影响重量与成本，快不快请调上面的功率；3.0L 以上每升增重更明显',
   },
   {
     key: 'cd', url: 'cd', label: '风阻系数', unit: '',

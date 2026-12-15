@@ -108,18 +108,6 @@
       "tier": "p0",
       "choices": [
         {
-          "id": "none",
-          "name": "无（燃油车）",
-          "effects": {
-            "power_delta": 0,
-            "weight_delta": 0,
-            "config_score": 0
-          },
-          "tags": [],
-          "requires": [],
-          "conflicts": []
-        },
-        {
           "id": "single_rwd",
           "name": "单电机（后驱）",
           "effects": {
@@ -196,30 +184,16 @@
       "name": "发动机形式",
       "category": "动力",
       "type": "radio",
-      "default": "none",
+      "default": "l4",
       "tier": "p0",
       "choices": [
-        {
-          "id": "none",
-          "name": "无",
-          "effects": {
-            "power_delta": 0,
-            "weight_delta": 0,
-            "config_score": 0
-          },
-          "tags": [],
-          "requires": [],
-          "conflicts": [
-            "energy_type_bev"
-          ]
-        },
         {
           "id": "l4",
           "name": "直列 L4",
           "effects": {
             "power_delta": 0,
             "weight_delta": 0,
-            "config_score": 3
+            "config_score": 0
           },
           "tags": [
             "结构紧凑",
@@ -234,14 +208,16 @@
           "effects": {
             "power_delta": 40,
             "weight_delta": 30,
-            "config_score": 10
+            "config_score": 10,
+            "price_delta": 30000
           },
           "tags": [
             "运转平顺",
             "动力充沛"
           ],
           "requires": [],
-          "conflicts": []
+          "conflicts": [],
+          "min_displacement_l": 2.5
         },
         {
           "id": "v8",
@@ -249,14 +225,16 @@
           "effects": {
             "power_delta": 80,
             "weight_delta": 60,
-            "config_score": 15
+            "config_score": 15,
+            "price_delta": 120000
           },
           "tags": [
             "大排量",
             "性能取向"
           ],
           "requires": [],
-          "conflicts": []
+          "conflicts": [],
+          "min_displacement_l": 3.5
         },
         {
           "id": "v12",
@@ -264,14 +242,16 @@
           "effects": {
             "power_delta": 140,
             "weight_delta": 100,
-            "config_score": 25
+            "config_score": 25,
+            "price_delta": 300000
           },
           "tags": [
             "旗舰级",
             "极限平顺"
           ],
           "requires": [],
-          "conflicts": []
+          "conflicts": [],
+          "min_displacement_l": 5.0
         },
         {
           "id": "h4_h6",
@@ -279,14 +259,16 @@
           "effects": {
             "power_delta": 20,
             "weight_delta": 10,
-            "config_score": 12
+            "config_score": 12,
+            "price_delta": 12000
           },
           "tags": [
             "重心低",
             "振动小"
           ],
           "requires": [],
-          "conflicts": []
+          "conflicts": [],
+          "min_displacement_l": 1.6
         },
         {
           "id": "rotary",
@@ -294,7 +276,8 @@
           "effects": {
             "power_delta": 60,
             "weight_delta": -20,
-            "config_score": 18
+            "config_score": 18,
+            "price_delta": 18000
           },
           "tags": [
             "高转速",

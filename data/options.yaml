@@ -95,18 +95,9 @@
   category: 动力
   type: radio
   default: single_rwd
+  # 「无（燃油车）」这个选项已删除（2026-12-16）：燃油 / HEV 界面根本不显示电机布局，
+  # 纯电 / 增程 / 插混又必须至少有一个电机——留着它等于允许用户造一台"没有动力源"的电车。
   choices:
-    - id: none
-      name: 无（燃油车）
-      icon: icon-motor-none
-      effects:
-        power_delta: 0
-        weight_delta: 0
-        config_score: 0
-      tags: []
-      requires: []
-      conflicts: []
-
     - id: single_rwd
       name: 单电机（后驱）
       icon: icon-motor-rwd
@@ -159,26 +150,19 @@
   name: 发动机形式
   category: 动力
   type: radio
-  default: none
+  # 「无」这个选项已删除（2026-12-16）：燃油 / HEV 必须有发动机，纯电本来就不显示这一项，
+  # 留着「无」只会让人造出一台"有排量却没有发动机形式"的车。
+  # 默认改成 L4，并把它的 config_score 从 3 调成 0：L4 是基线发动机，
+  # 换成别的形式才该加分；这样默认配置的「配置丰富度」和改动前保持一致，不产生隐性漂移。
+  default: l4
   choices:
-    - id: none
-      name: 无
-      icon: icon-engine-none
-      effects:
-        power_delta: 0
-        weight_delta: 0
-        config_score: 0
-      tags: []
-      requires: []
-      conflicts: [energy_type_bev]
-
     - id: l4
       name: 直列 L4
       icon: icon-engine-l4
       effects:
         power_delta: 0
         weight_delta: 0
-        config_score: 3
+        config_score: 0
       tags: [结构紧凑, 成本适中]
       requires: []
       conflicts: []
@@ -186,10 +170,16 @@
     - id: v6
       name: V6
       icon: icon-engine-v6
+      # 排量下限（2026-12-16）：缸数和排量要对得上，1.0 L 装 V12 说不过去。
+      # 该字段不参与 effects 累加，只给 rules/constraints.js 做置灰判定。
+      min_displacement_l: 2.5
       effects:
         power_delta: 40
         weight_delta: 30
         config_score: 10
+        # 溢价（2026-12-16）：引擎只按「排量 × 元/L」算发动机报价，不看缸数，
+        # 不补的话 V6/V8/V12 之间只差车重折出来的几千块，完全不真实
+        price_delta: 30000
       tags: [运转平顺, 动力充沛]
       requires: []
       conflicts: []
@@ -197,10 +187,12 @@
     - id: v8
       name: V8
       icon: icon-engine-v8
+      min_displacement_l: 3.5
       effects:
         power_delta: 80
         weight_delta: 60
         config_score: 15
+        price_delta: 120000
       tags: [大排量, 性能取向]
       requires: []
       conflicts: []
@@ -208,10 +200,12 @@
     - id: v12
       name: V12
       icon: icon-engine-v12
+      min_displacement_l: 5.0
       effects:
         power_delta: 140
         weight_delta: 100
         config_score: 25
+        price_delta: 300000
       tags: [旗舰级, 极限平顺]
       requires: []
       conflicts: []
@@ -219,10 +213,12 @@
     - id: h4_h6
       name: 水平对置 H4/H6
       icon: icon-engine-h
+      min_displacement_l: 1.6
       effects:
         power_delta: 20
         weight_delta: 10
         config_score: 12
+        price_delta: 12000
       tags: [重心低, 振动小]
       requires: []
       conflicts: []
@@ -230,10 +226,12 @@
     - id: rotary
       name: 转子
       icon: icon-engine-rotary
+      # 转子发动机没有「缸」的概念，1.0 L 双转子折合约 2.0 L 往复式，不设下限
       effects:
         power_delta: 60
         weight_delta: -20
         config_score: 18
+        price_delta: 18000
       tags: [高转速, 轻量化]
       requires: []
       conflicts: []
