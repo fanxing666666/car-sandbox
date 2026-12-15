@@ -622,7 +622,7 @@ python -m http.server 8000        # 只看造车台与匹配卡片时可用；�
 | 懒人入口 | `src/ui/oneliner.js` | 一句话 → 参数，本地关键词匹配、不联网；先套最像的预设再让具体词覆盖；解析结果仍走 `pruneDriveConfig` 与引擎校验 |
 | 约束提示 | `src/rules/constraints.js` | 不兼容选项置灰（`aria-disabled`），点一下在 `#why` 里说人话；判定复用 `engine/config.js`，只挑"选了它才会出现的新错误" |
 | 预设套餐 ×4 | `src/data/presets.js`（原有） | 本批未改；懒人入口会把"奶爸 / 家用 / 通勤 / 性能"映射到对应套装 |
-| 预算进度条 | `index.html` 底部悬浮条 + `app.js::paintBudget` | 默认 15 万，5–40 万可调；总价 = BOM + 选装价差；超预算标红 + 徽章，**不拦人**；预算进 URL（`budget`，UI 状态） |
+| 预算进度条 | `index.html` 底部悬浮条 + `app.js::paintBudget` | 默认 25 万，5–40 万可调；总价 = BOM + 选装价差；超预算标红 + 徽章，**不拦人**；预算进 URL（`budget`，UI 状态） |
 | 0–100 计时 | `app.js::playAccelTiming` + 破百卡片 ▶ | 数字从 0 跑到引擎值，终点 `toFixed(2)` 与静态渲染一致；`prefers-reduced-motion` 时直接不播 |
 
 **验证记录（本批实跑）**

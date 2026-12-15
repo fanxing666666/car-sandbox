@@ -51,7 +51,7 @@ let matchCfg = null;                       // data/match_data.json：匹配口�
 let library = [];                          // 候选车型（来自 matchCfg.library）
 let matchUnlocked = false;                  // 只有走完 7 步整备后才出现结果区（验收①）
 let view = 'side';                          // 当前车图视图：side / front / top（UI 状态，不进 URL）
-const DEFAULT_BUDGET = 15;                  // 预算默认值（万元）；只是提示线，不进 CarInput
+const DEFAULT_BUDGET = 25;                  // 预算默认值（万元）；只是提示线，不进 CarInput
 let budgetWan = DEFAULT_BUDGET;             // 用户拖的预算（UI 状态，ARCH 3.6 以 budget 键存 URL）
 
 const els = {
