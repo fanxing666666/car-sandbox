@@ -67,6 +67,11 @@ export function buildFrontSvg(p) {
   const wsBot = cw * 0.32;                 // 风挡下沿半宽（比车身收一截，才看得出 A 柱）
   const wsTop = gw - 4;                    // 风挡上沿半宽
 
+  // 后视镜：按真实车比例，镜壳高 ≈ 车高 7.5%（约 110 mm），外伸 ≈ 车宽 5.5%（约 100 mm）
+  const mirH = ch * 0.075;
+  const mirW = cw * 0.055;
+  const mirY = yShoulder + 14;             // 落到车门垂直边上（避开车身肩部圆角），镜壳与车身不留缝
+
   const rTire = ((wheel * 25.4) / 2 + 95) * s;
   const tireW = cw * 0.07;
   const axleY = GROUND - rTire;
@@ -238,15 +243,21 @@ export function buildFrontSvg(p) {
   <path d="M ${r1(x0 + cw * 0.04)} ${r1(yBottom - 4)} L ${r1(x1 - cw * 0.04)} ${r1(yBottom - 4)}"
         stroke="#8ea6c6" stroke-opacity="0.45" stroke-width="2.4"/>
 
-  <!-- 后视镜：贴在 A 柱根部 -->
-  <path d="M ${r1(x0 + cw * 0.02)} ${r1(yShoulder - 4)} Q ${r1(x0 - cw * 0.05)} ${r1(yShoulder - 14)}
-           ${r1(x0 - cw * 0.045)} ${r1(yShoulder + 6)} Q ${r1(x0 - cw * 0.02)} ${r1(yShoulder + 16)}
-           ${r1(x0 + cw * 0.03)} ${r1(yShoulder + 12)} Z"
+  <!-- 后视镜：胶囊镜壳 + 短支臂，尺寸按真实车（高≈车高 7.5%，每侧外伸≈车宽 4.5%） -->
+  <path d="M ${r1(x0 - mirW * 0.5)} ${r1(mirY + mirH * 0.82)} L ${r1(x0 + mirW * 0.12)} ${r1(mirY + mirH * 1.22)}"
+        stroke="#2a3648" stroke-width="${r1(mirH * 0.2)}" stroke-linecap="round"/>
+  <rect x="${r1(x0 - mirW * 0.75)}" y="${r1(mirY)}" width="${r1(mirW)}"
+        height="${r1(mirH)}" rx="${r1(mirH * 0.3)}"
         fill="#33415a" stroke="#6f86a8" stroke-width="1.3"/>
-  <path d="M ${r1(x1 - cw * 0.02)} ${r1(yShoulder - 4)} Q ${r1(x1 + cw * 0.05)} ${r1(yShoulder - 14)}
-           ${r1(x1 + cw * 0.045)} ${r1(yShoulder + 6)} Q ${r1(x1 + cw * 0.02)} ${r1(yShoulder + 16)}
-           ${r1(x1 - cw * 0.03)} ${r1(yShoulder + 12)} Z"
+  <path d="M ${r1(x0 - mirW * 0.66)} ${r1(mirY + mirH * 0.34)} L ${r1(x0 + mirW * 0.14)} ${r1(mirY + mirH * 0.26)}"
+        stroke="#8ea6c6" stroke-opacity="0.34" stroke-width="1.6"/>
+  <path d="M ${r1(x1 + mirW * 0.5)} ${r1(mirY + mirH * 0.82)} L ${r1(x1 - mirW * 0.12)} ${r1(mirY + mirH * 1.22)}"
+        stroke="#2a3648" stroke-width="${r1(mirH * 0.2)}" stroke-linecap="round"/>
+  <rect x="${r1(x1 - mirW * 0.25)}" y="${r1(mirY)}" width="${r1(mirW)}"
+        height="${r1(mirH)}" rx="${r1(mirH * 0.3)}"
         fill="#33415a" stroke="#6f86a8" stroke-width="1.3"/>
+  <path d="M ${r1(x1 + mirW * 0.66)} ${r1(mirY + mirH * 0.34)} L ${r1(x1 - mirW * 0.14)} ${r1(mirY + mirH * 0.26)}"
+        stroke="#8ea6c6" stroke-opacity="0.34" stroke-width="1.6"/>
 
   <!-- 只留一条很淡的宽度线，标注集中到底部一行 -->
   <g stroke="#4d6c96" stroke-width="1" fill="none" opacity="0.7">
@@ -298,6 +309,11 @@ export function buildTopSvg(p) {
   const uFront = 0.78;
   const inset = carW * 0.105;              // 玻璃离车身侧边
   const roofH = carW - inset * 2;
+
+  // 后视镜：俯视是一块横置镜壳，长 ≈ 车长 4.2%（约 200 mm），厚 ≈ 车宽 5.5%（约 100 mm）
+  const mirU = 0.72;                        // 镜壳纵向位置（A 柱根部）
+  const mirL = carL * 0.05;
+  const mirT = carW * 0.06;
 
   const over = ((L - wb) / 2) * s;
   const xRearAxle = x0 + over;
@@ -400,11 +416,15 @@ export function buildTopSvg(p) {
     ${[...frontSeats, ...midSeats, ...backSeats].join('')}
   </g>
 
-  <!-- 后视镜 -->
-  <ellipse cx="${r1(ux(0.74))}" cy="${r1(y0 - carW * 0.035)}" rx="${r1(carW * 0.05)}"
-           ry="${r1(carW * 0.026)}" fill="#33415a" stroke="#6f86a8" stroke-width="1.1"/>
-  <ellipse cx="${r1(ux(0.74))}" cy="${r1(y1 + carW * 0.035)}" rx="${r1(carW * 0.05)}"
-           ry="${r1(carW * 0.026)}" fill="#33415a" stroke="#6f86a8" stroke-width="1.1"/>
+  <!-- 后视镜：柄 + 横置镜壳，只向外伸约一个镜壳厚 -->
+  <rect x="${r1(ux(mirU) - carW * 0.008)}" y="${r1(y0 - mirT * 0.55)}" width="${r1(carW * 0.016)}"
+        height="${r1(mirT * 0.7)}" rx="${r1(carW * 0.006)}" fill="#273445"/>
+  <rect x="${r1(ux(mirU) - carW * 0.008)}" y="${r1(y1 - mirT * 0.15)}" width="${r1(carW * 0.016)}"
+        height="${r1(mirT * 0.7)}" rx="${r1(carW * 0.006)}" fill="#273445"/>
+  <rect x="${r1(ux(mirU) - mirL / 2)}" y="${r1(y0 - mirT * 0.92)}" width="${r1(mirL)}"
+        height="${r1(mirT)}" rx="${r1(mirT * 0.32)}" fill="#33415a" stroke="#6f86a8" stroke-width="1.1"/>
+  <rect x="${r1(ux(mirU) - mirL / 2)}" y="${r1(y1 - mirT * 0.08)}" width="${r1(mirL)}"
+        height="${r1(mirT)}" rx="${r1(mirT * 0.32)}" fill="#33415a" stroke="#6f86a8" stroke-width="1.1"/>
 
   <!-- 前后灯：参考图里是很细的一条 -->
   <rect x="${r1(x1 - carW * 0.062)}" y="${r1(y0 + carW * 0.17)}" width="${r1(carW * 0.036)}"
