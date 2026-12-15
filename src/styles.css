@@ -405,6 +405,13 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
 .advanced summary::-webkit-details-marker { display: none; }
 .advanced summary::after { content: ' ▾'; font-size: 10px; }
 .advanced[open] summary::after { content: ' ▴'; }
+/* 必选设置：基础设置之后的第二批配置，说明文字要小一号，别抢标题 */
+.adv-hint {
+  margin: -4px 0 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
 /* P1「配置分组折叠」：overall 一个 details，内部每个类别再一个 details */
 .adv-group { border-top: 1px solid var(--line); }
 .adv-group:first-child { border-top: 0; }

@@ -19,7 +19,7 @@ import { simulate } from './engine/simulate.js';
 import { configEffects } from './engine/config.js';
 import { DEFAULTS, SLIDERS, clampValue, isEvFromEnergyType } from './state/car_input.js';
 import { encodeState, decodeState } from './state/url.js';
-import { stepPlan, advancedGroups, SHAPE_KEYS } from './ui/steps.js';
+import { stepPlan, requiredGroups, SHAPE_KEYS } from './ui/steps.js';
 import { PRESETS } from './data/presets.js';
 import { buildCarSvg } from './render/car_svg.js';
 import { buildFrontSvg, buildTopSvg } from './render/car_views.js';
@@ -163,7 +163,7 @@ async function init() {
   }
 
   bindChrome();
-  paintAdvanced();
+  paintRequired();
   paintCar();
   paintStep();
   render();
@@ -328,7 +328,7 @@ function choose(itemId, choiceId) {
   buildPlan();
 
   // 每次选择都整体重绘：置灰状态取决于"当前选择"，同一组里选一项会改变另一项的可选性
-  paintAdvanced();
+  paintRequired();
   paintStep();
 
   scheduleCar();
@@ -418,7 +418,7 @@ function applyPreset(presetId) {
   stepIndex = Math.min(1, steps.length - 1);
   maxStep = Math.max(maxStep, stepIndex);
 
-  paintAdvanced();
+  paintRequired();
   paintCar();
   paintStep();
   scheduleRender();
@@ -475,7 +475,7 @@ function applyOneline(text) {
   buildPlan();
   stepIndex = Math.min(1, steps.length - 1);
   maxStep = Math.max(maxStep, stepIndex);
-  paintAdvanced();
+  paintRequired();
   paintCar();
   paintStep();
   scheduleRender();
@@ -662,10 +662,10 @@ function paintDone() {
   els.next.textContent = '重新开始';
 }
 
-// ============ 渲染：进阶设置 ============
+// ============ 渲染：必选设置 ============
 
-function paintAdvanced() {
-  const groups = advancedGroups(options, { isEv: state.is_ev });
+function paintRequired() {
+  const groups = requiredGroups(options);
   const count = groups.reduce((n, g) => n + g.items.length, 0);
   const open = els.advanced.open;
   // 记住哪些类别的折叠组是打开的：重绘后还原，别让用户选一项就被弹回收起
@@ -681,7 +681,7 @@ function paintAdvanced() {
       </details>`,
     )
     .join('');
-  els.advanced.querySelector('summary').textContent = `进阶设置（${count} 项，可不改）`;
+  els.advanced.querySelector('summary').textContent = `必选设置（${count} 项，全部要选）`;
   els.advanced.open = open;
 }
 

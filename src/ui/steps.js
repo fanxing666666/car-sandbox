@@ -7,7 +7,8 @@
  * 三条口径：
  * - 动力步定下 energy_type 后，第 ④ 步在「电池」与「发动机」之间切换（约定 7）；
  *   不出现的步骤不进 steps 数组，所以总步数会从 7 变成 7（数组长度不变，只换内容）；
- * - 没进主流步骤的 20 项全部落到末尾「进阶设置」，按 options.json 的 category 分组（约定 1/4）；
+ * - 基础设置（上面 6 步）装完全部 P0 项；剩下的 P1 16 项落到基础设置之后的「必选设置」，
+ *   按 options.json 的 category 分组，且不再是"可不改"，而是必须逐项有值（2026-12-15 用户要求）；
  * - 姿态 4 项（轴距/离地间隙/溜背角/轮径）引擎未接入，界面必须标注"只改车图"
  *   （ARCH 3.2 ⏳），不许给它们编造数字反馈（约定 3）。
  */
@@ -23,12 +24,17 @@ export const SHAPE_KEYS = new Set([
   'wheel_diameter_in',
 ]);
 
-/** 已经排进主流步骤的配置项，进阶设置里要排除 */
+/** 已经排进主流步骤的配置项，必选设置里要排除 */
 const STEP_ITEMS = new Set([
   'energy_type',
+  'motor_layout',
   'drivetrain',
+  'battery_brand',
   'rear_suspension',
+  'front_suspension',
   'elastic_element',
+  'damper',
+  'tuning',
   'brake',
   'adas_solution',
   'lidar_count',
@@ -58,7 +64,7 @@ export function stepPlan({ isEv }) {
         id: 'battery',
         title: '电池',
         sub: '容量定续航，化学体系定单价与折损',
-        controls: [pick('battery_chemistry'), slider('battery_kwh'), pick('voltage_platform')],
+        controls: [pick('battery_chemistry'), pick('battery_brand'), slider('battery_kwh'), pick('voltage_platform')],
       }
     : {
         id: 'engine',
@@ -95,14 +101,26 @@ export function stepPlan({ isEv }) {
       id: 'power',
       title: '动力',
       sub: '能源类型决定下一步出「电池」还是「发动机」',
-      controls: [pick('energy_type'), pick('drivetrain'), slider('motor_power_kw')],
+      controls: [
+        pick('energy_type'),
+        pick('drivetrain'),
+        pick('motor_layout'),
+        slider('motor_power_kw'),
+      ],
     },
     energyStep,
     {
       id: 'chassis',
       title: '底盘',
       sub: '后悬架与四驱互斥，冲突会立刻在顶部报出来',
-      controls: [pick('rear_suspension'), pick('elastic_element'), pick('brake')],
+      controls: [
+        pick('rear_suspension'),
+        pick('front_suspension'),
+        pick('elastic_element'),
+        pick('damper'),
+        pick('tuning'),
+        pick('brake'),
+      ],
     },
     {
       id: 'adas',
@@ -114,19 +132,18 @@ export function stepPlan({ isEv }) {
 }
 
 /**
- * 末尾「进阶设置」的分组：没进主流步骤的项按 category 归组
+ * 「必选设置」的分组：P0 项全在基础设置里，这里只剩 P1 的 16 项，按 category 归组
  *
  * @param {Array} items data/options.json 的 items
  * @param {{isEv: boolean}} ctx
  * @returns {Array<{category:string, items:Array}>}
  */
-export function advancedGroups(items, { isEv }) {
+export function requiredGroups(items) {
   const groups = new Map();
   for (const it of items) {
     if (it.tier === 'p2') continue;              // SPEC §9.4：P2 入库但不渲染
     if (STEP_ITEMS.has(it.id)) continue;
     if (CONDITIONAL_ITEMS.has(it.id)) continue;
-    if (it.id === 'battery_brand' && !isEv) continue; // 燃油车没有动力电池可选品牌
     if (!groups.has(it.category)) groups.set(it.category, []);
     groups.get(it.category).push(it);
   }
