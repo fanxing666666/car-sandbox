@@ -63,6 +63,15 @@ GROUP_LABELS = {
     "economy": "经济",
 }
 
+# 能源类型的中文名（ARCH 3.5.1：跨能源卡要写"它是一台燃油车"，文案不能写死在 JS 里）
+ENERGY_LABELS = {
+    "bev": "纯电",
+    "phev": "插电混动",
+    "erev": "增程",
+    "hev": "油电混动",
+    "ice": "燃油",
+}
+
 
 def build_payload(cfg: dict, cars: list[dict]) -> dict:
     """把 yaml 配置 + CSV 车型库转成前端要用的 JSON 结构"""
@@ -93,7 +102,12 @@ def build_payload(cfg: dict, cars: list[dict]) -> dict:
     for car in cars:
         if not car.get("id") or not car.get("name") or not car.get("brand"):
             raise SystemExit(f"❌ 匹配库有一行缺 id / name / brand：{car}")
-        row = {"id": car["id"], "name": car["name"], "brand": car["brand"]}
+        # energy_type 是匹配范围分组的依据（ARCH 3.5.1）：缺了这台车只能在 all 级出现
+        etype = car.get("energy_type") or ""
+        if etype and etype not in ENERGY_LABELS:
+            raise SystemExit(f"❌ {car['id']} 的 energy_type={etype} 不在 ENERGY_LABELS 里")
+        row = {"id": car["id"], "name": car["name"], "brand": car["brand"],
+               "energy_type": etype}
         for metric in REQUIRED_METRICS:
             # 空单元格 = None（JSON 里是 null），前端必须当"无此数据"，不能当 0
             row[metric] = car.get(metric)
@@ -118,6 +132,14 @@ def build_payload(cfg: dict, cars: list[dict]) -> dict:
             "price_band_high_factor": float(cfg["match"]["price_band_high_factor"]),
             "within_tolerance_pct": float(cfg["match"]["within_tolerance_pct"]),
         },
+        # 匹配范围（ARCH 3.5.1）：分组、降级链、跨能源卡阈值
+        "energy": {
+            "min_candidates": int(cfg["energy"]["min_candidates"]),
+            "groups": {g: list(types) for g, types in cfg["energy"]["groups"].items()},
+            "degrade_order": list(cfg["energy"]["degrade_order"]),
+            "cross_min_similarity_gap": float(cfg["energy"]["cross_min_similarity_gap"]),
+        },
+        "energy_labels": dict(ENERGY_LABELS),
         "profile": profile,
         "groups": groups,
         "dimension_order": list(REQUIRED_METRICS),

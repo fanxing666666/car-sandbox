@@ -697,6 +697,24 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
   line-height: 1.7;
   color: #4e5460;
 }
+
+/* 跨能源参考卡（ARCH 3.5.1）：虚线边框 + 中性色，明确"不在主推荐里" */
+.mcard--cross {
+  margin-top: 10px;
+  background: transparent;
+  border-style: dashed;
+  border-color: #3a4252;
+}
+.mc-rank--cross {
+  background: #3a4252;
+  font-size: 12px;
+}
+.mc-cross-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #6f7684;
+}
 .match-error {
   margin: 0;
   padding: 12px;

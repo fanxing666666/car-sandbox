@@ -27,11 +27,11 @@
 | 评估 | evaluate.py（6 款车 18 项物理指标对比：实际打印 15 行物理误差 + 3 行燃油 CLTC N/A，详见 6.5 P0 结果） | ✅ |
 | 配置 effects | config_engine.py：39 项 110 选项接入引擎 | ✅ |
 | 数据（板块 2） | cars.csv 补全 5 个 cd / 6 个 source_url / seats；新建 cars_library.csv 15 款 | ✅ |
-| 接口契约 | docs/ARCH.md 第 3 节（输入/输出/match/URL/CSV/规则）+ 第 4 节变更流程 | ✅ 已确认 |
+| 接口契约 | docs/ARCH.md 第 3 节（输入/输出/match/URL/CSV/规则）+ 第 4 节变更流程；3.5.1 匹配范围（2026-12-16 新增，只增字段） | ✅ 已确认 |
 | 造车台（板块 4 + 4.5） | `index.html` + 步进式流程（电驱 11 页 / 燃油与 HEV 10 页，必选设置 4 组各占一页）+ 4 预设 + 参数化三视图 + URL 状态 + JS 引擎（与 Python 逐项对齐） | ✅ 6 / 6 条验收已实跑 |
 | 内核补排量（2026-12-12） | `engine_displacement_l` 接入：燃油/HEV 时 → 发动机整机质量（65 kg/L）+ 发动机 BOM（6500 元/L）；纯电无视该参数，排量 0 时结果与接入前逐位一致 | ✅ Python / JS 双端对齐，evaluate 基线未漂移 |
 | 结果仪表 + 匹配卡片（板块 5） | `src/match/match.js`（match.py 的 JS 翻译）+ `src/ui/result.js`（仪表 + Top3 卡片）+ `scripts/export_match.py` → `data/match_data.json` | ✅ 7 / 7 条验收已实跑 |
-| 匹配（板块 3） | `scripts/match.py` + `data/match_weights.yaml`：8 维加权欧氏距离 → Top3 + 结构化差异 JSON | ✅ 15 款跑通（40 款待补数据） |
+| 匹配（板块 3） | `scripts/match.py` + `data/match_weights.yaml`：8 维加权欧氏距离 → Top3 + 结构化差异 JSON；**v2 加能源类型分组**（同类型 → 同大类 → 全库）+ 跨能源参考卡 | ✅ 15 款跑通（40 款待补数据）；v2 双端逐字段一致 |
 | LLM 解读（板块 6） | `backend/{main,prompt,verify}.py` + `src/ui/explain.js` + `.env.example`：结构化差异 → DeepSeek 一段话 → 数字白名单校验 | ✅ 7 / 7 条验收已实跑（含 ③④⑦ 降级） |
 | P1 LLM 其余 | RAG / 部署期 prompt 调优 | ❌ 0%（本板块只用单轮无状态调用） |
 | 改善与修正（板块 6.5） | 按 P0 正确性 / P1 可解释性 / P2 视觉交互 三批修正，不新增功能 | 🟡 P0 已完（3 / 3 条，见 6.5「P0 结果」）；P1 / P2 待做 |
@@ -60,6 +60,39 @@
 - **引擎口径一律不改**：新增渲染不许加 `filter`（SPEC 60fps），灯晕/阴影用静态 `radialGradient`。
 
 最可能继续做的小事：① 三视图继续贴近参考图（车身梯形化、舱盖折线）；② 其他 P2 视觉/交互打磨；③ 板块 7 部署。
+
+### 最近一次匹配口径迭代（2026-12-16 v2：能源类型分组，可直接接着改）
+
+基线 `244fca7`（HANDOFF 补记）→ 本批改 `match.py` / `match.js` / `match_weights.yaml`（升 v2）/
+`export_match.py` / `result.js` / `styles.css` / `ARCH 3.5.1`。**引擎（simulate）与数据（cars*.csv）一个字没动**，
+`evaluate.py` 复跑仍「全部通过」。
+
+要解决的真问题（不是体验问题，是硬错）：`energy_type` 从来没进距离计算，而燃油车 `battery_kwh` /
+`range_cltc_km` 是空的 → 这两维被跳过 + 权重再归一化 → **缺数据的车少受两项惩罚**。
+实测「紧凑纯电 A 级」的 Top3 是卡罗拉 / 雷凌 / CC（全是油车），「中型纯电」Top3 里也有 CC。
+
+已落地的 5 件事：
+1. **主推荐先筛范围**：`same_type`（同能源类型）→ `same_group`（bev/phev/erev 或 ice/hev）→ `all`，
+   按 `energy.min_candidates` 逐级降级；`match_scope` 如实输出 level / 候选数 / `degraded`。
+2. **跨能源参考卡**：只看"能源类型 ≠ 用户车"的车，在**同一可比维度子集**上分别算它和同类型第 1 名的
+   similarity，差值 ≥ `energy.cross_min_similarity_gap`（0.03）才输出 `cross_energy_match`，否则 `null`。
+   双向都推（燃油用户被纯电抢走也出卡），不占 `matches` 的 3 个名额。
+3. **口径数字全进 yaml**：分组、降级链、`min_candidates`、0.03 阈值都在 `match_weights.yaml` 的 `energy` 段，
+   经 `export_match.py` → `match_data.json.energy`；能源类型中文名进 `energy_labels`，JS 不写死。
+4. **前端**：主卡副标题改成范围说明（「只在纯电车里挑（4 款）…」/「库里还没有油电混动，退到同大类…」），
+   跨能源卡虚线边框 + 中性色，**不显示 similarity 数字**（两把尺子，不许并排比）。
+5. **双端对齐验收**：Python / JS 跑 4 组输入（含降级与出卡），逐字段完全一致（`1e-9` 容差，0 处差异）。
+
+接手续改时要知道的 4 个坑：
+- **别把跨能源卡塞进 `matches`**：ARCH 3.5 写着"恰好 3 条"，这是已封板条款；跨能源是平级新字段。
+- **两个 similarity 不同源**：`cross_energy_match.similarity` 是可比子集口径，`matches[].similarity` 是全参与维度口径，
+  **禁止在前端显示、禁止互相比较**；要比只能比同一个子集里的两个数（`similarity_gap` 就是这么来的）。
+- **降级链只在候选数为 0 时触发**（`min_candidates: 1`）：刻意不按"不足 3 台就降级"，否则异类会混进主推荐。
+- **改库后必须重跑 `python scripts/export_match.py`**：`energy_type` 是新导出的列，不重跑前端拿不到，
+  分组会静默退化成"全库"（不报错）。
+
+已知遗留（已记进第五节 25~27）：库里 0 台 hev/phev/erev（三类用户必走降级）；"缺维度占便宜"的规则本身没改；
+跨能源卡不进 LLM 解读与 `verify.py` 白名单。
 
 ---
 
@@ -131,10 +164,12 @@
     必须先补 `cd`（11 款缺）和 `0-100`（7 款缺）再重跑 calibrate + evaluate
 14. **库中 model3 / su7pro / zeekr007 与标定集重复**：改任一处数值必须两处同步，
     否则匹配和评估会各说各话。将来若把 15 款扩到 40 款，考虑用脚本从 cars.csv 生成这 3 行
-15. **库里缺 4.2~4.6 米 / 14~18 万纯电**：紧凑纯电输入（4600/2750/150kW）当前 Top1 落到卡罗拉，
+15. **库里缺 4.2~4.6 米 / 14~18 万纯电**：紧凑纯电输入（4600/2750/150kW）过去 Top1 落到卡罗拉，
     原因是库里 4 款纯电全是 B 级起步（bZ3 轴距 2880），而卡罗拉在 6 个可比维度上全部更近（轴距 2750 完全相同）。
     **这不是权重能修的**：无论怎么调 `match_weights.yaml`，bZ3 都无法反超（见板块 3 交接卡结果）。
-    补库时优先补这一档，补完该案例的 Top1 自然会变
+    补库时优先补这一档，补完该案例的 Top1 自然会变。
+    ✅ **2026-12-16 已由能源分组遮住**：同一输入现在 Top1 = 丰田 bZ3（0.9194），
+    但**库里仍然缺这一档**，跨能源卡与同类型内部排序都需要它，补库不能省
 16. **`data/options.json` / `data/match_data.json` 都是生成物，不是数据源**：前者由 `scripts/export_options.py`
     从 `data/options.yaml` 导出，后者由 `scripts/export_match.py` 从 `match_weights.yaml` + `cars_library.csv` 导出；
     前端只读 JSON（浏览器没有 YAML / CSV 解析器，而本项目不引构建工具与第三方库）。
@@ -170,6 +205,18 @@
     `export_match.py` 零 diff）：`result.js` 的 `nameWithoutBrand()` 负责卡片，`prompt.py` 的
     `_name_without_brand()` 负责给模型的上下文。卡片与文案都不再出现"特斯拉 特斯拉 Model 3"，
     Top3 顺序 / 相似度不变。**不再需要用"模型照抄卡面"解释**。
+25. **库里 0 台 hev / phev / erev**（2026-12-16 新增）：15 款 = 11 ice + 4 bev。
+    选这三类能源的用户 100% 走降级链（`same_type` 空集 → `same_group`），
+    界面上会看到"库里还没有油电混动车，退到同大类里挑"。补库前这条文案是常态，别当成 bug。
+    补库时注意：phev / erev 的 `range_cltc_km` 要确认是**纯电续航还是综合续航**，
+    与引擎对 phev 算出的 `range_cltc_km` 必须同口径，否则同类型内部比较也会失真
+26. **"缺维度跳过 + 权重再归一化"这条 3.5 规则本身仍偏向缺数据的车**（2026-12-16 记录）：
+    能源分组让主推荐池内维度同构，所以池内不受影响；跨能源卡改走"可比维度子集"绕开了这个偏差。
+    但规则本身没改（改它要动 ARCH 3.5 已封板条款）。将来库里出现"该有却没填"的单元格时，
+    这台车会在池内占便宜——**补库时宁可整行不补，也不要只补一半**
+27. **跨能源卡不进 LLM 解读**（2026-12-16）：`prompt.py` 只读 `matches[0]`，
+    `verify.py` 只校验 `matches` 里的数字，所以 `cross_energy_match` 目前是纯展示。
+    若将来要让解读提到它，必须同时把它的数字加进 `verify.py` 白名单（否则会被判"编数字"）
 
 ---
 

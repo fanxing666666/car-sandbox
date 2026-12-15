@@ -93,6 +93,9 @@
 - `is_ev` 由配置项 `energy_type` 映射：`bev` / `erev` → `true`；`ice` / `hev` → `false`；
   `phev` 暂按 `true`（近似：起步按电驱，质量仍由电池滑块决定），待实测校准。
 - 超出范围的值：前端 clamp 到边界；引擎不负责纠正，只负责算。
+- **`energy_type`（可选，新增 2026-12-16）**：`CarInput` 顶层可带一个 `energy_type`
+  （取 `bev` / `phev` / `erev` / `hev` / `ice`），供匹配范围分组直接用（见 3.5.1）。
+  优先级 `CarInput.energy_type` > `config.energy_type` > `is_ev` 映射；引擎不读它，只有 `match.py` / `match.js` 读。
 
 ### 3.3 输出：EngineResult
 
@@ -208,6 +211,59 @@
 达标阈值）不写在代码里，统一来自 `scripts/export_match.py` 从 `match_weights.yaml` +
 `cars_library.csv` 导出的 `data/match_data.json`；维度中文名、单位、三档中文名也在该文件里，
 `src/ui/result.js` 只读它渲染，不写死映射表。
+
+#### 3.5.1 匹配范围：能源类型分组（新增 2026-12-16）
+
+**为什么加**：`energy_type` 不是 8 个维度之一，但它决定"电池 / 续航两维存不存在"。
+按 3.5 的"缺维度跳过 + 权重再归一化"规则，燃油车这两列是空的，于是少受两项惩罚，
+纯电用户的第一推荐会是一台 2.0L 燃油车（实测 similarity 0.9413）。
+能源类型不是"差异多少"的问题，是"能不能比"的问题，所以用**范围筛选**解决，不加权重维度。
+
+**新增输出字段**（3.5 的字段一律不变，只增）：
+
+```json
+{
+  "match_scope": {
+    "energy_type": "bev",
+    "group": "electric",
+    "level": "same_type",
+    "candidates": 4,
+    "degraded": false
+  },
+  "cross_energy_match": {
+    "car_id": "lib_magotan",
+    "car_name": "大众 迈腾 2026款 …",
+    "brand": "大众",
+    "energy_type": "ice",
+    "similarity": 0.9988,
+    "baseline_similarity": 0.9291,
+    "similarity_gap": 0.0698,
+    "comparable_metrics": ["length_mm", "wheelbase_mm", "height_mm",
+                           "power_kw", "price_cny", "seats"],
+    "diffs": ["…结构同 3.5 的 diffs…"]
+  }
+}
+```
+
+**规则**
+- **用户车的能源类型**（`match_scope.energy_type`）：`CarInput.energy_type` >
+  `CarInput.config.energy_type` > `is_ev` 映射（`true → bev` / `false → ice`）；未知取值静默回落，不报错。
+- **三级候选集**：`same_type`（能源类型完全相同）→ `same_group`（同大类：
+  `bev/phev/erev` 或 `ice/hev`）→ `all`（全库）。按顺序取第一级"候选数 ≥
+  `energy.min_candidates`"（默认 1）的作为主推荐范围，`match_scope.level` 如实输出，降级时 `degraded: true`。
+- **`matches` 仍恰好 3 条**（3.5 规则不变），只是从范围内的车里挑；范围内不足 3 辆时返回实际数量。
+- **`cross_energy_match` 可为 `null`**：只在"能源类型 ≠ 用户车"的候选里挑，且必须同时满足
+  ① 存在可比维度（用户与它都有值的维度）；② 在**同一可比子集**上算出的 similarity 减去
+  同类型第 1 名在同一子集上的 similarity ≥ `energy.cross_min_similarity_gap`（0.03）。
+  多个候选达标时取差值最大的一台，同差值按 `car_id` 兜底（可复现）。
+- **`cross_energy_match.similarity` 与 `matches[].similarity` 不同源**（前者是可比子集口径、
+  后者是全参与维度口径），**禁止互相比较，也禁止在前端显示这两个数字**；
+  前端只展示"它在哪几项更接近"，不给分数。
+- **`cross_energy_match` 不进雷达图**（雷达只吃 `matches.slice(0, 3)`）。
+- 口径数字（分组、降级链、`min_candidates`、阈值）全部来自 `match_weights.yaml` 的 `energy` 段，
+  经 `export_match.py` 导出为 `match_data.json.energy`；能源类型中文名在
+  `match_data.json.energy_labels`，JS 里不写死。
+
 
 ### 3.6 URL 状态
 

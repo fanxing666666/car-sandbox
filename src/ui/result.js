@@ -321,9 +321,59 @@ function radarMarkup(matches, { isEv, configScore }) {
 }
 
 /**
+ * 跨能源类型的参考卡（ARCH 3.5.1）
+ *
+ * 刻意不显示 similarity：它是"可比维度子集"口径，和主卡的相似度不同源，
+ * 两个数字并排放会让人直接比大小（比的是两把不同的尺子）。
+ * 只给"它和你选的第 1 名更像在哪几项"，差异行沿用 diffs 的原顺序，不重排。
+ */
+function crossCardMarkup(cross, specByMetric, isEv, cfg) {
+  const label = (cfg.energy_labels || {})[cross.energy_type] || cross.energy_type || '其他能源';
+  // 差异行最多 3 条（diffs 已按 |delta_pct| 降序，这里只截断不排序）
+  const rows = cross.diffs
+    .slice(0, 3)
+    .map((d) => diffRow(d, specByMetric.get(d.metric), isEv))
+    .join('');
+
+  return `<article class="mcard mcard--cross">
+    <header class="mc-head">
+      <span class="mc-rank mc-rank--cross" aria-hidden="true">≠</span>
+      <span class="mc-id">
+        <span class="mc-brand">跨能源参考 · ${esc(label)}</span>
+        <span class="mc-name">${esc(cross.brand)} ${esc(nameWithoutBrand(cross))}</span>
+      </span>
+    </header>
+    <p class="mc-cross-note">它和你选的能源类型不同，本不该混在一起比。
+      但在双方都有的 ${cross.comparable_metrics.length} 个维度上，它比你选的同类型第 1 名更接近。</p>
+    <ul class="mc-diffs">${rows}</ul>
+  </article>`;
+}
+
+/**
+ * 匹配范围说明（ARCH 3.5.1）：告诉用户这 3 辆是从哪个池子里挑的
+ *
+ * 降级必须明说，否则用户会以为"库里就这么几台纯电"。
+ */
+function scopeNote(scope, cfg) {
+  if (!scope) return '按 8 维加权距离排序；相似度只由匹配引擎给出，页面不重算';
+  const labels = cfg.energy_labels || {};
+  const typeLabel = labels[scope.energy_type] || scope.energy_type || '同类型';
+  if (scope.level === 'same_type') {
+    return `只在${typeLabel}车里挑（${scope.candidates} 款）· 按 8 维加权距离排序；相似度只由匹配引擎给出，页面不重算`;
+  }
+  if (scope.level === 'same_group') {
+    const types = ((cfg.energy && cfg.energy.groups && cfg.energy.groups[scope.group]) || [])
+      .map((t) => labels[t] || t)
+      .join(' / ');
+    return `库里还没有${typeLabel}车，退到同大类（${types}）里挑（${scope.candidates} 款）`;
+  }
+  return `库里没有${typeLabel}车，退到全库（${scope.candidates} 款）`;
+}
+
+/**
  * 渲染整块结果区
  *
- * @param {object} matchResult MatchResult（ARCH 3.5）
+ * @param {object} matchResult MatchResult（ARCH 3.5 / 3.5.1）
  * @param {object} cfg         data/match_data.json
  * @param {{isEv: boolean}} ctx 用户车的动力类型（决定电池 / 续航两维是否出现）
  * @returns {string} HTML
@@ -331,6 +381,7 @@ function radarMarkup(matches, { isEv, configScore }) {
 export function renderResult(matchResult, cfg, { isEv = true, configScore = 0 } = {}) {
   const specByMetric = new Map(cfg.dimensions.map((d) => [d.metric, d]));
   const matches = matchResult.matches || [];
+  const cross = matchResult.cross_energy_match || null;
   if (!matches.length) {
     return '<p class="muted">匹配库里没有可比的车型。</p>';
   }
@@ -338,14 +389,16 @@ export function renderResult(matchResult, cfg, { isEv = true, configScore = 0 } 
   const cards = matches
     .map((m) => cardMarkup(m, specByMetric, isEv))
     .join('');
+  const crossCard = cross ? crossCardMarkup(cross, specByMetric, isEv, cfg) : '';
 
   return `<div class="match-head">
-      <h2>最像的 3 辆车</h2>
-      <p class="match-sub">按 8 维加权距离排序；相似度只由匹配引擎给出，页面不重算</p>
+      <h2>最像的 ${matches.length} 辆车</h2>
+      <p class="match-sub">${esc(scopeNote(matchResult.match_scope, cfg))}</p>
     </div>
     ${gaugeMarkup(matches[0], matchResult.weights_used, cfg)}
     ${radarMarkup(matches, { isEv, configScore })}
     <div class="mcards">${cards}</div>
+    ${crossCard}
     <p class="match-note">「你」= 按你造的参数算出的车。「它的指导价」是真实车官方价；
       你这边没有单点售价，用制造成本带（BOM 估算 ~ 成本 × 溢价上限）表达不确定性，
       价格维度按其他维度的一半计权。</p>`;

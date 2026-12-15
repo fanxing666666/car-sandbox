@@ -10,6 +10,33 @@
     "price_band_high_factor": 1.55,
     "within_tolerance_pct": 15.0
   },
+  "energy": {
+    "min_candidates": 1,
+    "groups": {
+      "electric": [
+        "bev",
+        "phev",
+        "erev"
+      ],
+      "fuel": [
+        "ice",
+        "hev"
+      ]
+    },
+    "degrade_order": [
+      "same_type",
+      "same_group",
+      "all"
+    ],
+    "cross_min_similarity_gap": 0.03
+  },
+  "energy_labels": {
+    "bev": "纯电",
+    "phev": "插电混动",
+    "erev": "增程",
+    "hev": "油电混动",
+    "ice": "燃油"
+  },
   "profile": {
     "performance": 0.4,
     "space": 0.3,
@@ -133,6 +160,7 @@
       "id": "lib_model3",
       "name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
       "brand": "特斯拉",
+      "energy_type": "bev",
       "length_mm": 4720.0,
       "wheelbase_mm": 2875.0,
       "height_mm": 1442.0,
@@ -146,6 +174,7 @@
       "id": "lib_su7pro",
       "name": "小米SU7 2026款 后驱Pro版",
       "brand": "小米",
+      "energy_type": "bev",
       "length_mm": 4997.0,
       "wheelbase_mm": 3000.0,
       "height_mm": 1445.0,
@@ -159,6 +188,7 @@
       "id": "lib_zeekr007",
       "name": "ZEEKR 007 2026款 长续航后驱Max版 103kWh",
       "brand": "极氪",
+      "energy_type": "bev",
       "length_mm": 4858.0,
       "wheelbase_mm": 2925.0,
       "height_mm": 1450.0,
@@ -172,6 +202,7 @@
       "id": "lib_magotan",
       "name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
       "brand": "大众",
+      "energy_type": "ice",
       "length_mm": 4866.0,
       "wheelbase_mm": 2871.0,
       "height_mm": 1479.0,
@@ -185,6 +216,7 @@
       "id": "lib_passat",
       "name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
       "brand": "大众",
+      "energy_type": "ice",
       "length_mm": 4948.0,
       "wheelbase_mm": 2871.0,
       "height_mm": 1469.0,
@@ -198,6 +230,7 @@
       "id": "lib_golf",
       "name": "大众 高尔夫 2026款 300TSI R-Line",
       "brand": "大众",
+      "energy_type": "ice",
       "length_mm": 4289.0,
       "wheelbase_mm": 2631.0,
       "height_mm": 1479.0,
@@ -211,6 +244,7 @@
       "id": "lib_cc",
       "name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
       "brand": "大众",
+      "energy_type": "ice",
       "length_mm": 4865.0,
       "wheelbase_mm": 2841.0,
       "height_mm": 1459.0,
@@ -224,6 +258,7 @@
       "id": "lib_lavida",
       "name": "大众 朗逸 2026款 Pro 1.5L 如逸版",
       "brand": "大众",
+      "energy_type": "ice",
       "length_mm": 4720.0,
       "wheelbase_mm": 2688.0,
       "height_mm": 1482.0,
@@ -237,6 +272,7 @@
       "id": "lib_bora",
       "name": "大众 宝来 2026款 280TSI DSG舒行版",
       "brand": "大众",
+      "energy_type": "ice",
       "length_mm": 4672.0,
       "wheelbase_mm": 2688.0,
       "height_mm": 1478.0,
@@ -250,6 +286,7 @@
       "id": "lib_sagitar",
       "name": "大众 速腾 2026款 S 1.5L 自动精英版",
       "brand": "大众",
+      "energy_type": "ice",
       "length_mm": 4702.0,
       "wheelbase_mm": 2688.0,
       "height_mm": 1484.0,
@@ -263,6 +300,7 @@
       "id": "lib_corolla",
       "name": "丰田 卡罗拉 2026款 2.0L CVT精英版",
       "brand": "丰田",
+      "energy_type": "ice",
       "length_mm": 4710.0,
       "wheelbase_mm": 2750.0,
       "height_mm": 1435.0,
@@ -276,6 +314,7 @@
       "id": "lib_levin",
       "name": "丰田 雷凌 2026款 雷凌L 2.0L 领先PLUS版",
       "brand": "丰田",
+      "energy_type": "ice",
       "length_mm": 4695.0,
       "wheelbase_mm": 2750.0,
       "height_mm": 1435.0,
@@ -289,6 +328,7 @@
       "id": "lib_camry",
       "name": "丰田 凯美瑞 2027款 2.0S 运动版",
       "brand": "丰田",
+      "energy_type": "ice",
       "length_mm": 4915.0,
       "wheelbase_mm": 2825.0,
       "height_mm": 1450.0,
@@ -302,6 +342,7 @@
       "id": "lib_bz3",
       "name": "丰田 bZ3 2026款 智享家 PRO+",
       "brand": "丰田",
+      "energy_type": "bev",
       "length_mm": 4725.0,
       "wheelbase_mm": 2880.0,
       "height_mm": 1475.0,
@@ -315,6 +356,7 @@
       "id": "lib_avalon",
       "name": "丰田 亚洲龙 2027款 2.0L CVT 豪华版",
       "brand": "丰田",
+      "energy_type": "ice",
       "length_mm": 5055.0,
       "wheelbase_mm": 2870.0,
       "height_mm": 1450.0,

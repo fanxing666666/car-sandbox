@@ -11,6 +11,11 @@
  *   d² = Σ wᵢ·zᵢ² / Σ wᵢ（分母只算"本次实际参与的维度"）
  *   similarity = 1 − √d² ∈ [0,1]，越大越像
  *
+ * 匹配范围（ARCH 3.5.1，2026-12-16 新增）：
+ *   主推荐只在"同能源类型"的候选里排（严格同类型 → 同大类 → 全库 逐级降级），
+ *   再单独看"跨能源类型里最像的那台"：按可比维度子集算差异，超过同类型第 1 名
+ *   cross_min_similarity_gap 才输出 cross_energy_match（否则为 null）。
+ *
  * 四条不能改的口径（与 Python 侧注释同源）：
  * 1. 权重、归一化区间、售价降权系数、价带倍率、达标阈值全部来自 data/match_data.json
  *    （由 scripts/export_match.py 从 match_weights.yaml 导出），JS 里不写死任何口径数字；
@@ -43,6 +48,11 @@ const SEAT_LAYOUT_MAP = { s4: 4, s5: 5, s6: 6, s7: 7 };
 const EV_ENERGY_TYPES = new Set(['bev', 'erev', 'phev']);
 /** 按燃油处理的能源类型 */
 const ICE_ENERGY_TYPES = new Set(['ice', 'hev']);
+
+/** 能源类型的全部取值（ARCH 3.2 CarInput.config.energy_type 的枚举） */
+const ENERGY_TYPES = ['bev', 'phev', 'erev', 'hev', 'ice'];
+/** 匹配范围的降级链（ARCH 3.5.1）：严格同类型 → 同大类 → 全库 */
+const DEGRADE_ORDER = ['same_type', 'same_group', 'all'];
 
 /** 取数字；缺失/非数 → fallback（对应 Python 的 dict.get(key, default)） */
 function num(value, fallback) {
@@ -103,6 +113,57 @@ function resolveIsEv(carInput) {
   if (EV_ENERGY_TYPES.has(etype)) return true;
   if (ICE_ENERGY_TYPES.has(etype)) return false;
   return Boolean(CAR_INPUT_DEFAULTS.is_ev);
+}
+
+/**
+ * 能源类型 → 大类映射（来自 match_data.json 的 energy.groups）
+ * @returns {Object<string, string>} 能源类型 → 大类名
+ */
+function typeToGroup(energyCfg) {
+  const out = {};
+  for (const [g, types] of Object.entries(energyCfg?.groups || {})) {
+    for (const t of types) out[t] = g;
+  }
+  return out;
+}
+
+/**
+ * 用户车的能源类型（ARCH 3.5.1）
+ *
+ * 优先级：CarInput.energy_type > config.energy_type > is_ev 映射（true → bev / false → ice）。
+ * 未知取值静默回落，不抛错——匹配是展示层功能，不该因为一个拼错的枚举整块挂掉。
+ */
+function resolveEnergyType(carInput) {
+  const explicit = String(carInput.energy_type || '').trim();
+  if (ENERGY_TYPES.includes(explicit)) return explicit;
+  const cfgType = String((carInput.config || {}).energy_type || '').trim();
+  if (ENERGY_TYPES.includes(cfgType)) return cfgType;
+  return resolveIsEv(carInput) ? 'bev' : 'ice';
+}
+
+/**
+ * 三级候选集（key 与 DEGRADE_ORDER 一致）
+ *
+ * same_type  ：能源类型完全相同（库里没有该类型 → 空集，自动降级）
+ * same_group ：同能源大类（bev/phev/erev 或 ice/hev）
+ * all        ：全库
+ */
+function candidateLevels(energyType, library, energyCfg) {
+  const group = typeToGroup(energyCfg)[energyType] || '';
+  const groupTypes = new Set((energyCfg?.groups || {})[group] || []);
+  return {
+    same_type: library.filter((c) => c.energy_type === energyType),
+    same_group: library.filter((c) => groupTypes.has(c.energy_type)),
+    all: [...library],
+  };
+}
+
+/** 按降级链取第一级"候选数 ≥ minCandidates"的范围；全都不满足时退回全库 */
+function pickScope(levels, minCandidates) {
+  for (const level of DEGRADE_ORDER) {
+    if (levels[level].length >= minCandidates) return { level, cars: levels[level] };
+  }
+  return { level: 'all', cars: levels.all };
 }
 
 /**
@@ -309,28 +370,14 @@ function buildDiffs(userVals, car, participating, dimWeights, participatingWeigh
 // ============================================================
 
 /**
- * 用户车 → Top N 真实车 + 结构化差异（ARCH 3.5 MatchResult）
+ * 逐个候选车算加权距离（ARCH 3.5）
  *
- * @param {object} carInput     CarInput（ARCH 3.2）+ config
- * @param {object} engineResult EngineResult（ARCH 3.3），必须与 carInput 同源
- * @param {array}  library      data/match_data.json 的 library
- * @param {object} cfg          data/match_data.json
- * @param {array}  options      data/options.json 的 items（算配置功率增量用）
- * @param {number} [topN]       覆盖配置里的 top_n
- * @returns {{matches:Array, weights_used:Object, dimension_order:string[]}}
+ * z 值一并留在结果里：跨能源卡要在"可比维度子集"上重算 similarity，
+ * 必须复用同一批 z，不能另算一遍（否则两边口径会悄悄分叉）。
  */
-export function match(carInput, engineResult, library, cfg, options, topN) {
-  const specs = cfg.dimensions;
-  const dimWeights = computeDimWeights(cfg);
-  const tolerancePct = Number(cfg.match.within_tolerance_pct);
-  const n = topN === undefined || topN === null ? Number(cfg.match.top_n) : Number(topN);
-
-  const userVals = buildUserVector(carInput, engineResult, options);
-  const band = priceBand(engineResult, cfg);
-
-  // ---- 1. 逐个候选车算加权距离 ----
+function scoreCandidates(cars, userVals, specs, dimWeights, band) {
   const scored = [];
-  for (const car of library) {
+  for (const car of cars) {
     const participating = [];
     const zValues = {};
     for (const spec of specs) {
@@ -361,10 +408,102 @@ export function match(carInput, engineResult, library, cfg, options, topN) {
       distance: Math.sqrt(d2),
       participating,
       participatingWeight,
+      zValues,
+    });
+  }
+  return scored;
+}
+
+/** 在指定维度子集上算 similarity（同一子集才可比，ARCH 3.5.1） */
+function similarityOn(item, metrics, dimWeights) {
+  const total = metrics.reduce((sum, m) => sum + dimWeights[m], 0);
+  if (total <= 0) return null;
+  const d2 = metrics.reduce((sum, m) => sum + dimWeights[m] * item.zValues[m] ** 2, 0) / total;
+  return Math.min(Math.max(1 - Math.sqrt(d2), 0), 1);
+}
+
+/**
+ * 跨能源类型里最值得单独推荐的一台（ARCH 3.5.1）
+ *
+ * 口径：在"能源类型 ≠ 用户车"的候选里逐台取"用户与它都有值"的可比维度子集，
+ * 在**同一子集**上分别算它和同类型第 1 名的 similarity（子集不同就不可比），
+ * 差值 ≥ minGap 才算值得推荐；取差值最大的一台，同差值按 car_id 兜底。
+ */
+function crossEnergyMatch(scoredAll, topItem, userEnergyType, dimWeights, minGap,
+                          userVals, specs, band, tolerancePct) {
+  const candidates = [];
+  for (const item of scoredAll) {
+    const car = item.car;
+    if (car.energy_type === userEnergyType) continue;
+    // 可比子集 = 这台车参与了的维度 ∩ 同类型第 1 名参与了的维度
+    const common = item.participating.filter((m) => m in topItem.zValues);
+    if (!common.length) continue;
+    const simCar = similarityOn(item, common, dimWeights);
+    const simTop = similarityOn(topItem, common, dimWeights);
+    if (simCar === null || simTop === null) continue;
+    const gap = simCar - simTop;
+    if (gap < minGap) continue;
+    candidates.push({
+      car_id: car.id,
+      car_name: car.name,
+      brand: car.brand,
+      energy_type: car.energy_type || '',
+      // 注意：similarity / baseline_similarity 是"可比维度子集"口径，
+      // 与 matches[].similarity（全参与维度口径）不同源，不能直接对比
+      similarity: roundTo(simCar, 4),
+      baseline_similarity: roundTo(simTop, 4),
+      similarity_gap: roundTo(gap, 4),
+      comparable_metrics: common,
+      diffs: buildDiffs(
+        userVals, car, item.participating, dimWeights,
+        item.participatingWeight, specs, band, tolerancePct,
+      ),
     });
   }
 
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => {
+    const ga = roundTo(a.similarity_gap, 10);
+    const gb = roundTo(b.similarity_gap, 10);
+    if (ga !== gb) return gb - ga;
+    return a.car_id < b.car_id ? -1 : a.car_id > b.car_id ? 1 : 0;
+  });
+  return candidates[0];
+}
+
+/**
+ * 用户车 → Top N 真实车 + 结构化差异（ARCH 3.5 / 3.5.1）
+ *
+ * @param {object} carInput     CarInput（ARCH 3.2）+ config
+ * @param {object} engineResult EngineResult（ARCH 3.3），必须与 carInput 同源
+ * @param {array}  library      data/match_data.json 的 library
+ * @param {object} cfg          data/match_data.json
+ * @param {array}  options      data/options.json 的 items（算配置功率增量用）
+ * @param {number} [topN]       覆盖配置里的 top_n
+ * @returns {{matches:Array, weights_used:Object, dimension_order:string[],
+ *            match_scope:Object, cross_energy_match:Object|null}}
+ */
+export function match(carInput, engineResult, library, cfg, options, topN) {
+  const specs = cfg.dimensions;
+  const dimWeights = computeDimWeights(cfg);
+  const tolerancePct = Number(cfg.match.within_tolerance_pct);
+  const n = topN === undefined || topN === null ? Number(cfg.match.top_n) : Number(topN);
+  const energyCfg = cfg.energy || {};
+
+  const userVals = buildUserVector(carInput, engineResult, options);
+  const band = priceBand(engineResult, cfg);
+
+  // ---- 1. 全库算距离（跨能源卡要全库，主推荐只取范围内的）----
+  const scoredAll = scoreCandidates(library, userVals, specs, dimWeights, band);
+
+  // ---- 2. 匹配范围：同类型 → 同大类 → 全库（ARCH 3.5.1）----
+  const energyType = resolveEnergyType(carInput);
+  const levels = candidateLevels(energyType, library, energyCfg);
+  const scope = pickScope(levels, Number(energyCfg.min_candidates ?? 1));
+  const scopeIds = new Set(scope.cars.map((c) => c.id));
+
   // 距离升序；同距离按 car_id 兜底，保证结果可复现
+  const scored = scoredAll.filter((it) => scopeIds.has(it.car.id));
   scored.sort((a, b) => {
     const da = roundTo(a.distance, 10);
     const db = roundTo(b.distance, 10);
@@ -373,7 +512,7 @@ export function match(carInput, engineResult, library, cfg, options, topN) {
   });
   const top = scored.slice(0, n);
 
-  // ---- 2. 组 MatchResult ----
+  // ---- 3. 组 MatchResult ----
   const matches = top.map((item, i) => {
     const similarity = Math.min(Math.max(1 - item.distance, 0), 1);
     return {
@@ -388,6 +527,15 @@ export function match(carInput, engineResult, library, cfg, options, topN) {
       ),
     };
   });
+
+  // ---- 4. 跨能源类型的参考车（阈值不到就是 null，不占 matches 名额）----
+  const cross = top.length
+    ? crossEnergyMatch(
+      scoredAll, top[0], energyType, dimWeights,
+      Number(energyCfg.cross_min_similarity_gap ?? 0.03),
+      userVals, specs, band, tolerancePct,
+    )
+    : null;
 
   // weights_used：三档权重在"售价降权 + 归一化"之后的实际占比（三者之和为 1）
   const groupUsed = {};
@@ -407,5 +555,15 @@ export function match(carInput, engineResult, library, cfg, options, topN) {
     matches,
     weights_used: weightsUsed,
     dimension_order: [...cfg.dimension_order],
+    // 本次主推荐实际用的范围（ARCH 3.5.1）：前端用它说明"这 3 辆是从哪个池子里挑的"
+    match_scope: {
+      energy_type: energyType,
+      group: typeToGroup(energyCfg)[energyType] || '',
+      level: scope.level,
+      candidates: scope.cars.length,
+      degraded: scope.level !== DEGRADE_ORDER[0],
+    },
+    // 跨能源类型的参考车：阈值不到就是 null（不占 matches 名额）
+    cross_energy_match: cross,
   };
 }

@@ -10,6 +10,11 @@ car-sandbox 车型匹配引擎 match.py
     d² = Σ wᵢ · zᵢ²          zᵢ = |用户值 − 真实车值| / (norm_hi − norm_lo)，截断到 [0,1]
     similarity = 1 − √d²    ∈ [0,1]，越大越像
 
+匹配范围（v2，ARCH 3.5.1）：
+    主推荐只在"同能源类型"的候选里排（严格同类型 → 同大类 → 全库 逐级降级），
+    再单独看"跨能源类型里最像的那台"：按可比维度子集算差异，超过同类型第 1 名
+    cross_min_similarity_gap 才输出 cross_energy_match（否则为 null）。
+
 口径来源与硬约定（见 HANDOFF 板块 3 交接卡 + docs/ARCH.md 3.5）：
 1. 权重、归一化区间、售价降权系数、价带倍率全部来自 data/match_weights.yaml，不写死在代码里。
 2. 归一化用**固定基准区间**，不用库内 min/max：库从 15 扩到 100 款时同一台车的相似度不会整体漂移。
@@ -80,6 +85,11 @@ SEAT_LAYOUT_MAP = {"s4": 4, "s5": 5, "s6": 6, "s7": 7}   # config.seat_layout �
 EV_ENERGY_TYPES = {"bev", "erev", "phev"}               # 按电驱起步近似为纯电
 ICE_ENERGY_TYPES = {"ice", "hev"}                        # 按燃油处理
 
+# 能源类型的全部取值（ARCH 3.2 CarInput.config.energy_type 的枚举）
+ENERGY_TYPES = ("bev", "phev", "erev", "hev", "ice")
+# 匹配范围的降级链（ARCH 3.5.1）：严格同类型 → 同大类 → 全库
+DEGRADE_ORDER = ("same_type", "same_group", "all")
+
 
 # ============================================================
 # 一、配置与数据读取
@@ -127,6 +137,25 @@ def load_weights(path: Path | str | None = None) -> dict:
             raise ValueError(f"维度 {s.get('metric')} 的 norm 区间非法：{s.get('norm')}")
         if float(s.get("weight", 0)) <= 0:
             raise ValueError(f"维度 {s.get('metric')} 的 weight 必须为正")
+
+    # ---- 匹配范围（energy 段）：分层要覆盖全部能源类型，且不许重叠 ----
+    energy_cfg = cfg.get("energy") or {}
+    groups = energy_cfg.get("groups") or {}
+    if len(groups) < 2:
+        raise ValueError("match_weights.yaml 的 energy.groups 至少要两个大类")
+    listed: list[str] = []
+    for g, types in groups.items():
+        if not isinstance(types, list) or not types:
+            raise ValueError(f"energy.groups.{g} 必须是非空列表")
+        listed.extend(types)
+    if sorted(listed) != sorted(ENERGY_TYPES):
+        raise ValueError(f"energy.groups 必须不重不漏地覆盖 {list(ENERGY_TYPES)}，当前 {listed}")
+    if float(energy_cfg.get("min_candidates", 0)) < 1:
+        raise ValueError("energy.min_candidates 必须 ≥ 1")
+    if float(energy_cfg.get("cross_min_similarity_gap", -1)) < 0:
+        raise ValueError("energy.cross_min_similarity_gap 必须 ≥ 0")
+    if tuple(energy_cfg.get("degrade_order") or ()) != DEGRADE_ORDER:
+        raise ValueError(f"energy.degrade_order 必须是 {list(DEGRADE_ORDER)}")
     return cfg
 
 
@@ -215,6 +244,52 @@ def _resolve_is_ev(car_input: dict) -> bool:
     if etype in ICE_ENERGY_TYPES:
         return False
     return bool(CAR_INPUT_DEFAULTS["is_ev"])
+
+
+def _type_to_group(energy_cfg: dict) -> dict[str, str]:
+    """能源类型 → 大类映射（来自 match_weights.yaml 的 energy.groups）"""
+    return {t: g for g, types in (energy_cfg.get("groups") or {}).items() for t in types}
+
+
+def resolve_energy_type(car_input: dict) -> str:
+    """
+    用户车的能源类型（ARCH 3.5.1）
+
+    优先级：CarInput.energy_type > config.energy_type > is_ev 映射（true → bev / false → ice）。
+    未知取值一律静默回落，不抛错——匹配是展示层功能，不该因为一个拼错的枚举整块挂掉。
+    """
+    explicit = str(car_input.get("energy_type") or "").strip()
+    if explicit in ENERGY_TYPES:
+        return explicit
+    cfg_type = str((car_input.get("config") or {}).get("energy_type") or "").strip()
+    if cfg_type in ENERGY_TYPES:
+        return cfg_type
+    return "bev" if _resolve_is_ev(car_input) else "ice"
+
+
+def _candidate_levels(energy_type: str, cars: list[dict], energy_cfg: dict) -> dict:
+    """
+    三级候选集（key 与 DEGRADE_ORDER 一致）
+
+    same_type  ：能源类型完全相同（库里没有该类型 → 空集，自动降级）
+    same_group ：同能源大类（bev/phev/erev 或 ice/hev）
+    all        ：全库
+    """
+    group = _type_to_group(energy_cfg).get(energy_type, "")
+    group_types = set((energy_cfg.get("groups") or {}).get(group) or [])
+    return {
+        "same_type": [c for c in cars if c.get("energy_type") == energy_type],
+        "same_group": [c for c in cars if c.get("energy_type") in group_types],
+        "all": list(cars),
+    }
+
+
+def _pick_scope(levels: dict, min_candidates: int) -> tuple[str, list[dict]]:
+    """按降级链取第一级"候选数 ≥ min_candidates"的范围；全都不满足时退回全库"""
+    for level in DEGRADE_ORDER:
+        if len(levels[level]) >= min_candidates:
+            return level, levels[level]
+    return "all", levels["all"]
 
 
 def _resolve_seats(car_input: dict, engine_result: dict) -> float:
@@ -434,27 +509,14 @@ def _build_diffs(user_vals: dict, car: dict, participating: list[str],
     return diffs
 
 
-def match(car_input: dict, engine_result: dict | None = None,
-          library: list[dict] | None = None, weights: dict | None = None,
-          top_n: int | None = None) -> dict:
+def _score_candidates(cars: list[dict], user_vals: dict, specs: list[dict],
+                      dim_weights: dict[str, float], band: dict) -> list[dict]:
     """
-    主函数：用户车 → Top N 真实车 + 结构化差异（ARCH 3.5 MatchResult）
+    逐个候选车算加权距离（ARCH 3.5）
 
-    纯函数：同样输入必得同样输出（排序带 car_id 兜底，无随机数、无时间戳）。
+    z 值一并留在结果里：跨能源卡要在"可比维度子集"上重算 similarity，
+    必须复用同一批 z，不能另算一遍（否则两边口径会悄悄分叉）。
     """
-    cfg = weights if weights is not None else load_weights()
-    cars = library if library is not None else load_library()
-    result = engine_result if engine_result is not None else _run_engine(car_input)
-
-    specs = cfg["dimensions"]
-    dim_weights = compute_dim_weights(cfg)
-    tolerance_pct = float(cfg["match"]["within_tolerance_pct"])
-    n = int(top_n if top_n is not None else cfg["match"]["top_n"])
-
-    user_vals = build_user_vector(car_input, result)
-    band = _price_band(result, cfg)
-
-    # ---- 1. 逐个候选车算加权距离 ----
     scored: list[dict] = []
     for car in cars:
         participating: list[str] = []
@@ -486,13 +548,106 @@ def match(car_input: dict, engine_result: dict | None = None,
             "distance": math.sqrt(d2),
             "participating": participating,
             "participating_weight": participating_weight,
+            "z_values": z_values,
+        })
+    return scored
+
+
+def _similarity_on(item: dict, metrics: list[str], dim_weights: dict[str, float]) -> float | None:
+    """在指定维度子集上算 similarity（同一子集才可比，ARCH 3.5.1）"""
+    total = sum(dim_weights[m] for m in metrics)
+    if total <= 0:
+        return None
+    d2 = sum(dim_weights[m] * item["z_values"][m] ** 2 for m in metrics) / total
+    return min(max(1.0 - math.sqrt(d2), 0.0), 1.0)
+
+
+def _cross_energy_match(scored: list[dict], top_item: dict, user_energy_type: str,
+                        dim_weights: dict[str, float], min_gap: float,
+                        user_vals: dict, specs: list[dict], band: dict,
+                        tolerance_pct: float) -> dict | None:
+    """
+    跨能源类型里最值得单独推荐的一台（ARCH 3.5.1）
+
+    口径：在"能源类型 ≠ 用户车"的候选里逐台取"用户与它都有值"的可比维度子集，
+    在**同一子集**上分别算它和同类型第 1 名的 similarity（子集不同就不可比），
+    差值 ≥ min_gap 才算值得推荐；取差值最大的一台，同差值按 car_id 兜底。
+    """
+    candidates: list[dict] = []
+    for item in scored:
+        car = item["car"]
+        if car.get("energy_type") == user_energy_type:
+            continue
+        # 可比子集 = 这台车参与了的维度 ∩ 同类型第 1 名参与了的维度
+        common = [m for m in item["participating"] if m in top_item["z_values"]]
+        if not common:
+            continue
+        sim_car = _similarity_on(item, common, dim_weights)
+        sim_top = _similarity_on(top_item, common, dim_weights)
+        if sim_car is None or sim_top is None:
+            continue
+        gap = sim_car - sim_top
+        if gap < min_gap:
+            continue
+        candidates.append({
+            "car_id": car["id"],
+            "car_name": car["name"],
+            "brand": car["brand"],
+            "energy_type": car.get("energy_type") or "",
+            # 注意：similarity / baseline_similarity 是"可比维度子集"口径，
+            # 与 matches[].similarity（全参与维度口径）不同源，不能直接对比
+            "similarity": round(sim_car, 4),
+            "baseline_similarity": round(sim_top, 4),
+            "similarity_gap": round(gap, 4),
+            "comparable_metrics": common,
+            "diffs": _build_diffs(
+                user_vals, car, item["participating"], dim_weights,
+                item["participating_weight"], specs, band, tolerance_pct,
+            ),
         })
 
+    if not candidates:
+        return None
+    candidates.sort(key=lambda x: (-round(x["similarity_gap"], 10), x["car_id"]))
+    return candidates[0]
+
+
+def match(car_input: dict, engine_result: dict | None = None,
+          library: list[dict] | None = None, weights: dict | None = None,
+          top_n: int | None = None) -> dict:
+    """
+    主函数：用户车 → Top N 真实车 + 结构化差异（ARCH 3.5 / 3.5.1）
+
+    纯函数：同样输入必得同样输出（排序带 car_id 兜底，无随机数、无时间戳）。
+    """
+    cfg = weights if weights is not None else load_weights()
+    cars = library if library is not None else load_library()
+    result = engine_result if engine_result is not None else _run_engine(car_input)
+
+    specs = cfg["dimensions"]
+    dim_weights = compute_dim_weights(cfg)
+    tolerance_pct = float(cfg["match"]["within_tolerance_pct"])
+    n = int(top_n if top_n is not None else cfg["match"]["top_n"])
+    energy_cfg = cfg.get("energy") or {}
+
+    user_vals = build_user_vector(car_input, result)
+    band = _price_band(result, cfg)
+
+    # ---- 1. 全库算距离（跨能源卡要全库，主推荐只取范围内的）----
+    scored_all = _score_candidates(cars, user_vals, specs, dim_weights, band)
+
+    # ---- 2. 匹配范围：同类型 → 同大类 → 全库（ARCH 3.5.1）----
+    energy_type = resolve_energy_type(car_input)
+    levels = _candidate_levels(energy_type, cars, energy_cfg)
+    level, scope_cars = _pick_scope(levels, int(energy_cfg.get("min_candidates", 1)))
+    scope_ids = {c["id"] for c in scope_cars}
+
     # 距离升序；同距离按 car_id 兜底，保证结果可复现
-    scored.sort(key=lambda x: (round(x["distance"], 10), x["car"]["id"]))
+    sort_key = lambda x: (round(x["distance"], 10), x["car"]["id"])  # noqa: E731
+    scored = sorted([it for it in scored_all if it["car"]["id"] in scope_ids], key=sort_key)
     top = scored[:n]
 
-    # ---- 2. 组 MatchResult ----
+    # ---- 3. 组 MatchResult ----
     matches: list[dict] = []
     for rank, item in enumerate(top, start=1):
         car = item["car"]
@@ -509,6 +664,15 @@ def match(car_input: dict, engine_result: dict | None = None,
             ),
         })
 
+    # ---- 4. 跨能源类型的参考车（阈值不到就是 null，不占 matches 名额）----
+    cross = None
+    if top:
+        cross = _cross_energy_match(
+            scored_all, top[0], energy_type, dim_weights,
+            float(energy_cfg.get("cross_min_similarity_gap", 0.03)),
+            user_vals, specs, band, tolerance_pct,
+        )
+
     # weights_used：三档权重在"售价降权 + 归一化"之后的实际占比（三者之和为 1）
     group_used = {g: 0.0 for g in cfg["profile"]}
     for spec in specs:
@@ -522,6 +686,16 @@ def match(car_input: dict, engine_result: dict | None = None,
         "matches": matches,
         "weights_used": weights_used,
         "dimension_order": list(REQUIRED_METRICS),
+        # 本次主推荐实际用的范围（ARCH 3.5.1）：前端用它说明"这 3 辆是从哪个池子里挑的"
+        "match_scope": {
+            "energy_type": energy_type,
+            "group": _type_to_group(energy_cfg).get(energy_type, ""),
+            "level": level,
+            "candidates": len(scope_cars),
+            "degraded": level != DEGRADE_ORDER[0],
+        },
+        # 跨能源类型的参考车：阈值不到就是 null（不占 matches 名额）
+        "cross_energy_match": cross,
     }
 
 
@@ -529,7 +703,7 @@ def match(car_input: dict, engine_result: dict | None = None,
 # 四、自检 / 命令行
 # ============================================================
 
-# 5 组固定输入：覆盖纯电/燃油、紧凑/中型/中大型、经济/性能，用来做可复现性回归
+# 6 组固定输入：覆盖纯电/燃油/混动降级、紧凑/中型/中大型、经济/性能，用来做可复现性回归
 DEMO_INPUTS: list[tuple[str, dict]] = [
     ("紧凑纯电 A 级", {
         "length_mm": 4600, "width_mm": 1800, "height_mm": 1450,
@@ -555,6 +729,12 @@ DEMO_INPUTS: list[tuple[str, dict]] = [
         "length_mm": 4900, "width_mm": 1900, "height_mm": 1450,
         "wheelbase_mm": 2950, "battery_kwh": 100, "motor_power_kw": 400,
         "cd": 0.21, "is_ev": True,
+    }),
+    # 降级链验证：库里没有 hev → same_type 空集 → 退到 fuel 大类（ARCH 3.5.1）
+    ("油电混动 HEV（走降级链）", {
+        "length_mm": 4700, "width_mm": 1820, "height_mm": 1470,
+        "wheelbase_mm": 2780, "battery_kwh": 0, "motor_power_kw": 150,
+        "cd": 0.26, "is_ev": False, "energy_type": "hev",
     }),
 ]
 
@@ -601,11 +781,14 @@ def main() -> None:
         assert _dump(out1) == _dump(out2), f"[{label}] 两次结果不一致，匹配不可复现"
 
         band = _price_band(engine, cfg)
+        scope = out1["match_scope"]
         print("\n" + "-" * 78)
         print(f"输入：{label}")
         print(f"  引擎成本 {engine['manufacturing_cost_cny']:.0f} 元 → "
               f"售价带 {band['low']:.0f} ~ {band['high']:.0f} 元；"
               f"CLTC 续航 {engine['range_cltc_km']:.0f} km")
+        print(f"  匹配范围 {scope['level']}（能源 {scope['energy_type']} / 大类 {scope['group']}，"
+              f"候选 {scope['candidates']} 款{'，已降级' if scope['degraded'] else ''}）")
         print(f"  {'名次':<4}{'车型':<44}{'相似度':>8}  {'最大差异':<28}")
         for mt in out1["matches"]:
             top_diff = next((d for d in mt["diffs"] if d["delta_pct"] is not None), None)
@@ -615,6 +798,13 @@ def main() -> None:
                         f"({top_diff['delta_pct']:+.1f}%)")
             print(f"  {mt['rank']:<4}{mt['car_name'][:42]:<44}{mt['similarity']:>8.4f}  {desc}")
 
+        cross = out1["cross_energy_match"]
+        if cross:
+            print(f"  跨能源参考（{cross['energy_type']}，可比 {len(cross['comparable_metrics'])} 维）："
+                  f"{cross['car_name'][:38]}  差 {cross['similarity_gap']:+.4f}")
+        else:
+            print("  跨能源参考：无（差值未达阈值或全是同类型车）")
+
     # ---- 展示一条完整 MatchResult，确认差异是结构化字段而不是文案 ----
     first_input = DEMO_INPUTS[1][1]
     sample = match(first_input, _run_engine(first_input), cars, cfg)
@@ -623,10 +813,12 @@ def main() -> None:
     print("=" * 78)
     print(_dump({"matches": sample["matches"][:1],
                  "weights_used": sample["weights_used"],
-                 "dimension_order": sample["dimension_order"]}))
+                 "dimension_order": sample["dimension_order"],
+                 "match_scope": sample["match_scope"],
+                 "cross_energy_match": sample["cross_energy_match"]}))
 
     print("\n" + "=" * 78)
-    print("✅ 自检通过：5 组固定输入两次运行结果完全一致（可复现）")
+    print(f"✅ 自检通过：{len(DEMO_INPUTS)} 组固定输入两次运行结果完全一致（可复现）")
     print("=" * 78)
 
 
