@@ -11,6 +11,7 @@
   --text: #e8eaf0;
   --muted: #8a90a0;
   --accent: #2a6bff;
+  --caliper: #ff8a3d;   /* 刹车卡钳：全图唯一的非蓝色，SPEC §19 冻结配色的显式例外 */
   --good: #2fbf71;
   --bad: #ff5c5c;
   --warn: #ffc53d;
@@ -100,6 +101,12 @@ body {
   overflow: hidden;
 }
 .stage svg { display: block; width: 100%; height: auto; }
+
+/* 窄屏：车图整体缩到 ~0.34 倍，尺寸标注按 viewBox 单位放大，保证落到 9px 以上 */
+@media (max-width: 700px) {
+  .stage svg .cs-dim { font-size: 27px; }
+  .stage svg .cs-dim-sm { font-size: 19px; }
+}
 
 /* ===== 警示 / 次级信息 ===== */
 .warn {

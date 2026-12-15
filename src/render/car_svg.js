@@ -61,7 +61,7 @@ function caliper(cx, cy, radius) {
   const p0 = `${r1(cx + Math.cos(a0) * radius)} ${r1(cy + Math.sin(a0) * radius)}`;
   const p1 = `${r1(cx + Math.cos(a1) * radius)} ${r1(cy + Math.sin(a1) * radius)}`;
   return `<path d="M ${p0} A ${r1(radius)} ${r1(radius)} 0 0 1 ${p1}"
-            fill="none" stroke="#ff8a3d" stroke-width="${r1(radius * 0.17)}"
+            fill="none" stroke="var(--caliper, #ff8a3d)" stroke-width="${r1(radius * 0.17)}"
             stroke-linecap="round"/>`;
 }
 
@@ -403,12 +403,16 @@ export function buildCarSvg(p) {
   <ellipse cx="${r1(ux(0.03))}" cy="${r1(ty(0.4))}" rx="${r1(carW * 0.05)}"
            ry="${r1(Hpx * 0.08)}" fill="url(#csLampWarm)"/>
   <g mask="url(#csShellMask)">
-    <path d="M ${P(0.888, 0.522)} C ${P(0.914, 0.568)} ${P(0.944, 0.582)} ${P(0.968, 0.556)}
-             C ${P(0.958, 0.530)} ${P(0.926, 0.510)} ${P(0.888, 0.522)} Z" fill="#e8f1ff"/>
-    <path d="M ${P(0.898, 0.532)} C ${P(0.920, 0.564)} ${P(0.943, 0.573)} ${P(0.961, 0.556)}"
-          fill="none" stroke="#8fb4e8" stroke-width="2" stroke-opacity="0.85"/>
-    <ellipse cx="${r1(ux(0.943))}" cy="${r1(ty(0.549))}" rx="4" ry="2.4" fill="#ffffff"
-             opacity="0.85"/>
+    <!-- 前灯：五边形切面灯组（全直线，不用曲线/圆）-->
+    <path d="M ${P(0.884, 0.524)} L ${P(0.912, 0.572)} L ${P(0.948, 0.578)}
+             L ${P(0.967, 0.548)} L ${P(0.951, 0.515)} Z" fill="#e8f1ff"
+          stroke-linejoin="miter"/>
+    <path d="M ${P(0.892, 0.533)} L ${P(0.914, 0.562)} L ${P(0.946, 0.567)}" fill="none"
+          stroke="#8fb4e8" stroke-width="2" stroke-opacity="0.85"/>
+    <path d="M ${P(0.910, 0.540)} L ${P(0.921, 0.566)} L ${P(0.941, 0.572)} L ${P(0.930, 0.545)}
+             Z" fill="#ffffff" opacity="0.75"/>
+    <path d="M ${P(0.951, 0.515)} L ${P(0.938, 0.517)} L ${P(0.958, 0.545)} Z"
+          fill="#9dc0ee" opacity="0.55"/>
     <rect x="${r1(ux(0.012))}" y="${r1(ty(0.47))}" width="${r1(carW * 0.033)}"
           height="${r1(Hpx * 0.17)}" rx="2.5" fill="#c94a44"/>
     <path d="M ${r1(ux(0.024))} ${r1(ty(0.445))} L ${r1(ux(0.024))} ${r1(ty(0.325))}"
@@ -431,15 +435,17 @@ export function buildCarSvg(p) {
     <path d="M ${r1(xRearAxle)} 350 L ${r1(xRearAxle)} 362"/>
     <path d="M ${r1(xFrontAxle)} 350 L ${r1(xFrontAxle)} 362"/>
   </g>
-  <g fill="#9fb6d6" font-size="20" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
+  <g class="cs-dim" fill="#9fb6d6" font-size="20"
+     font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
     <text x="${cxCar}" y="36" text-anchor="middle">车长 ${Math.round(L)} mm</text>
     <text x="${r1((xRearAxle + xFrontAxle) / 2)}" y="380" text-anchor="middle">轴距 ${Math.round(
       WB,
     )} mm</text>
     <text x="${r1(Number(dimX) + 18)}" y="${dimY}" text-anchor="middle"
           transform="rotate(-90 ${r1(Number(dimX) + 18)} ${dimY})">车高 ${Math.round(Hmm)} mm</text>
-    <text x="${r1(x0 - 22)}" y="${gcY}" text-anchor="end" font-size="17">离地 ${Math.round(GC)}</text>
+    <text class="cs-dim-sm" x="${r1(x0 - 22)}" y="${gcY}" text-anchor="end" font-size="17">离地 ${Math.round(GC)}</text>
   </g>
-  <text x="${r1(x0)}" y="26" fill="#8a90a0" font-size="17" font-family="inherit">${spec}</text>
+  <text class="cs-dim-sm" x="${r1(x0)}" y="26" fill="#8a90a0" font-size="17"
+        font-family="inherit">${spec}</text>
 </svg>`.trim();
 }
