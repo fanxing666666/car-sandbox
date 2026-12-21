@@ -2,8 +2,8 @@
 标定脚本 calibrate.py —— 用真实车型数据反推物理常数
 
 思路：
-1. 整备质量：m = a·(L·W·H·1e-6) + b·电池 + c·功率 + d
-   6 款车 6 个方程，最小二乘解 4 个未知数
+1. 整备质量：m = a·(L·W·H·1e-6) + b·电池 + c·功率·[纯电] + d[能源] + e·排量
+   a 两种能源共用；d 按能源分开标定（d_ev / d_ice），见 fit_mass_d_by_energy
 2. 能耗：CLTC 隐含能耗 = 电池容量 / 续航 × 100
    稳态能耗模型 × k = 隐含能耗，最小二乘解 k（工况系数）
 3. 破百：等效起步加速度 launch_g，纯电/燃油分开拟合
@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from simulate import CONSTANTS  # noqa: E402
+from simulate import CONSTANTS, engine_mass_kg  # noqa: E402
 
 CSV_PATH = Path(__file__).parent.parent / "data" / "cars.csv"
 
@@ -51,39 +51,45 @@ def fit_mass(rows: list[dict]) -> tuple[np.ndarray, float]:
     return coef, mape
 
 
-def fit_mass_constrained(rows: list[dict],
-                         b: float = 6.0, c_coef: float = 0.8) -> tuple[np.ndarray, float]:
+def fit_mass_d_by_energy(rows: list[dict], a: float, b: float = 6.0,
+                         c_coef: float = 0.8) -> dict:
     """
-    受约束拟合：电池 6kg/kWh、功率 0.8kg/kW 是按行业经验锁死的，
-    只拟合 a（车身体积系数）和 d（固定质量）。
+    按能源类型分别标定固定质量 d（2026-12-21 改）
 
-    为什么锁死：6 个样本点、特征高度共线（车大→电池大→功率大），
-    全放开会让系数跑到物理上不可能的值。
+    为什么拆：车身体积系数 a 是"车身骨架+玻璃"的体积密度，与动力形式无关，两种能源共用；
+    但电池 b 与电机 c 只对纯电成立。燃油车的 3 个样本呈现"功率越低越重"
+    （200kW/1608kg、140kW/1640kg、125kW/1740kg），c 的自由解是 −1.27 kg/kW（负值，
+    物理不成立），约束 c ≥ 0 的最优解落在边界 c = 0，所以燃油不叠功率质量，
+    改由 d_ice 承担变速箱、传动轴、排气、冷却与发动机附件。
+
+    目标函数用相对误差（与 evaluate.py 的评分口径一致）。
+    燃油侧先把排量对应的发动机质量从目标里扣掉，避免与 e·排量重复计算。
     """
-    X, y = [], []
+    ev_res, ice_res = [], []
     for r in rows:
-        L, W, H = float(r["length_mm"]), float(r["width_mm"]), float(r["height_mm"])
-        battery = float(r["battery_kwh"]) if r["battery_kwh"].strip() else 0.0
-        power = float(r["power_kw"])
-        known = b * battery + c_coef * power
-        X.append([L * W * H * 1e-6, 1.0])
-        y.append(float(r["curb_weight_kg"]) - known)
+        V = float(r["length_mm"]) * float(r["width_mm"]) * float(r["height_mm"]) * 1e-6
+        m = float(r["curb_weight_kg"])
+        if r["battery_kwh"].strip():
+            known = a * V + b * float(r["battery_kwh"]) + c_coef * float(r["power_kw"])
+            ev_res.append((m - known, m))
+        else:
+            disp = float(r["displacement_l"]) if r.get("displacement_l", "").strip() else 0.0
+            ice_res.append((m - (a * V + engine_mass_kg(disp)), m))
 
-    coef, *_ = np.linalg.lstsq(np.array(X), np.array(y), rcond=None)
-    a, d = coef
+    def solve(res: list[tuple[float, float]]) -> float:
+        # 相对误差最小二乘：sum(((d − resid)/m)²) 对 d 求导 → 按 1/m² 加权平均残差
+        w = np.array([1.0 / m for _, m in res])
+        v = np.array([x for x, _ in res])
+        return float(np.sum(w ** 2 * v) / np.sum(w ** 2))
 
-    pred, actual = [], []
-    for r in rows:
-        L, W, H = float(r["length_mm"]), float(r["width_mm"]), float(r["height_mm"])
-        battery = float(r["battery_kwh"]) if r["battery_kwh"].strip() else 0.0
-        power = float(r["power_kw"])
-        p = a * (L * W * H * 1e-6) + b * battery + c_coef * power + d
-        pred.append(p)
-        actual.append(float(r["curb_weight_kg"]))
+    def mape(res: list[tuple[float, float]], d: float) -> float:
+        return float(np.mean([abs(((d - x) / m) * 100) for x, m in res]))
 
-    pred, actual = np.array(pred), np.array(actual)
-    mape = float(np.mean(np.abs(pred - actual) / actual) * 100)
-    return np.array([a, b, c_coef, d]), mape
+    d_ev, d_ice = solve(ev_res), solve(ice_res)
+    return {
+        "d_ev": d_ev, "d_ice": d_ice,
+        "mape_ev": mape(ev_res, d_ev), "mape_ice": mape(ice_res, d_ice),
+    }
 
 
 def fit_launch_g(rows: list[dict], is_ev: bool) -> tuple[float, float]:
@@ -230,14 +236,16 @@ def main():
     a, b, cc, d = coef_free
     print(f"  a={a:.4f}  b={b:.2f}  c={cc:.2f}  d={d:.0f}  → 误差 {mape_free:.1f}%")
 
-    print("\n[受约束 2 参数：锁 b=6.0 kg/kWh, c=0.8 kg/kW]")
-    coef, mape = fit_mass_constrained(rows)
-    a, b, cc, d = coef
-    print(f"  mass_a = {a:.4f}    (车身体积系数)")
+    print("\n[按能源分拆固定质量：锁 a / b / c，只解 d_ev 与 d_ice]")
+    a, b, cc = CONSTANTS["mass_a"], CONSTANTS["mass_b"], CONSTANTS["mass_c"]
+    fit = fit_mass_d_by_energy(rows, a, b, cc)
+    print(f"  mass_a = {a:.6f}    (车身体积系数，两种能源共用，锁定)")
     print(f"  mass_b = {b:.1f}      (电池 kg/kWh，锁定)")
-    print(f"  mass_c = {cc:.2f}      (功率 kg/kW，锁定)")
-    print(f"  mass_d = {d:.1f}      (固定质量 kg)")
-    print(f"  → 平均绝对误差 {mape:.1f}%")
+    print(f"  mass_c = {cc:.2f}      (功率 kg/kW，只对纯电，锁定)")
+    print(f"  mass_d(纯电重构解) = {fit['d_ev']:.1f}  → 纯电误差 {fit['mape_ev']:.1f}%")
+    print(f"  mass_d_ice = {fit['d_ice']:.1f}  → 燃油误差 {fit['mape_ice']:.1f}%")
+    print(f"  注：纯电侧 mass_d 仍冻结在 {CONSTANTS['mass_d']:.1f}（它来自第一版 6 车联合拟合，"
+          "改它会牵动纯电三车的破百与续航，需单独拍板）")
 
     print("\n" + "=" * 60)
     print("二、CLTC 工况系数拟合（用 3 款纯电车）")
@@ -264,7 +272,8 @@ def main():
     print(f'  "mass_a": {a:.6f},')
     print(f'  "mass_b": {b:.3f},')
     print(f'  "mass_c": {cc:.3f},')
-    print(f'  "mass_d": {d:.1f},')
+    print(f'  "mass_d": {CONSTANTS["mass_d"]:.1f},')
+    print(f'  "mass_d_ice": {fit["d_ice"]:.1f},')
     print(f'  "cltc_drive_cycle_factor": {k:.3f},')
     print(f'  "equivalent_launch_g": {g_ev:.3f},')
     print(f'  "launch_g_ice_base": {curve["base"]:.3f},')

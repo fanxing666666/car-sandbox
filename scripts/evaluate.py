@@ -30,6 +30,7 @@ RANGES = {
     "battery_kwh": (0, 150),
     "range_cltc_km": (0, 1200),
     "price_cny": (30000, 2000000),
+    "displacement_l": (0.5, 8.0),
 }
 
 
@@ -91,6 +92,9 @@ def eval_row(r: dict, is_ev: bool = True) -> dict:
         motor_power_kw=float(r["power_kw"]),
         cd=float(r["cd"]) if r.get("cd", "").strip() else 0.25,
         is_ev=is_ev,
+        # 排量必须传：燃油车的发动机质量 (35 kg/L) 与发动机 BOM 都靠它，
+        # 不传等于按"未声明排量"评分，与页面口径不一致
+        engine_displacement_l=float(r["displacement_l"]) if r.get("displacement_l", "").strip() else 0.0,
     )
 
 

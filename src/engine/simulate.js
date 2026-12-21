@@ -21,19 +21,24 @@ export function roundTo(x, d) {
 
 /**
  * 整备质量估算（SPEC §10.2）
- * m = a·(L·W·H) + b·电池容量 + c·功率 + d + e·排量
+ * m = a·(L·W·H) + b·电池容量 + c·功率·[纯电] + d[能源] + e·排量
  *
  * 物理含义：
  * - a·(L·W·H)：车身骨架+覆盖件+玻璃，近似按体积密度算（× 1e-6 把 mm³ 换成 kg 量级）
  * - b·电池容量：电池包按 kWh 线性缩放（LFP ≈ 6kg/kWh 含外壳）
- * - c·功率：电机+控制器，按 kW 线性缩放
- * - d：与尺寸无关的固定质量（座椅、仪表、线束等）
+ * - c·功率：电机+控制器，只对纯电计（isEv=true）
+ * - d：与尺寸无关的固定质量（座椅、仪表、线束等）；
+ *   燃油/HEV 用 mass_d_ice，因为它还要养变速箱、传动轴、排气、冷却与发动机附件
  * - e·排量：发动机整机质量，燃油/HEV 才有；排量 0 表示未声明，不加质量
+ *
+ * 用 isEv 而不是「排量 > 0」判能源：燃油车可能没声明排量，靠排量推断会漏掉整块燃油固定质量。
  */
-export function baseMass(lengthMm, widthMm, heightMm, batteryKwh, motorPowerKw, displacementL = 0) {
+export function baseMass(lengthMm, widthMm, heightMm, batteryKwh, motorPowerKw, displacementL = 0, isEv = true) {
   const bodyMass = C.mass_a * (lengthMm * widthMm * heightMm) * 1e-6;
   const engineMass = engineMassKg(displacementL);
-  return bodyMass + C.mass_b * batteryKwh + C.mass_c * motorPowerKw + C.mass_d + engineMass;
+  const motorMass = isEv ? C.mass_c * motorPowerKw : 0;
+  const fixedMass = isEv ? C.mass_d : C.mass_d_ice;
+  return bodyMass + C.mass_b * batteryKwh + motorMass + fixedMass + engineMass;
 }
 
 /**
@@ -241,7 +246,7 @@ export function simulate(input, options) {
   // ===== 第二步：派生物理量 =====
   // 排量只对燃油 / HEV 生效：纯电没有发动机（增程 / 插混按 is_ev 口径归到纯电侧）
   const dispL = is_ev ? 0 : Math.max(Number(engine_displacement_l) || 0, 0);
-  const curbMass = baseMass(length_mm, width_mm, height_mm, battery_kwh, powerKw, dispL) + weightDelta;
+  const curbMass = baseMass(length_mm, width_mm, height_mm, battery_kwh, powerKw, dispL, is_ev) + weightDelta;
   const area = frontalArea(width_mm, height_mm);
 
   let acc;

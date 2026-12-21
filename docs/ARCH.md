@@ -303,10 +303,13 @@
 
 含官方整备质量 / 破百 / 续航真值，是 `calibrate.py` 拟合常数的**唯一输入**，也是 `evaluate.py` 的误差基准。
 
-列：`id, name, brand, year, length_mm, width_mm, height_mm, wheelbase_mm, curb_weight_kg, power_kw, accel_0_100_s, battery_kwh, range_cltc_km, price_cny, seats, cd, source_url, note`
+列：`id, name, brand, year, length_mm, width_mm, height_mm, wheelbase_mm, curb_weight_kg, power_kw, accel_0_100_s, battery_kwh, range_cltc_km, price_cny, seats, cd, source_url, displacement_l, note`
 
 **铁律**
 - **只许补空值**（5 个 `cd`、6 个 `source_url`、`seats`），**不许新增行、不许改已有数值**。
+- `displacement_l`（2026-12-21 新增）：燃油车填真实排量（3 台均为 2.0，note 列早已写明「汽油2.0T」），
+  纯电留空。`evaluate.py` 必须把它传进引擎——不传等于按「未声明排量」评分，
+  燃油车会少掉 70 kg 发动机质量，与页面口径不一致。
 - 加行会让 `calibrate.py` 用新样本重拟合，**全局常数会变**，14/18 的基线随之失效。
 - 改任何数值后必须重跑 `calibrate.py` + `evaluate.py`，并在 HANDOFF 记录新常数。
 - 燃油车 `battery_kwh` / `range_cltc_km` 留空，不填 0。

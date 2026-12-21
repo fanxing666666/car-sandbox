@@ -43,13 +43,20 @@ CONSTANTS = {
     # 迎风面积经验系数
     "frontal_area_coef": 0.85,      # —    迎风面积 ≈ 车宽 × 车高 × 此系数
 
-    # 质量模型系数（SPEC §10.2：m = a·(L·W·H) + b·电池 + c·功率 + d）
+    # 质量模型系数（SPEC §10.2：m = a·(L·W·H) + b·电池 + c·功率 + d + e·排量）
     # 第一版标定：6 款真实车（3纯电+3燃油）最小二乘，误差 8.3%
     # 方法：锁死 b、c 的行业经验值，只拟合 a、d（避免6点拟合4参数的过拟合）
+    # 2026-12-21 按能源拆固定质量：
+    #   3 台燃油车出现「功率越低越重」（200kW/1608kg、140kW/1640kg、125kW/1740kg），
+    #   c 的自由最小二乘解是 −1.27 kg/kW（负值，物理不成立），说明功率项对燃油是负贡献；
+    #   约束 c ≥ 0 的最优解落在边界 c = 0，故「电机+控制器」只对纯电计。
+    #   燃油/HEV 改用 mass_d_ice：锁死 a、b 后对 3 台燃油车做相对误差最小二乘，
+    #   且先把 2.0 L 的发动机质量（70 kg）从目标里扣掉，避免与 e·排量重复计算。
     "mass_a": 0.023433,         # 车身体积系数（拟合值）
     "mass_b": 6.0,              # kg/kWh  电池包密度（锁定，LFP/NCM 行业区间 5.5~6.5）
-    "mass_c": 0.8,              # kg/kW   电机+控制器（锁定，行业 0.6~1.0）
-    "mass_d": 1090.8,           # kg      固定质量（拟合值：座椅/内饰/玻璃/线束等）
+    "mass_c": 0.8,              # kg/kW   电机+控制器（只对纯电计，锁定，行业 0.6~1.0）
+    "mass_d": 1090.8,           # kg      固定质量·纯电（拟合值：座椅/内饰/玻璃/线束等）
+    "mass_d_ice": 1289.0,       # kg      固定质量·燃油/HEV（含变速箱/传动/发动机附件，2026-12-21 标定）
 
     # 发动机（只在 is_ev=False 时计；纯电没有发动机，增程/插混按 is_ev 口径归到纯电侧）
     # 发动机整机质量：不是一条直线，边际质量随排量上升
@@ -150,26 +157,29 @@ def powertrain_cost_cny(power_kw: float, is_ev: bool = False) -> float:
 
 def base_mass(length_mm: int, width_mm: int, height_mm: int,
               battery_kwh: float, motor_power_kw: float,
-              displacement_l: float = 0.0) -> float:
+              displacement_l: float = 0.0, is_ev: bool = True) -> float:
     """
     整备质量估算（SPEC §10.2）
 
-    公式：m = a·(L·W·H) + b·电池容量 + c·功率 + d + e·排量
+    公式：m = a·(L·W·H) + b·电池容量 + c·功率·[纯电] + d[能源] + e·排量
 
     物理含义：
     - a·(L·W·H)：车身骨架+覆盖件+玻璃，近似按体积密度算
       （a 单位是 kg/mm³ × 1e6，所以 × L*W*H mm³ × 1e-6 得到 kg）
     - b·电池容量：电池包按 kWh 线性缩放（LFP ≈ 6kg/kWh 含外壳）
-    - c·功率：电机+控制器，按 kW 线性缩放
-    - d：固定质量，和尺寸无关的部件（座椅、仪表、线束等）
+    - c·功率：电机+控制器，只对纯电计（is_ev=True）
+    - d：固定质量，和尺寸无关的部件（座椅、仪表、线束等）；
+      燃油/HEV 用 mass_d_ice，因为它还要养变速箱、传动轴、排气、冷却与发动机附件
     - e·排量：发动机整机质量，燃油/HEV 才有；排量 0 表示未声明，不加质量
+
+    用 is_ev 而不是「排量 > 0」判能源：燃油车可能没声明排量，靠排量推断会漏掉整块燃油固定质量。
     """
     c = CONSTANTS
     # 车身质量：尺寸³ × 密度系数
     body_mass = c["mass_a"] * (length_mm * width_mm * height_mm) * 1e-6
     battery_mass = c["mass_b"] * battery_kwh
-    motor_mass = c["mass_c"] * motor_power_kw
-    fixed_mass = c["mass_d"]
+    motor_mass = c["mass_c"] * motor_power_kw if is_ev else 0.0
+    fixed_mass = c["mass_d"] if is_ev else c["mass_d_ice"]
     engine_mass = engine_mass_kg(displacement_l)
     return body_mass + battery_mass + motor_mass + fixed_mass + engine_mass
 
@@ -401,7 +411,7 @@ def simulate(
     # ===== 第二步：派生物理量 =====
     # 整备质量 = 标定模型的基线质量 + 配置带来的重量增减
     curb_mass = base_mass(length_mm, width_mm, height_mm,
-                          battery_kwh, power_kw, disp_l) + weight_delta
+                          battery_kwh, power_kw, disp_l, is_ev=is_ev) + weight_delta
     area = frontal_area(width_mm, height_mm)
 
     if is_ev:
@@ -536,7 +546,8 @@ if __name__ == "__main__":
     assert ev_disp == base_r, "纯电被排量影响了"
     ice0 = simulate(**test_input, is_ev=False)
     ice2 = simulate(**test_input, is_ev=False, engine_displacement_l=2.0)
-    assert ice2["curb_weight_kg"] - ice0["curb_weight_kg"] == 130, "排量没进整备质量"
+    # 期望值从 engine_mass_kg 现算，避免再写死常数（35 kg/L 改动后这里曾残留旧值 130）
+    assert ice2["curb_weight_kg"] - ice0["curb_weight_kg"] == round(engine_mass_kg(2.0)), "排量没进整备质量"
     assert ice2["manufacturing_cost_cny"] > ice0["manufacturing_cost_cny"], "排量没进成本"
     print("✅ 自检：排量只对燃油生效（纯电填 2.0 L 与不填逐位一致）")
     print(f"   燃油 0.0 L → {ice0['curb_weight_kg']:.0f} kg / "
