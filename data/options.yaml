@@ -62,7 +62,7 @@
         weight_delta: 230
         cd_delta: 0
         config_score: 6
-      tags: [不用充电, 省油]
+      tags: [不用充电, 省油, 重量与成本为估算]
       requires: []
       conflicts: []
 
@@ -1156,14 +1156,14 @@
       name: AT
       icon: icon-trans-at
       effects: {weight_delta: 30, price_delta: 0, config_score: 3}
-      tags: [自动, 平顺]
+      tags: [自动, 平顺, 只影响重量与成本]
       requires: []
       conflicts: [energy_type_bev]
     - id: dct
       name: DCT
       icon: icon-trans-dct
       effects: {weight_delta: 20, price_delta: -1500, config_score: 5}
-      tags: [双离合, 换档快]
+      tags: [双离合, 换档快, 只影响重量与成本]
       requires: []
       conflicts: [energy_type_bev]
 

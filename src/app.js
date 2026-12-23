@@ -881,29 +881,31 @@ function compute() {
     errors = effects.errors;
     if (errors.length) return { result: null, effects, errors };
 
-    const result = simulate(
-      {
-        length_mm: state.length_mm,
-        width_mm: state.width_mm,
-        height_mm: state.height_mm,
-        battery_kwh: state.is_ev ? state.battery_kwh : 0,
-        motor_power_kw: state.motor_power_kw,
-        cd: state.cd,
-        is_ev: state.is_ev,
-        // 排量只在燃油 / HEV 时有物理意义，引擎内部也会按 is_ev 再兜一次
-        engine_displacement_l: state.engine_displacement_l,
-        config: state.config,
-      },
-      options,
-    );
-    return { result, effects, errors };
+    const input = {
+      length_mm: state.length_mm,
+      width_mm: state.width_mm,
+      height_mm: state.height_mm,
+      battery_kwh: state.is_ev ? state.battery_kwh : 0,
+      motor_power_kw: state.motor_power_kw,
+      cd: state.cd,
+      is_ev: state.is_ev,
+      // 排量只在燃油 / HEV 时有物理意义，引擎内部也会按 is_ev 再兜一次
+      engine_displacement_l: state.engine_displacement_l,
+    };
+    const result = simulate({ ...input, config: state.config }, options);
+    // 选装影响：与「全默认配置」对比。state.config 只存非默认项，{} 即全默认，
+    // 所以这一对结果天然是「相对默认」的口径，不会和选装价差混在一起
+    const base = Object.keys(state.config).length
+      ? simulate({ ...input, config: {} }, options)
+      : null;
+    return { result, base, effects, errors };
   } catch (err) {
     return { result: null, effects, errors: [err.message] };
   }
 }
 
 function render() {
-  const { result, effects, errors } = compute();
+  const { result, base, effects, errors } = compute();
   const legal = errors.length === 0;
 
   // 警示条：不合法的原因照实说，不静默修正
@@ -912,7 +914,7 @@ function render() {
 
   paintNumbers(result, legal);
   paintBudget(result, legal);
-  paintExtras(result, effects, legal);
+  paintExtras(result, effects, legal, base);
   paintMatch(result, legal, effects?.config_score ?? 0);
 
   // 状态进 URL：只写与默认不同的项，刷新与分享都能还原（ARCH 3.6，无 step 键）
@@ -1032,7 +1034,7 @@ function flash(card, prev, next, lowerIsBetter) {
 }
 
 /** 次级信息：整备质量 / 能耗 / 配置价差 / 配置丰富度 */
-function paintExtras(result, effects, legal) {
+function paintExtras(result, effects, legal, base = null) {
   if (!legal || !result) {
     els.extras.textContent = '';
     return;
@@ -1049,7 +1051,37 @@ function paintExtras(result, effects, legal) {
   parts.push(`BOM 成本 ${result.manufacturing_cost_wan.toFixed(1)} 万`);
   parts.push(priceDelta ? `选装价差 ${fmtMoney(priceDelta)}` : '选装价差 0 元');
   parts.push(`配置丰富度 ${effects.config_score} 分`);
-  els.extras.textContent = parts.join('　·　');
+  const delta = extraDeltaLine(result, base);
+  els.extras.innerHTML = `<div>${parts.join('　·　')}</div>`
+    + (delta ? `<div class="extras-delta">${delta}</div>` : '');
+}
+
+/**
+ * 选装影响：当前配置 vs 全默认配置的四个数之差（P1 配置 effects 可见性）
+ * state.config 只存非默认项，base 为 null 说明全是默认值，不显示这一行
+ */
+function extraDeltaLine(result, base) {
+  if (!result || !base) return '';
+  const signed = (n) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
+  const items = [];
+
+  const dMass = Math.round(result.curb_weight_kg) - Math.round(base.curb_weight_kg);
+  if (dMass) items.push(`质量 ${signed(dMass)} kg`);
+
+  if (state.is_ev) {
+    const dRange = Math.round(result.range_cltc_km) - Math.round(base.range_cltc_km);
+    if (dRange) items.push(`续航 ${signed(dRange)} km`);
+  }
+
+  const dAcc = result.acceleration_0_100s - base.acceleration_0_100s;
+  if (Math.abs(dAcc) >= 0.05) {
+    items.push(`破百 ${dAcc > 0 ? '+' : '−'}${Math.abs(dAcc).toFixed(2)} s`);
+  }
+
+  const dCost = Math.round(result.manufacturing_cost_cny) - Math.round(base.manufacturing_cost_cny);
+  if (dCost) items.push(`BOM 成本 ${fmtMoney(dCost)}`);
+
+  return items.length ? `选装影响（相对全默认）　${items.join('　·　')}` : '';
 }
 
 /**

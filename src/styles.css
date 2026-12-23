@@ -162,6 +162,11 @@ body {
   color: var(--muted);
 }
 
+.extras-delta {
+  margin-top: 2px;
+  color: #4e5460;
+}
+
 .fatal {
   margin: 0 0 12px;
   padding: 12px;
@@ -734,19 +739,20 @@ input[type="range"]:disabled { accent-color: #3a3f4a; }
 /* ===== LLM 解读（板块 6）=====
    只在四张卡片下方补一段话：左侧一条电光蓝细边表明这是"解读"而非引擎数字。
    失败时整块 hidden，不占位、不留骨架屏。 */
+/* 解读只是注释卡片的一段话，层级要低于卡片：不做成独立卡片，去掉强调色边 */
 .explain {
   margin-top: 10px;
-  padding: 12px 13px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--accent);
-  border-radius: 14px;
+  padding: 10px 2px 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
 }
 .explain-text {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.85;
-  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #4e5460;
 }
 .explain-tag {
   margin: 7px 0 0;
