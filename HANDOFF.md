@@ -53,6 +53,8 @@
 - 可复跑：`sales_batch.py inventory/collect/select`（销量榜盘点→逐系限频抓取→定规则选款并追加 manifest）→ `build_staging.py --batch-id …` → `validate_collection.py --online` → `publish_collection.py --batch-id …` → `validate.py` → `export_match.py` → `match.py` → `report_batch_match.py`/校验测试。批次档案 `data/collection/batches/batch_01..03`；当前 manifest 为 `published` 112 行、`withdrawn` 1 行、待发布 0 行。
 - 踩坑：本环境 DCD `params-carIds-*` 路由HTTP200但正文为空，公开数据由同站配置JSON返回，不能宣称看过完整网页正文；榜单/搜索接口可能风控，ID仅作发现；动态响应在线校验比字段不比整包SHA；`match.py`读当前库，改前须用备份调用冻结函数；Windows含emoji既有脚本用`PYTHONUTF8=1`；PowerShell重定向可能是UTF-16；`sales_batch.py collect`若官方榜单月发生变化须重新核对月份元数据。此前批次详情保留于 `docs/COLLECTION.md`。
 - 未完成：RAG阶段三按用户决定暂缓——先用现有数据验证模型、优先上线，RAG 留到后续迭代再做；当前127台在100~150目标内，后续是否继续扩库、外部验证的具体指标与上线安排由用户决定。底部旧草稿中“用户供表、AI不联网”等已被本次用户指示取代，以本段及 `docs/COLLECTION.md` 为准。
+- 来源链接抽查（2026-12-23，用户人工执行）：已确认 `source_url` 能打开对应车款，铁律 #3 由「推定成立」转为「已核」。注意采集期本环境 `params-carIds-*` 正文为空，此结论来自浏览器实测，不是脚本校验。
+- `brand` 原始标签暂不归一化（如「小米」与「小米汽车」、「吉利汽车」与「吉利银河」并存）：只影响展示，不参与匹配。记为数据债务；将来若做按品牌筛选/聚合，必须用脚本 + 映射表一次性处理，不手改 CSV。
 
 ### 最近一次 UI 迭代（2026-12-16，可直接接着改）
 
