@@ -596,7 +596,31 @@ function paintStepHead() {
   const total = steps.length - 1;
   const now = stepIndex === 0 ? '起点' : stepIndex;
   els.title.textContent = `${now}/${total} · ${step.title}`;
-  els.sub.textContent = step.sub || '';
+  const density = stepDensity(step);
+  els.sub.textContent = (step.sub || '')
+    + (density ? `　·　本页 ${density.total} 项，已改 ${density.changed} 项` : '');
+}
+
+/**
+ * 本页有多少个决定、其中几项不是默认值（P2 步进节奏）
+ * 只做读数，不改任何参数：预设页没有 controls，返回 null 不显示
+ */
+function stepDensity(step) {
+  const list = step.controls || [];
+  if (!list.length) return null;
+  let changed = 0;
+  for (const ctl of list) {
+    if (ctl.kind === 'slider') {
+      const key = ctl.spec && ctl.spec.key;
+      if (key === undefined || DEFAULTS[key] === undefined) continue;
+      if (Number(state[key]) !== Number(DEFAULTS[key])) changed += 1;
+      continue;
+    }
+    const item = itemsById.get(ctl.key || ctl.item);
+    if (!item) continue;
+    if ((state.config[item.id] || item.default) !== item.default) changed += 1;
+  }
+  return { total: list.length, changed };
 }
 
 function paintProgress() {
