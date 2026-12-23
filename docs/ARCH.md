@@ -92,6 +92,7 @@
   标定基线不受影响。
 - `is_ev` 由配置项 `energy_type` 映射：`bev` / `erev` → `true`；`ice` / `hev` → `false`；
   `phev` 暂按 `true`（近似：起步按电驱，质量仍由电池滑块决定），待实测校准。
+  2026-12-23：库内 `phev` / `erev` 的续航统一为纯电 CLTC，与此近似口径一致；"待实测校准"仍然成立。
 - 超出范围的值：前端 clamp 到边界；引擎不负责纠正，只负责算。
 - **`energy_type`（可选，新增 2026-12-16）**：`CarInput` 顶层可带一个 `energy_type`
   （取 `bev` / `phev` / `erev` / `hev` / `ice`），供匹配范围分组直接用（见 3.5.1）。
@@ -316,7 +317,7 @@
 - **例外（仅此一次）**：板块 6.5 的 P0 正确性批次按公开来源修正过 `a4l40` / `c200l` 的 `cd`
   （0.30→0.27、0.25→0.24），改前/改后误差对照记在 HANDOFF 6.5「P0 结果」；其余数值仍冻结。
 
-#### 3.7.2 匹配库 `data/cars_library.csv`（15 款 → 40 款）
+#### 3.7.2 匹配库 `data/cars_library.csv`（127 款）
 
 面向用户的候选车型，**只服务匹配，不参与标定**。15 列：
 
@@ -326,9 +327,9 @@
 | `name` / `brand` / `year` | ✅ | — | 完整车型名 / 品牌 / 年款 |
 | `energy_type` | ✅ | — | `bev` / `phev` / `erev` / `hev` / `ice` |
 | `length_mm` / `width_mm` / `height_mm` / `wheelbase_mm` | ✅ | mm | 尺寸 |
-| `power_kw` | ✅ | kW | 官方功率 |
-| `battery_kwh` | 纯电必填 | kWh | 非纯电留空 |
-| `range_cltc_km` | 纯电必填 | km | 非纯电留空 |
+| `power_kw` | ✅ | kW | 电驱（`bev` / `phev` / `erev`）填驱动电机总功率；`ice` / `hev` 填发动机最大功率 |
+| `battery_kwh` | 电驱必填 | kWh | `bev` / `phev` / `erev` 必填；`ice` / `hev` 留空 |
+| `range_cltc_km` | 电驱必填 | km | 同上；`phev` / `erev` 填 **CLTC 纯电续航**，不是综合续航 |
 | `seats` | ✅ | 座 | 4 / 5 / 6 / 7 |
 | `price_cny` | ✅ | 元 | 官方指导价 |
 | `source_url` | ✅ | — | **每行必填**，缺来源的数据不收 |
@@ -336,7 +337,8 @@
 **为什么只要 15 列**：匹配只用 8 个维度（见 3.5），其余是身份和溯源。整备质量、破百都不需要——真实车成本由引擎现算，不读表。
 
 **铁律**
-- 只放真实数据；`seats` / `price_cny` / `source_url` 缺失直接不收，其余查不到留空。
+- 只放真实数据；`seats` / `price_cny` / `source_url` 缺失直接不收，其余查不到留空；
+  但 `bev` / `phev` / `erev` 缺电池或续航时**整行不收**，不许只填一半（只填一半的车在匹配里会占便宜，见 HANDOFF #26）。
 - 空单元格 = `null`，不写 `0` / `N/A` / `-`。
 - **不要往 `cars.csv` 里加**：那会污染标定。
 

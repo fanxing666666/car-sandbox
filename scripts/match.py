@@ -730,7 +730,8 @@ DEMO_INPUTS: list[tuple[str, dict]] = [
         "wheelbase_mm": 2950, "battery_kwh": 100, "motor_power_kw": 400,
         "cd": 0.21, "is_ev": True,
     }),
-    # 降级链验证：库里没有 hev → same_type 空集 → 退到 fuel 大类（ARCH 3.5.1）
+    # HEV 用例：2026-12-23 起库内已有 11 台 hev，走 same_type、不再降级；
+    # 保留此用例做降级链回归（ARCH 3.5.1：same_type 空集时退到同大类）
     ("油电混动 HEV（走降级链）", {
         "length_mm": 4700, "width_mm": 1820, "height_mm": 1470,
         "wheelbase_mm": 2780, "battery_kwh": 0, "motor_power_kw": 150,
