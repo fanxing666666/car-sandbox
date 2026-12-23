@@ -5,6 +5,12 @@
   "type": "module",
   "description": "造一辆你理想中的车，然后看看市面上哪辆车最像它。纯静态 H5，无框架、无构建工具。",
   "scripts": {
-    "serve": "python -m http.server 8000"
+    "serve": "python -m http.server 8000 --bind 127.0.0.1",
+    "test": "python -m unittest tests.test_p0 tests.test_hardening && node tests/e2e.mjs",
+    "test:python": "python -m unittest tests.test_p0 tests.test_hardening",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

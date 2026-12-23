@@ -366,17 +366,24 @@
 
 ### 3.9 AI 解读接口（板块 6）
 
-**请求** `POST /api/explain`（同源，前端 `src/ui/explain.js` 调用）：
+**请求** `POST /api/explain`（同源，前端 `src/ui/explain.js` 调用；P1 加固后真实 HTTP 必须携带 `car_input`）：
 
 ```json
 {
   "engine_result": {"...": "ARCH 3.3 原样"},
   "match_result": {"...": "ARCH 3.5 原样"},
-  "car_brief": {"is_ev": true, "energy_type": "bev"}
+  "car_brief": {"is_ev": true, "energy_type": "bev"},
+  "car_input": {
+    "length_mm": 4700, "width_mm": 1850, "height_mm": 1440, "wheelbase_mm": 2875,
+    "battery_kwh": 75, "motor_power_kw": 200, "cd": 0.22,
+    "engine_displacement_l": 0, "is_ev": true, "config": {}
+  }
 }
 ```
 
-`car_brief` 只承载"模型不该从数字里猜的事"（动力形式决定禁用词与维度过滤），不参与任何计算。
+**服务端可信重算（P1）**：真实 HTTP 请求缺 `car_input` 返回 `400 car_input_required`。后端 `backend/trust.py::compute_trusted` 只从清洗后的 `car_input` 重算，覆盖客户端传来的 `engine_result`、`match_result`、`car_brief`；这些客户端结果不得进入提示词或白名单。`car_input` 必须恰含上述 10 项：9 个数值/布尔字段在服务端界限内，`config` 为最多 64 项、键≤64/值≤128 字符的字符串映射；非法/未知字段/非有限数字返回 `400 invalid_car_input`。重算调用冻结的 `scripts/simulate.py`、`scripts/config_engine.py`、`scripts/match.py`，不改公式。只有直接 Python 调用处理器且无 HTTP `Request` 的旧 P0 单元测试路径保留兼容，不是真实 HTTP 入口。
+
+`car_brief` 由服务端根据 `car_input` 生成，承载“模型不该从数字里猜的事”（动力形式决定禁用词与维度过滤），不参与任何计算。`engine_result` / `match_result` 字段仍保留在 Pydantic 请求模型中以兼容现有前端载荷。
 
 **成功** `200`：
 
@@ -389,12 +396,18 @@
 | 状态 | `error` | 含义 |
 |---|---|---|
 | 503 | `explain_disabled` | 服务端没有显式开启 AI 解读（默认状态；在读取 key / 调用模型之前直接返回） |
+| 403 | `origin_not_allowed` | 启用后浏览器实际 `Origin` 与 `Host` 不一致且不在显式允许名单；`Sec-Fetch-Site: cross-site` 即使列名单也拒绝 |
+| 413 | `payload_too_large` | `/api/explain` 请求体超过 64 KiB（快速失败；声明长度非法为 `400 bad_content_length`） |
+| 400 | `car_input_required` / `invalid_car_input` | 真实 HTTP 请求缺造车参数，或参数校验/配置非法 |
+| 429 | `rate_limited` / `too_many_concurrent` / `daily_limit` | 单进程内每客户端 IP 每分钟次数、全进程在途并发或每日真实模型调用额度用尽；前两者带 `Retry-After` |
 | 400 | `no_match` | 没有匹配结果，没有可解读的东西 |
 | 503 | `no_api_key` | 服务端没配 `DEEPSEEK_API_KEY`（预期状态，不算报错） |
 | 502 | `upstream_error` | 模型服务不可达 / 超时（总预算 8s） |
 | 422 | `verify_failed` | 文案没通过数字白名单 / 禁词 / 长度，已重试 1 次仍不合格 |
 
-**默认关闭**：只有显式设置 `EXPLAIN_ENABLED=1` 才启用；未设置或设为 `0` 时，`/api/explain` 最先返回 `explain_disabled`，不读取 key、不调用模型。前端对失败照旧整块静默隐藏。目前没有工具调用或自主 Agent。
+**默认关闭**：只有显式设置 `EXPLAIN_ENABLED` 为 `1/true/yes/on` 才启用；未设置或设为 `0` 时，处理器最先返回 `explain_disabled`，不构造 Settings、不读取 key、不扣额度、不调用模型。前端对失败照旧整块静默隐藏。目前没有工具调用或自主 Agent。
+
+**防护配置（P1）**：`.env.example` 提供 `EXPLAIN_RATE_PER_MINUTE`（默认 6，范围 1–10000）、`EXPLAIN_DAILY_LIMIT`（默认 100，1–1000000，扣费单位为真实模型尝试，包含验证失败后的重试）、`EXPLAIN_MAX_CONCURRENT`（默认 2，1–100）、`EXPLAIN_ALLOWED_ORIGINS`（逗号分隔精确 Origin）。限制都在**单进程内存**，重启清零、多 worker/多实例不共享；公网部署应在网关做全局限流或改用共享存储。来源检查使用实际 HTTP 头，不信任可伪造的 `X-Forwarded-*`；反向代理需保留原始 Host。无 Origin 的非浏览器请求不在来源检查拦截范围，所以不要直接裸露后端到公网。跨站浏览器请求一律拒绝，白名单只适用于同站跨源，不宣称开箱支持完全跨站部署。
 
 **规则**
 - **单轮、无状态**：不吃对话历史、不给模型工具；模型不许反过来调引擎"再算一遍"。

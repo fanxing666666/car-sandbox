@@ -39,6 +39,7 @@ data/*.bkp
 node_modules/
 dist/
 .parcel-cache/
+tests/artifacts/
 
 # === 系统 ===
 desktop.ini

@@ -1148,6 +1148,7 @@ function paintMatch(result, legal, configScore = 0) {
     container: els.explain,
     engineResult: result,
     matchResult,
+    carInput,
     carBrief: {
       is_ev: state.is_ev,
       energy_type: state.config.energy_type || itemsById.get('energy_type')?.default || 'bev',

@@ -51,14 +51,15 @@ export function hideExplain(container) {
 /**
  * 请求一段解读（带防抖与缓存）
  *
- * @param {{container: HTMLElement, engineResult: object, matchResult: object, carBrief: object}} opts
+ * @param {{container: HTMLElement, engineResult: object, matchResult: object, carInput: object, carBrief: object}} opts
  */
-export function scheduleExplain({ container, engineResult, matchResult, carBrief }) {
+export function scheduleExplain({ container, engineResult, matchResult, carInput, carBrief }) {
   if (!container) return;
 
   const payload = {
     engine_result: engineResult,
     match_result: matchResult,
+    car_input: carInput,
     car_brief: carBrief,
   };
   const key = fingerprint(payload);
