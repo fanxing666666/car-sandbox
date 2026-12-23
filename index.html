@@ -16,7 +16,7 @@
 
   <p id="fatal" class="fatal" hidden></p>
 
-  <!-- 常驻三个数字卡片（SPEC §4.3）：破百 / 续航 / 制造成本 -->
+  <!-- 常驻三个数字卡片（SPEC §4.3）：破百 / 续航 / 参考总价 -->
   <section class="readout">
     <article class="card" id="card-accel">
       <div class="card-label">破百</div>
@@ -31,7 +31,7 @@
       <div class="card-sub">CLTC</div>
     </article>
     <article class="card" id="card-cost">
-      <div class="card-label">总价</div>
+      <div class="card-label">参考总价</div>
       <div class="card-value"><span id="val-cost">—</span><em>万</em></div>
       <div class="card-sub">BOM + 选装价差</div>
     </article>
@@ -72,13 +72,13 @@
   <!-- 结果仪表 + 匹配卡片（板块 5）：数字合法时才出现，数字全部来自匹配引擎 -->
   <section class="match" id="match" hidden aria-label="最像的 3 辆车"></section>
 
-  <!-- LLM 解读（板块 6）：锦上添花，没 key / 断网 / 校验不过时整块不出现 -->
+  <!-- LLM 解读（板块 6）：锦上添花，开关关闭 / 没 key / 断网 / 校验不过时整块不出现 -->
   <section class="explain" id="explain" hidden aria-live="polite" aria-label="AI 解读"></section>
 
-  <!-- 预算进度条 + 悬浮总价条（P1）。总价 = BOM 成本 + 选装价差，是造车口径，不是售价 -->
-  <section class="budgetbar" id="budgetbar" aria-label="预算与总价">
+  <!-- 预算进度条 + 悬浮参考总价条（P1）。参考总价 = BOM 成本 + 选装价差，不是售价 -->
+  <section class="budgetbar" id="budgetbar" aria-label="预算与参考总价">
     <div class="bb-row">
-      <span class="bb-total-label">总价</span>
+      <span class="bb-total-label">参考总价</span>
       <b class="bb-total" id="bb-total">—</b><em class="bb-unit">万</em>
       <span class="bb-over" id="bb-over" hidden>超预算</span>
       <label class="bb-budget" for="bb-budget">预算
@@ -90,9 +90,9 @@
   </section>
 
   <footer class="foot">
-    <p>破百 / 续航按 CLTC 口径由引擎公式算出；总价 = BOM 制造成本 + 选装价差，不是售价。</p>
+    <p>破百 / 续航按 CLTC 口径由引擎公式算出；参考总价 = BOM 制造成本 + 选装价差，不是售价。</p>
     <p>轴距 / 离地间隙 / 溜背角 / 轮径只改车图轮廓，不影响数字（引擎未接入，ARCH 3.2 ⏳）。</p>
-    <p>配置卡片上的数字 = 换成这个选项后总价会变多少（含 BOM 变化与选装价差）；预算只用来提示超支，不会拦着你选。</p>
+    <p>配置卡片上的数字 = 换成这个选项后参考总价会变多少（含 BOM 变化与选装价差）；预算只用来提示超支，不会拦着你选。</p>
   </footer>
 
   <script type="module" src="src/app.js"></script>

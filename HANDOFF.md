@@ -11,16 +11,24 @@
 
 > 下面「二、当前进度」与文末各交接卡都是**历史记录**，数字一律以本块为准。
 
-- **基线**：`main` @ `23f1b71`，工作区干净；上一笔契约对齐 `d406fb8`（ARCH 3.7.2 的 battery / range / power 口径）。
+- **基线**：`main` @ `ad0e397`，`origin/main` 已同步；2026-12-23 发布的 P0 修正只在本地工作区，尚未提交/部署。
 - **车型库**：127 台 = bev 51 / ice 34 / phev 19 / erev 12 / hev 11；指导价 7.38~192.48 万，功率 65~738 kW；追加式增长，老 15 行逐字节未变。
 - **标定集**：`data/cars.csv` 6 台冻结（3 电 3 油），只许补空值；新数据只进 `cars_library.csv`。
 - **精度**：整备质量 −14.1%~+15.7%、破百 −8.9%~+8.0%、CLTC 续航 −13.5%~−7.2%，`evaluate.py` 通过。
 - **匹配**：8 维加权欧氏 + 能源分组（同类型 → 同大类 → 全库），`matches` 恰好 3 条；6 组自检两次运行一致；紧凑纯电 Top1 已不再是卡罗拉。
 - **生成物**：`data/match_data.json`、`data/options.json` 只能由脚本产出；当前重算结果与磁盘逐字节相等。
-- **未定决策**：RAG 暂缓（若启动，第八节 8.4 六个问题先问用户）；扩库停在 127 台；**部署形态未定（同源 vs 跨域）**。
+- **未定决策**：RAG 暂缓（若启动，第八节 8.4 六个问题先问用户）；扩库停在 127 台；**部署形态未定（同源 vs 跨域）**。AI 解读首发默认关闭，后续要启用时显式设 `EXPLAIN_ENABLED=1`；这不是部署方案，当前无工具/自主 Agent。
 - **活跃债务**：#26 缺维度占便宜、#27 跨能源卡不进解读、375px 未实测、板块 7 部署 0%、`brand` 原始标签不归一化。
-- **环境**：根目录有本地 `.env`（key 只在本地），不进仓库、不进前端；`tests/`、`web/` 是空目录，无测试套件。
+- **环境**：根目录有本地 `.env`（key 只在本地），不进仓库、不进前端；`.env.example` 默认 `EXPLAIN_ENABLED=0`。`web/` 仍为空；`tests/` 现有本次新增的 P0 回归（8 项，见下）。
 - **前端约束**：`src/ui/explain.js` 的 `ENDPOINT` 写死同源 `/api/explain`；若跨域部署，需同时改常量 + 后端加 CORS。
+
+### 2026-12-23 P0 修正（本地未提交）
+
+- **一句话造车能源切换**：`src/app.js::applyOneline` 不再手写能源切换，统一调用 `syncIsEv()`。修复默认纯电输入「燃油 / 汽油 / 油车」或命中预设后句内再切燃油时排量仍为 0、功率上限/电池清理未归一的问题；切回纯电同步恢复电池并清零排量。
+- **参考总价只留一个口径**：`BOM 估算成本 + 选装价差`，不是售价。前端 `referenceTotalWan` 供顶部数字卡与预算条共用，页面统一写「参考总价」；后端 `backend/verify.py::reference_total_cost_wan` 是 AI 上下文和数字白名单的同一派生值（保留 2 位）。`your_car` 不再给原始 `manufacturing_cost_wan`；校验仍允许引擎原值，并新增该派生值。`EngineResult` / `MatchResult` 字段与引擎常数未改。
+- **AI 解读默认关闭**：`backend/main.py::explain_enabled` 只认 `EXPLAIN_ENABLED` 为 `1/true/yes/on`；未设置或 `0` 时 `/api/explain` 在构造 `Settings` / 读 key / 调用模型之前返回 `503 explain_disabled`，前端照旧静默隐藏。显式 `1` 后沿用原来的无 key / 无匹配 / 上游失败 / 白名单重试逻辑。本地 `.env` 未动。
+- **回归**：`tests/test_p0.py` + `tests/frontend_p0.test.mjs`，共 8 项通过。前端测试实际载入 `src/app.js`（仅替换启动/DOM 绘制）跑 `applyOneline('燃油')`、切回纯电、`applyOneline('家用燃油')`；后端覆盖参考总价、上下文、白名单、默认关闭时零读取/零模型调用及显式开启后的旧分支。命令：`PYTHONUTF8=1 python -m unittest discover -s tests -p "test_*.py" -v`（前端项需 Node）。未做真实浏览器视觉/交互 E2E，未联网调用模型；这不替代上线前的 H5 验收。
+- **顺带记录、未修**：`scripts/calibrate.py` 重跑会提示与现行引擎常数不同的候选值（用户决定另查文档/脚本，禁止直接改常数）；375px、#26/#27、部署、品牌归一化仍是后续 P1/P2 范围，本轮未宣称解决。
 
 ---
 

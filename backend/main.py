@@ -9,7 +9,8 @@ backend/main.py —— 板块 6：LLM 解读服务（FastAPI，同源托管前�
 
 启动：
     pip install fastapi uvicorn httpx
-    copy .env.example .env  然后填 DEEPSEEK_API_KEY
+    copy .env.example .env  然后填 DEEPSEEK_API_KEY，并显式设置 EXPLAIN_ENABLED=1
+    默认 EXPLAIN_ENABLED 关闭：/api/explain 不会读取 key，也不会调用模型
     uvicorn backend.main:app --reload
     浏览器打开 http://127.0.0.1:8000
 
@@ -53,6 +54,11 @@ def _load_dotenv(path: Path) -> None:
 
 
 _load_dotenv(ROOT / ".env")
+
+
+def explain_enabled() -> bool:
+    """AI 解读的总开关：默认关闭，只有显式设置 EXPLAIN_ENABLED=1 才启用。"""
+    return os.getenv("EXPLAIN_ENABLED", "").strip().lower() in {"1", "true", "yes", "on"}
 
 
 class Settings:
@@ -161,6 +167,12 @@ async def _generate(cfg: Settings, req: ExplainRequest) -> tuple[str | None, str
 
 @app.post("/api/explain")
 async def explain(req: ExplainRequest):
+    # 首发关闭：在构造 Settings（读取 key）和任何模型调用之前直接返回。
+    if not explain_enabled():
+        return JSONResponse(
+            {"error": "explain_disabled", "message": "AI 解读默认关闭，前端静默隐藏这一块"},
+            status_code=503,
+        )
     cfg = Settings()
     if not (req.match_result or {}).get("matches"):
         return JSONResponse(

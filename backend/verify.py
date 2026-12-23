@@ -2,7 +2,7 @@
 backend/verify.py —— 板块 6：LLM 输出的数字白名单校验
 
 规则（HANDOFF 板块 6 硬约定 1）：
-    回答里的每个数字都必须能在 EngineResult / MatchResult 里找到来源；
+    回答里的每个数字都必须能在 EngineResult / MatchResult 或其派生展示值里找到来源；
     允许展示换算（元 → 万元、mm → m、相似度 0.929 → 92.9%）；
     只要有一个数字对不上，整段判废——不做"改一改再展示"，也不标"估算"。
 
@@ -75,6 +75,21 @@ def _add(out: set[float], value, kind: str = "plain") -> None:
     out |= {round(v, 4) for v in variants}
 
 
+def reference_total_cost_wan(engine_result: dict) -> float | None:
+    """参考总价（万元）= 引擎 BOM 成本 + 选装价差；与前端展示同一口径。"""
+    er = engine_result or {}
+    bom = er.get("manufacturing_cost_wan")
+    if bom is None:
+        return None
+    try:
+        bom_wan = float(bom)
+        price_delta_cny = float((er.get("config") or {}).get("price_delta_cny") or 0)
+    except (TypeError, ValueError):
+        return None
+    total = bom_wan + price_delta_cny / 10000
+    return round(total, 2) if math.isfinite(total) else None
+
+
 def collect_allowed(
     engine_result: dict,
     match_result: dict,
@@ -94,6 +109,8 @@ def collect_allowed(
     _add(out, er.get("range_cltc_km"))
     _add(out, er.get("manufacturing_cost_cny"), "money")
     _add(out, er.get("manufacturing_cost_wan"))
+    # 展示用的派生值：只允许这一个，仍不允许模型自行四则运算
+    _add(out, reference_total_cost_wan(er))
     _add(out, er.get("seats"))
     cfg = er.get("config") or {}
     _add(out, cfg.get("price_delta_cny"), "money")

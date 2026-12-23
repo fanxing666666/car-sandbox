@@ -503,18 +503,9 @@ function applyOneline(text) {
     delete state.config.rear_suspension;
   }
 
-  const energy = state.config.energy_type || itemsById.get('energy_type')?.default || 'bev';
-  const ev = isEvFromEnergyType(energy);
-  if (ev !== state.is_ev) {
-    state.is_ev = ev;
-    if (ev) {
-      state.battery_kwh = batteryStash > 0 ? batteryStash : DEFAULTS.battery_kwh;
-    } else {
-      batteryStash = state.battery_kwh > 0 ? state.battery_kwh : DEFAULTS.battery_kwh;
-      state.battery_kwh = 0;
-    }
-  }
-  pruneDriveConfig();
+  // 能源类型可能来自预设，也可能被这句话里的「燃油 / 插混 / 纯电」覆盖。
+  // 统一走 syncIsEv：切换时同步电池、归一排量与功率，并清掉互斥配置。
+  syncIsEv();
 
   if (out.budget) {
     budgetWan = out.budget;
@@ -734,12 +725,12 @@ function sliderMarkup(s) {
     </div>`;
 }
 
-// ===== 选项对「总价」的影响（2026-12-16 口径 A）=====
-// 总价 = BOM 成本 + 选装价差。某个选项的影响 =「BOM 变化」+「价差变化」，
+// ===== 选项对「参考总价」的影响（2026-12-16 口径 A）=====
+// 参考总价 = BOM 成本 + 选装价差。某个选项的影响 =「BOM 变化」+「价差变化」，
 // 两者都相对该配置项的默认选项、且其余选择保持不变。
 // 为什么两项都要算：双电机 / V8 / 空气悬架这类是材料成本真的变高（价差却是 0），
 // 真皮 / 音响 / 冰箱这类只动价差（BOM 恰好不变）。只显示其中一项，
-// 右上角的总价增量就永远和卡片数字对不上。
+// 右上角的参考总价增量就永远和卡片数字对不上。
 
 let bomCache = new Map();
 let bomCacheSig = '';
@@ -798,7 +789,7 @@ function bomWith(itemId, choiceId, input, sig) {
 }
 
 /**
- * 某选项对总价的影响（元）= BOM 变化 + 价差变化，**相对当前已选的那一项**。
+ * 某选项对参考总价的影响（元）= BOM 变化 + 价差变化，**相对当前已选的那一项**。
  * 相对"当前"而不是"默认"：用户点一下卡片，右上角变多少，卡片就该写多少。
  * 若相对默认，从 Nappa 换成织物时卡片写 −4000，右上角却掉 1 万，反而更乱。
  */
@@ -841,7 +832,7 @@ function choiceMarkup(item) {
           const extra = block ? ` data-block="${escAttr(block)}" title="${escAttr(block)}"
             aria-disabled="true"` : '';
           // 说明直接用数据里的 tags（「结构简单 · 成本低」这种大白话），
-          // 再补一行这个选项对总价的影响：BOM 变化 + 选装价差，合起来才是右上角会变的数
+          // 再补一行这个选项对参考总价的影响：BOM 变化 + 选装价差，合起来才是右上角会变的数
           const desc = (c.tags || []).join(' · ');
           const delta = choiceTotalDelta(item, c, input, sig);
           const price = delta ? `<span class="ch-price">${fmtMoney(delta)}</span>` : '';
@@ -955,6 +946,11 @@ function render() {
   }
 }
 
+/** 参考总价（万元）= BOM 制造成本 + 选装价差；不是售价，也不是匹配用的 BOM 成本带。 */
+function referenceTotalWan(result) {
+  return result.manufacturing_cost_wan + (result.config?.price_delta_cny || 0) / 10000;
+}
+
 function paintNumbers(result, legal) {
   // 功率为 0 时车辆不可行驶，破百没有意义（引擎会算出一个极小的假值，前端直接不给数）
   const powerKw = state.motor_power_kw + (result?.config?.power_delta_kw || 0);
@@ -968,12 +964,12 @@ function paintNumbers(result, legal) {
   // 燃油车续航 = 0 表示"这个量不存在"（ARCH 3.3），界面显示"不适用"而不是 0
   const range =
     !legal || !result ? '—' : state.is_ev ? String(Math.round(result.range_cltc_km)) : '不适用';
-  // 制造成本卡显示的是「总价」= BOM 成本 + 选装价差（2026-12-16 口径 A）。
+  // 成本卡显示的是「参考总价」= BOM 成本 + 选装价差（2026-12-16 口径 A）。
   // 理由：BOM 里没有选装溢价，光显示 BOM 的话，选真皮 / 音响时卡片写 +1 万、
   // 这个数字却一动不动；反过来双电机这种材料真变贵的，卡片又写 +0。两个数永远不相等。
-  const totalWan =
-    !legal || !result ? null : result.manufacturing_cost_wan + (result.config?.price_delta_cny || 0) / 10000;
-  const cost = totalWan === null ? '—' : totalWan.toFixed(1);
+  const referenceTotal =
+    !legal || !result ? null : referenceTotalWan(result);
+  const cost = referenceTotal === null ? '—' : referenceTotal.toFixed(1);
 
   // 计时动画的目标值：重算时先停掉上一轮，避免两段动画抢同一个数字
   cancelAnimationFrame(timingRaf);
@@ -986,29 +982,29 @@ function paintNumbers(result, legal) {
   // 涨跌高亮：利好=绿 / 利空=红（SPEC §19 #12）
   flash(els.cards.accel, last.accel, canDrive ? result.acceleration_0_100s : null, true);
   flash(els.cards.range, last.range, legal && result && state.is_ev ? result.range_cltc_km : null, false);
-  flash(els.cards.cost, last.cost, totalWan, true);
+  flash(els.cards.cost, last.cost, referenceTotal, true);
 
   last.accel = canDrive ? result.acceleration_0_100s : null;
   last.range = legal && result && state.is_ev ? result.range_cltc_km : null;
-  last.cost = totalWan;
+  last.cost = referenceTotal;
 }
 
 /**
- * 预算进度条 + 悬浮总价条（P1）
+ * 预算进度条 + 悬浮参考总价条（P1）
  *
- * 总价 = 制造成本 + 选装价差（SPEC §4.3 的"超预算 → 成本卡片变红"），
+ * 参考总价 = BOM 成本 + 选装价差（SPEC §4.3 的"超预算 → 成本卡片变红"），
  * 是造车口径的估算，不是售价；超了只标红，不拦着用户继续选（SPEC 硬约定：不阻止）。
  */
 function paintBudget(result, legal) {
-  const total =
+  const referenceTotal =
     legal && result
-      ? result.manufacturing_cost_wan + (result.config?.price_delta_cny || 0) / 10000
+      ? referenceTotalWan(result)
       : null;
-  const ratio = total === null ? 0 : total / budgetWan;
+  const ratio = referenceTotal === null ? 0 : referenceTotal / budgetWan;
   const over = ratio > 1;
 
   els.bbBudgetVal.textContent = String(budgetWan);
-  els.bbTotal.textContent = total === null ? '—' : total.toFixed(1);
+  els.bbTotal.textContent = referenceTotal === null ? '—' : referenceTotal.toFixed(1);
   els.bbFill.style.width = `${Math.min(ratio * 100, 100).toFixed(1)}%`;
   els.bbOver.hidden = !over;
   els.bbFill.classList.toggle('over', over);
@@ -1068,7 +1064,7 @@ function paintExtras(result, effects, legal, base = null) {
     `迎风面积 ${result.frontal_area_m2} m²`,
   ];
   if (state.is_ev) parts.push(`能耗 ${result.consumption_kwh_per_100km} kWh/100km`);
-  // 右上角那张卡现在是「总价」，这里把它的构成摊开：BOM 成本 + 选装价差。
+  // 右上角那张卡是「参考总价」，这里把它的构成摊开：BOM 成本 + 选装价差。
   // 不写成"比默认配置 ±X"——卡片上的数字是"换成这个会变多少"（相对当前选择），
   // 两者本来就不能相加，写成同比口径会让人误算。
   const priceDelta = result.config?.price_delta_cny || 0;

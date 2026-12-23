@@ -112,6 +112,11 @@
 | `config` | object \| 缺省 | — | 只有调用方传了 `config` 才出现，见 3.4 |
 | `seats` | number | 座 | ⏳ 待实现：由 `config.seat_layout` 映射 4/5/6/7，默认 5 |
 
+> **名称口径（2026-12-23）**：`manufacturing_cost_wan` 始终是引擎的 BOM 估算成本，不是页面上的参考总价。
+> 页面、AI 上下文和数字白名单统一把「参考总价」定义为
+> `manufacturing_cost_wan + config.price_delta_cny / 10000`（BOM 成本 + 选装价差），它不是售价。
+> 这是展示派生值，不改引擎原始字段，也不参与引擎 / 匹配计算。
+
 **铁律**
 - 这里**没有售价**。售价由品牌溢价决定，不由成本推导（见 HANDOFF 第三节）。
 - 这里**没有 `legal` / `notes`**。合法性由 3.8 单独返回，解释文案由表达层拼装，不塞进引擎结果。
@@ -383,24 +388,29 @@
 
 | 状态 | `error` | 含义 |
 |---|---|---|
+| 503 | `explain_disabled` | 服务端没有显式开启 AI 解读（默认状态；在读取 key / 调用模型之前直接返回） |
 | 400 | `no_match` | 没有匹配结果，没有可解读的东西 |
 | 503 | `no_api_key` | 服务端没配 `DEEPSEEK_API_KEY`（预期状态，不算报错） |
 | 502 | `upstream_error` | 模型服务不可达 / 超时（总预算 8s） |
 | 422 | `verify_failed` | 文案没通过数字白名单 / 禁词 / 长度，已重试 1 次仍不合格 |
 
+**默认关闭**：只有显式设置 `EXPLAIN_ENABLED=1` 才启用；未设置或设为 `0` 时，`/api/explain` 最先返回 `explain_disabled`，不读取 key、不调用模型。前端对失败照旧整块静默隐藏。目前没有工具调用或自主 Agent。
+
 **规则**
 - **单轮、无状态**：不吃对话历史、不给模型工具；模型不许反过来调引擎"再算一遍"。
-- **上下文只放解读需要的东西**：`your_car`（破百 / 整备质量 / 成本万，纯电另加续航）、
+- **上下文只放解读需要的东西**：`your_car`（破百 / 整备质量 / `reference_total_cost_wan` 参考总价，纯电另加续航）、
   `best_match`（brand + car_name + 相似度百分数）、`gaps`（按 `|delta_pct|` 取前 2，差值为 0 的不给）、
-  `price_gap`（售价带 / 带内与否）。**不给 Top2 / Top3**，避免模型把它们也念一遍。
+  `price_gap`（售价带 / 带内与否）。**不给 Top2 / Top3 或原始 BOM 成本**，避免模型把它们也念一遍或认错口径。
 - **数字校验**：抽出的每个数字必须命中 `EngineResult` / `MatchResult` 的数值集合（容差 `0.051`），
   只允许三类展示换算：元→万元、`mm` 维度→米、`similarity` / 权重 0~1→百分数；
-  另外放行结构数字（第 1~3 名、3 辆车、8 个维度）与车型名里的数字（Model 3 / 2027款 / 380TSI）。
+  另外只放行服务端派生的 `reference_total_cost_wan = manufacturing_cost_wan + price_delta_cny / 10000`
+  （`backend/verify.py::reference_total_cost_wan`，保留 2 位小数）这一项参考总价；其他运算结果仍不许出现。
+  还放行结构数字（第 1~3 名、3 辆车、8 个维度）与车型名里的数字（Model 3 / 2027款 / 380TSI）。
 - **动力形式分流**：非纯电用户车，文案禁止出现"电池""续航"，且上下文里直接剔掉这两维。
 - **长度**：正文引导 70~110 汉字（最多 3 句），**硬上限 120 字**（去掉空白后的字符数）；超长重试 1 次，
   重试消息里带上"上一轮具体原因"，仍不合格则整段丢弃，不截断。
 - **价格**：只有 `price_gap.inside_band=false` 才让模型说一句贵 / 便宜多少；落在成本带内就不提价格。
-- **key 不进仓库**：`backend/main.py` 读 `.env`（已被 `.gitignore`），仓库只留 `.env.example`；日志不打 key。
+- **key 不进仓库**：`backend/main.py` 读 `.env`（已被 `.gitignore`），仓库只留 `.env.example`（默认 `EXPLAIN_ENABLED=0`）；日志不打 key。
 
 ### 3.10 展示层补充（P1，非契约）
 
@@ -411,9 +421,9 @@
 | 雷达图五轴 | `src/ui/result.js::RADAR_AXES` | 动力 `0–800 kW`、空间 `2400–3300 mm`（轴距）、续航 `0–1000 km`、成本 `0–50 万元`（越低分越高）、配置丰富度 `0–120`；归一化到 0–100 仅用于画图 |
 | 雷达图取值 | 同上 | 用户车与真实车都从 `MatchResult.diffs` 取；用户车成本用价带中点 `(band_low+band_high)/2`，真实车用 `price_cny`；`missing` / 非纯电续航直接不给顶点 |
 | 雷达图缺值 | 同上 | 真实车没有 `config_score`，该轴只有用户车有点；不补 0、不猜 |
-| 预算与总价 | `src/app.js::paintBudget` | `总价 = manufacturing_cost_wan + price_delta_cny/10000`，是 BOM + 选装口径，不是售价；超预算只标红 + 显示徽章，**不阻止**继续选（SPEC §4.3） |
+| 参考总价 | `src/app.js::referenceTotalWan`（供数字卡与预算条共用） | `参考总价 = manufacturing_cost_wan + price_delta_cny/10000`，是 BOM + 选装口径，不是售价；超预算只标红 + 显示徽章，**不阻止**继续选（SPEC §4.3） |
 | 三视图 | `src/render/car_views.js` | 正视补车宽 / 轮距 / 离地，俯视补车长 / 轴距 / 座椅布局；轴距、离地、溜背角、轮径仍只改形不改数（ARCH 3.2） |
-| 懒人入口 | `src/ui/oneliner.js` | 本地关键词匹配，不联网、不调 LLM；只产出"想改的项"，合法性仍由 `pruneDriveConfig` 与引擎兜底 |
+| 懒人入口 | `src/ui/oneliner.js` + `src/app.js::applyOneline` | 本地关键词匹配，不联网、不调 LLM；只产出"想改的项"；落地后统一走 `syncIsEv`，预设被句内能源词覆盖时也按最终能源同步电池、归一排量/功率并清理互斥配置 |
 
 ## 4. 契约变更流程
 | 变更类型 | 例子 | 要求 |

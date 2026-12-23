@@ -15,6 +15,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from backend.verify import reference_total_cost_wan
+
 # 维度中文名取自 data/match_data.json（与前端同源），不在后端写死映射表
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "match_data.json"
 
@@ -37,7 +39,9 @@ SYSTEM_PROMPT = """你是「车沙盒」的汽车参数解读助手。用户刚�
 6. 一段话，不要标题、列表、序号、引号、Markdown、Emoji；不要解释你在遵守规则。
 7. your_car.is_ev 为 false 时，全段不得出现"电池""续航"；为 true 时不得提"排量""发动机"。
 8. **长度 70~110 个汉字，最多 3 句**。宁可少说一维，也不要写长——超过 120 字整段作废。
-9. **价格只在 price_gap.inside_band 为 false 时提一句**（贵 / 便宜多少百分比）；
+9. 用户车的参考总价是 your_car.reference_total_cost_wan（BOM 成本 + 选装价差），不是 BOM 成本；
+   price_gap 是你的 BOM 成本带（不是含选装的参考总价）与它的指导价比较。
+   **价格只在 price_gap.inside_band 为 false 时提一句**（贵 / 便宜多少百分比）；
    inside_band 为 true（落在成本带内）时不要提价格，把篇幅留给差距维度。
 """
 
@@ -88,9 +92,12 @@ def build_context(engine_result: dict, match_result: dict, car_brief: dict | Non
     is_ev = bool(brief.get("is_ev", True))
 
     your_car: dict = {"is_ev": is_ev}
-    for key in ("acceleration_0_100s", "curb_weight_kg", "manufacturing_cost_wan"):
+    for key in ("acceleration_0_100s", "curb_weight_kg"):
         if er.get(key) is not None:
             your_car[key] = er[key]
+    reference_total = reference_total_cost_wan(er)
+    if reference_total is not None:
+        your_car["reference_total_cost_wan"] = reference_total
     # 燃油车的 range_cltc_km 是 0（本车不适用，ARCH 3.1），不进上下文
     if is_ev and er.get("range_cltc_km"):
         your_car["range_cltc_km"] = er["range_cltc_km"]
