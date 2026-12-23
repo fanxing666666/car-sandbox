@@ -1,0 +1,52 @@
+{
+  "candidate_id": "sales_r028",
+  "series_id": "25559",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25559&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:19.611202+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 812449,
+  "sha256": "0a4d0cf6bf47c10181a7d0b88a07f14a53d8eccdde98a8d5efc84727c119b57a",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "262132",
+      "car_year": "2026",
+      "car_name": "315KM两驱Max版",
+      "official_price": "19.58万"
+    },
+    {
+      "car_id": "262288",
+      "car_year": "2026",
+      "car_name": "300KM四驱Ultra版",
+      "official_price": "22.58万"
+    },
+    {
+      "car_id": "251752",
+      "car_year": "2025",
+      "car_name": "135KM两驱Pro版",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "251753",
+      "car_year": "2025",
+      "car_name": "200KM两驱Max版",
+      "official_price": "18.98万"
+    },
+    {
+      "car_id": "251754",
+      "car_year": "2025",
+      "car_name": "190KM四驱Max版",
+      "official_price": "20.68万"
+    },
+    {
+      "car_id": "251755",
+      "car_year": "2025",
+      "car_name": "190KM四驱Ultra版",
+      "official_price": "21.98万"
+    }
+  ]
+}

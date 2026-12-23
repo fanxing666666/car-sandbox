@@ -1,0 +1,88 @@
+{
+  "candidate_id": "sales_r085",
+  "series_id": "5852",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5852&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:34.838308+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1064863,
+  "sha256": "eb2b4340da00738a0d45228fbcb405fc922488c8163fd17e4219636712ef0058",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "264433",
+      "car_year": "2027",
+      "car_name": "征服版 1.6T DCT尚",
+      "official_price": "10.59万"
+    },
+    {
+      "car_id": "257927",
+      "car_year": "2027",
+      "car_name": "征服版 1.6T DCT智",
+      "official_price": "11.19万"
+    },
+    {
+      "car_id": "257479",
+      "car_year": "2027",
+      "car_name": "征服版 1.6T DCT睿",
+      "official_price": "11.79万"
+    },
+    {
+      "car_id": "260273",
+      "car_year": "2027",
+      "car_name": "征服版 2.0T DCT劲",
+      "official_price": "12.79万"
+    },
+    {
+      "car_id": "257728",
+      "car_year": "2027",
+      "car_name": "征服版 2.0T AT御",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "245897",
+      "car_year": "2025",
+      "car_name": "1.6TGDI DCT尚",
+      "official_price": "11.29万"
+    },
+    {
+      "car_id": "245882",
+      "car_year": "2025",
+      "car_name": "1.6TGDI DCT卓越版",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "245883",
+      "car_year": "2025",
+      "car_name": "1.6TGDI DCT智",
+      "official_price": "12.29万"
+    },
+    {
+      "car_id": "245884",
+      "car_year": "2025",
+      "car_name": "1.6TGDI DCT睿",
+      "official_price": "12.89万"
+    },
+    {
+      "car_id": "245886",
+      "car_year": "2025",
+      "car_name": "2.0T DCT驰",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "245887",
+      "car_year": "2025",
+      "car_name": "2.0T DCT劲",
+      "official_price": "13.79万"
+    },
+    {
+      "car_id": "245888",
+      "car_year": "2025",
+      "car_name": "2.0T AT御+",
+      "official_price": "14.89万"
+    }
+  ]
+}

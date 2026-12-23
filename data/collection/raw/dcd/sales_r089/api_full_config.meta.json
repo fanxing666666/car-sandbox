@@ -1,0 +1,118 @@
+{
+  "candidate_id": "sales_r089",
+  "series_id": "2836",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=2836&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:41.461575+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1416609,
+  "sha256": "9e04438452c9e68e12dc9c5f2828ba03d46ac8e906c086e6a9979fba972bd993",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263812",
+      "car_year": "2027",
+      "car_name": "新锐 1.5L 百万锐进版",
+      "official_price": "8.99万"
+    },
+    {
+      "car_id": "263813",
+      "car_year": "2027",
+      "car_name": "新锐 1.5L 百万锐意版",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "263814",
+      "car_year": "2027",
+      "car_name": "新锐 1.5L 百万锐享版",
+      "official_price": "10.79万"
+    },
+    {
+      "car_id": "263815",
+      "car_year": "2027",
+      "car_name": "新锐 300TSI 百万锐意版",
+      "official_price": "10.99万"
+    },
+    {
+      "car_id": "263816",
+      "car_year": "2027",
+      "car_name": "新锐 300TSI 百万锐享版",
+      "official_price": "11.59万"
+    },
+    {
+      "car_id": "250388",
+      "car_year": "2026",
+      "car_name": "新锐 1.5L 锐进版",
+      "official_price": "12.59万"
+    },
+    {
+      "car_id": "250389",
+      "car_year": "2026",
+      "car_name": "新锐 1.5L 锐意版",
+      "official_price": "13.59万"
+    },
+    {
+      "car_id": "262596",
+      "car_year": "2026",
+      "car_name": "新锐 1.5L 锐意PLUS版",
+      "official_price": "13.59万"
+    },
+    {
+      "car_id": "250392",
+      "car_year": "2026",
+      "car_name": "新锐 1.5L 锐享版",
+      "official_price": "14.39万"
+    },
+    {
+      "car_id": "250390",
+      "car_year": "2026",
+      "car_name": "新锐 300TSI 锐意版",
+      "official_price": "14.69万"
+    },
+    {
+      "car_id": "262650",
+      "car_year": "2026",
+      "car_name": "新锐 300TSI 锐意PLUS版",
+      "official_price": "14.69万"
+    },
+    {
+      "car_id": "250391",
+      "car_year": "2026",
+      "car_name": "新锐 300TSI 锐享版",
+      "official_price": "15.49万"
+    },
+    {
+      "car_id": "248911",
+      "car_year": "2025",
+      "car_name": "300TSI 两驱皓月版",
+      "official_price": "17.16万"
+    },
+    {
+      "car_id": "99594",
+      "car_year": "2024",
+      "car_name": "300TSI 两驱新月版",
+      "official_price": "15.86万"
+    },
+    {
+      "car_id": "93854",
+      "car_year": "2024",
+      "car_name": "300TSI 两驱满月版",
+      "official_price": "18.16万"
+    },
+    {
+      "car_id": "99595",
+      "car_year": "2024",
+      "car_name": "300TSI 两驱月尊版",
+      "official_price": "19.76万"
+    },
+    {
+      "car_id": "99596",
+      "car_year": "2024",
+      "car_name": "330TSI 四驱月尊版",
+      "official_price": "21.66万"
+    }
+  ]
+}

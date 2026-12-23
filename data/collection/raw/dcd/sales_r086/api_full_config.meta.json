@@ -1,0 +1,76 @@
+{
+  "candidate_id": "sales_r086",
+  "series_id": "25983",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25983&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:36.526152+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1186858,
+  "sha256": "35d2ddb7d0ad1c9001a1a02ffad2285939c5b6d099a4224bb06a7cbc76aa13b3",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260090",
+      "car_year": "2026",
+      "car_name": "增程 Max+ 五座版",
+      "official_price": "42.98万"
+    },
+    {
+      "car_id": "261746",
+      "car_year": "2026",
+      "car_name": "增程 Max+ 六座版",
+      "official_price": "43.98万"
+    },
+    {
+      "car_id": "260091",
+      "car_year": "2026",
+      "car_name": "增程 Ultra 五座版",
+      "official_price": "47.98万"
+    },
+    {
+      "car_id": "261747",
+      "car_year": "2026",
+      "car_name": "增程 Ultra 六座版",
+      "official_price": "49.98万"
+    },
+    {
+      "car_id": "261748",
+      "car_year": "2026",
+      "car_name": "增程 Ultra+ 五座版",
+      "official_price": "52.98万"
+    },
+    {
+      "car_id": "261749",
+      "car_year": "2026",
+      "car_name": "增程 Ultra+ 六座版",
+      "official_price": "54.98万"
+    },
+    {
+      "car_id": "256058",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra 五座版",
+      "official_price": "47.98万"
+    },
+    {
+      "car_id": "261750",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra 六座版",
+      "official_price": "49.98万"
+    },
+    {
+      "car_id": "261752",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra+ 五座版",
+      "official_price": "52.98万"
+    },
+    {
+      "car_id": "261751",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra+ 六座版",
+      "official_price": "54.98万"
+    }
+  ]
+}

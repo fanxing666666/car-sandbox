@@ -1,0 +1,106 @@
+{
+  "candidate_id": "sales_r018",
+  "series_id": "25643",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25643&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:04.517812+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1461703,
+  "sha256": "95373ff09535b546e557fdb49855da8e29b2ae51518e9b0096eb106574db6aed",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263006",
+      "car_year": "2027",
+      "car_name": "520 宁德版",
+      "official_price": "11.48万"
+    },
+    {
+      "car_id": "262792",
+      "car_year": "2027",
+      "car_name": "520 宁德激光版",
+      "official_price": "12.68万"
+    },
+    {
+      "car_id": "263007",
+      "car_year": "2027",
+      "car_name": "700 长续航版",
+      "official_price": "12.98万"
+    },
+    {
+      "car_id": "262786",
+      "car_year": "2027",
+      "car_name": "700 激光雷达版",
+      "official_price": "13.98万"
+    },
+    {
+      "car_id": "262793",
+      "car_year": "2027",
+      "car_name": "1738 超级增程版",
+      "official_price": "13.28万"
+    },
+    {
+      "car_id": "263008",
+      "car_year": "2027",
+      "car_name": "1738 激光雷达版",
+      "official_price": "14.28万"
+    },
+    {
+      "car_id": "256422",
+      "car_year": "2026",
+      "car_name": "210 马到成功版",
+      "official_price": "10.28万"
+    },
+    {
+      "car_id": "253835",
+      "car_year": "2026",
+      "car_name": "210 标准版",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "253836",
+      "car_year": "2026",
+      "car_name": "210 进阶版",
+      "official_price": "11.58万"
+    },
+    {
+      "car_id": "253831",
+      "car_year": "2026",
+      "car_name": "530 标准版",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "260034",
+      "car_year": "2026",
+      "car_name": "530 宁德标准版",
+      "official_price": "11.16万"
+    },
+    {
+      "car_id": "253832",
+      "car_year": "2026",
+      "car_name": "530 进阶版",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "259993",
+      "car_year": "2026",
+      "car_name": "530 宁德进阶版",
+      "official_price": "12.16万"
+    },
+    {
+      "car_id": "253833",
+      "car_year": "2026",
+      "car_name": "650 标准版",
+      "official_price": "12.58万"
+    },
+    {
+      "car_id": "253834",
+      "car_year": "2026",
+      "car_name": "650 进阶版",
+      "official_price": "13.58万"
+    }
+  ]
+}

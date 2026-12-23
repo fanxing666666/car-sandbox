@@ -1,0 +1,58 @@
+{
+  "candidate_id": "sales_r038",
+  "series_id": "26077",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26077&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:33.250236+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 906154,
+  "sha256": "c217b219087859f13b9a3773c75ed9ce52f3296b860de580a96b6856581bf4a0",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263939",
+      "car_year": "2026",
+      "car_name": "220智享版",
+      "official_price": "12.78万"
+    },
+    {
+      "car_id": "260110",
+      "car_year": "2026",
+      "car_name": "220激光雷达版",
+      "official_price": "13.78万"
+    },
+    {
+      "car_id": "263139",
+      "car_year": "2026",
+      "car_name": "320激光雷达版",
+      "official_price": "14.58万"
+    },
+    {
+      "car_id": "260987",
+      "car_year": "2026",
+      "car_name": "320激光雷达智尊版",
+      "official_price": "15.28万"
+    },
+    {
+      "car_id": "264791",
+      "car_year": "2026",
+      "car_name": "651智享版",
+      "official_price": "14.08万"
+    },
+    {
+      "car_id": "264599",
+      "car_year": "2026",
+      "car_name": "651纯电激光雷达版",
+      "official_price": "15.08万"
+    },
+    {
+      "car_id": "263849",
+      "car_year": "2026",
+      "car_name": "651纯电激光雷达智尊版",
+      "official_price": "15.78万"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "candidate_id": "sales_r090",
+  "series_id": "6303",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=6303&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:43.133800+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 947804,
+  "sha256": "ad004f26b1beac9732a6bdc9b24260a84754a7b655c153497eee597ea4d45060",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "261848",
+      "car_year": "2027",
+      "car_name": "高山8智慧版",
+      "official_price": "30.98万"
+    },
+    {
+      "car_id": "261849",
+      "car_year": "2027",
+      "car_name": "高山9智慧版",
+      "official_price": "38.58万"
+    },
+    {
+      "car_id": "259217",
+      "car_year": "2026",
+      "car_name": "四驱高山7 SUV版",
+      "official_price": "28.58万"
+    },
+    {
+      "car_id": "245184",
+      "car_year": "2025",
+      "car_name": "四驱高山7",
+      "official_price": "28.58万"
+    },
+    {
+      "car_id": "245185",
+      "car_year": "2025",
+      "car_name": "四驱高山8",
+      "official_price": "30.98万"
+    },
+    {
+      "car_id": "251240",
+      "car_year": "2025",
+      "car_name": "四驱高山福祉版",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "245186",
+      "car_year": "2025",
+      "car_name": "四驱高山9",
+      "official_price": "35.38万"
+    }
+  ]
+}

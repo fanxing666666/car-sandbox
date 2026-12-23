@@ -1,0 +1,324 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "car_id": "lib_dcd_26133",
+      "car_name": "大众 ID. ERA 5S 2026款 Max",
+      "brand": "大众",
+      "similarity": 0.9397,
+      "diffs": [
+        {
+          "metric": "range_cltc_km",
+          "user": 265,
+          "car": 160,
+          "delta": 105,
+          "delta_pct": 65.6,
+          "unit": "km",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": false
+        },
+        {
+          "metric": "battery_kwh",
+          "user": 24.3,
+          "car": 19.1,
+          "delta": 5.2,
+          "delta_pct": 27.2,
+          "unit": "kWh",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": false
+        },
+        {
+          "metric": "price_cny",
+          "user": null,
+          "car": 149900,
+          "delta": 25657,
+          "delta_pct": 17.1,
+          "unit": "元",
+          "weight": 0.0526,
+          "missing": false,
+          "within_tolerance": false,
+          "band_low": 175557,
+          "band_high": 272113
+        },
+        {
+          "metric": "power_kw",
+          "user": 120,
+          "car": 130,
+          "delta": -10,
+          "delta_pct": -7.7,
+          "unit": "kW",
+          "weight": 0.4211,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "wheelbase_mm",
+          "user": 2718,
+          "car": 2766,
+          "delta": -48,
+          "delta_pct": -1.7,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "length_mm",
+          "user": 4780,
+          "car": 4836,
+          "delta": -56,
+          "delta_pct": -1.2,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "height_mm",
+          "user": 1495,
+          "car": 1505,
+          "delta": -10,
+          "delta_pct": -0.7,
+          "unit": "mm",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "seats",
+          "user": 5,
+          "car": 5,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "座",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "car_id": "lib_qinplus_dmi220",
+      "car_name": "比亚迪 秦PLUS DM 2027款 DM-i 220KM 超越型",
+      "brand": "比亚迪",
+      "similarity": 0.9286,
+      "diffs": [
+        {
+          "metric": "price_cny",
+          "user": null,
+          "car": 90900,
+          "delta": 84657,
+          "delta_pct": 93.1,
+          "unit": "元",
+          "weight": 0.0526,
+          "missing": false,
+          "within_tolerance": false,
+          "band_low": 175557,
+          "band_high": 272113
+        },
+        {
+          "metric": "range_cltc_km",
+          "user": 265,
+          "car": 220,
+          "delta": 45,
+          "delta_pct": 20.5,
+          "unit": "km",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": false
+        },
+        {
+          "metric": "wheelbase_mm",
+          "user": 2718,
+          "car": 2800,
+          "delta": -82,
+          "delta_pct": -2.9,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "length_mm",
+          "user": 4780,
+          "car": 4840,
+          "delta": -60,
+          "delta_pct": -1.2,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "height_mm",
+          "user": 1495,
+          "car": 1498,
+          "delta": -3,
+          "delta_pct": -0.2,
+          "unit": "mm",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "power_kw",
+          "user": 120,
+          "car": 120,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "kW",
+          "weight": 0.4211,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "battery_kwh",
+          "user": 24.3,
+          "car": 24.3,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "kWh",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "seats",
+          "user": 5,
+          "car": 5,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "座",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "car_id": "lib_dcd_20138",
+      "car_name": "比亚迪 海狮05DM 2026款 DM-i 305KM智航版",
+      "brand": "比亚迪",
+      "similarity": 0.9163,
+      "diffs": [
+        {
+          "metric": "price_cny",
+          "user": null,
+          "car": 127900,
+          "delta": 47657,
+          "delta_pct": 37.3,
+          "unit": "元",
+          "weight": 0.0526,
+          "missing": false,
+          "within_tolerance": false,
+          "band_low": 175557,
+          "band_high": 272113
+        },
+        {
+          "metric": "battery_kwh",
+          "user": 24.3,
+          "car": 34.28,
+          "delta": -9.98,
+          "delta_pct": -29.1,
+          "unit": "kWh",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": false
+        },
+        {
+          "metric": "range_cltc_km",
+          "user": 265,
+          "car": 305,
+          "delta": -40,
+          "delta_pct": -13.1,
+          "unit": "km",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "height_mm",
+          "user": 1495,
+          "car": 1630,
+          "delta": -135,
+          "delta_pct": -8.3,
+          "unit": "mm",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "length_mm",
+          "user": 4780,
+          "car": 4620,
+          "delta": 160,
+          "delta_pct": 3.5,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "wheelbase_mm",
+          "user": 2718,
+          "car": 2770,
+          "delta": -52,
+          "delta_pct": -1.9,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "power_kw",
+          "user": 120,
+          "car": 120,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "kW",
+          "weight": 0.4211,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "seats",
+          "user": 5,
+          "car": 5,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "座",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        }
+      ]
+    }
+  ],
+  "weights_used": {
+    "performance": 0.421,
+    "space": 0.3158,
+    "economy": 0.2632
+  },
+  "dimension_order": [
+    "length_mm",
+    "wheelbase_mm",
+    "height_mm",
+    "power_kw",
+    "battery_kwh",
+    "range_cltc_km",
+    "price_cny",
+    "seats"
+  ],
+  "match_scope": {
+    "energy_type": "phev",
+    "group": "electric",
+    "level": "same_type",
+    "candidates": 19,
+    "degraded": false
+  },
+  "cross_energy_match": null
+}

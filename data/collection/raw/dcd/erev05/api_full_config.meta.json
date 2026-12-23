@@ -1,0 +1,48 @@
+{
+  "candidate_id": "erev05",
+  "series_id": "4760",
+  "car_id_target": "248544",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4760&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:52.399654+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 756361,
+  "sha256": "fa1748f0ff521799a682ff2c6ec79a6aa7cd5ecb804472b955a2ccc2089f447b",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "248730",
+      "car_year": "2025",
+      "car_name": "FREE+ 后驱乾崑版",
+      "official_price": "21.99万"
+    },
+    {
+      "car_id": "248544",
+      "car_year": "2025",
+      "car_name": "FREE+ 四驱乾崑版",
+      "official_price": "24.99万"
+    },
+    {
+      "car_id": "249884",
+      "car_year": "2025",
+      "car_name": "FREE+ 四驱运动定制版",
+      "official_price": "27.99万"
+    },
+    {
+      "car_id": "101728",
+      "car_year": "2025",
+      "car_name": "318 后驱环游版",
+      "official_price": "22.89万"
+    },
+    {
+      "car_id": "101727",
+      "car_year": "2025",
+      "car_name": "318 四驱探索版",
+      "official_price": "26.69万"
+    }
+  ],
+  "target_present": true
+}

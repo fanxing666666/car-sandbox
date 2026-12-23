@@ -1,0 +1,76 @@
+{
+  "candidate_id": "sales_r087",
+  "series_id": "10170",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=10170&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:38.117731+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1033662,
+  "sha256": "8403d52e2ccbc109fc2cf4d4e23d782621039e19568df3defe9a36bbebf50f8b",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257519",
+      "car_year": "2026",
+      "car_name": "540 长续航 Plus版",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "257520",
+      "car_year": "2026",
+      "car_name": "640 超长续航 Plus版",
+      "official_price": "12.98万"
+    },
+    {
+      "car_id": "257521",
+      "car_year": "2026",
+      "car_name": "510 长续航 Max版",
+      "official_price": "12.98万"
+    },
+    {
+      "car_id": "257522",
+      "car_year": "2026",
+      "car_name": "610 超长续航 Max版",
+      "official_price": "13.98万"
+    },
+    {
+      "car_id": "257523",
+      "car_year": "2026",
+      "car_name": "510 长续航 Ultra SE版",
+      "official_price": "14.18万"
+    },
+    {
+      "car_id": "257524",
+      "car_year": "2026",
+      "car_name": "610 超长续航 Ultra SE版",
+      "official_price": "15.18万"
+    },
+    {
+      "car_id": "248801",
+      "car_year": "2025",
+      "car_name": "515 长续航 Plus版",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "248802",
+      "car_year": "2025",
+      "car_name": "620 超长续航 Plus版",
+      "official_price": "12.98万"
+    },
+    {
+      "car_id": "248523",
+      "car_year": "2025",
+      "car_name": "502 长续航 Max版",
+      "official_price": "12.98万"
+    },
+    {
+      "car_id": "248480",
+      "car_year": "2025",
+      "car_name": "600 超长续航 Max版",
+      "official_price": "13.98万"
+    }
+  ]
+}

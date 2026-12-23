@@ -1,0 +1,166 @@
+{
+  "candidate_id": "sales_r058",
+  "series_id": "1145",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=1145&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:01.059849+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 2016318,
+  "sha256": "87a9e2363bd1d2e40dd2bec518045831dd5d60e3193963ca7cd52020b7a49a2e",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "256315",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 科技版",
+      "official_price": "10.49万"
+    },
+    {
+      "car_id": "256316",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 舒享科技版",
+      "official_price": "10.99万"
+    },
+    {
+      "car_id": "256318",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 豪华科技版",
+      "official_price": "11.49万"
+    },
+    {
+      "car_id": "256321",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 旗舰版",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "256324",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 舒适版",
+      "official_price": "8.49万"
+    },
+    {
+      "car_id": "256325",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 舒享版",
+      "official_price": "9.49万"
+    },
+    {
+      "car_id": "256326",
+      "car_year": "2026",
+      "car_name": "经典 1.6L CVT 安心版",
+      "official_price": "7.99万"
+    },
+    {
+      "car_id": "254641",
+      "car_year": "2026",
+      "car_name": "经典 1.6L CVT 舒畅版",
+      "official_price": "8.09万"
+    },
+    {
+      "car_id": "254642",
+      "car_year": "2026",
+      "car_name": "经典 1.6L CVT 舒心天窗版",
+      "official_price": "11.86万"
+    },
+    {
+      "car_id": "250719",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 省心版",
+      "official_price": "11.39万"
+    },
+    {
+      "car_id": "250715",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 真心版",
+      "official_price": "12.39万"
+    },
+    {
+      "car_id": "250716",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 悦享版",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "250717",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 黑金版",
+      "official_price": "13.11万"
+    },
+    {
+      "car_id": "250718",
+      "car_year": "2026",
+      "car_name": "1.6L CVT 智驾版",
+      "official_price": "13.39万"
+    },
+    {
+      "car_id": "245290",
+      "car_year": "2025",
+      "car_name": "1.6L CVT 真心版",
+      "official_price": "12.39万"
+    },
+    {
+      "car_id": "239205",
+      "car_year": "2024",
+      "car_name": "1.6L CVT 黑金版",
+      "official_price": "13.11万"
+    },
+    {
+      "car_id": "249692",
+      "car_year": "2024",
+      "car_name": "改款三 经典 1.6L XE CVT舒适版",
+      "official_price": "7.99万"
+    },
+    {
+      "car_id": "243369",
+      "car_year": "2024",
+      "car_name": "改款 经典 1.6L XE+ CVT大屏版",
+      "official_price": "11.11万"
+    },
+    {
+      "car_id": "243371",
+      "car_year": "2024",
+      "car_name": "改款二 经典 1.6L XL CVT豪华版",
+      "official_price": "11.86万"
+    },
+    {
+      "car_id": "243372",
+      "car_year": "2024",
+      "car_name": "改款二 经典 1.6L XV CVT尊享版",
+      "official_price": "12.26万"
+    },
+    {
+      "car_id": "79145",
+      "car_year": "2023",
+      "car_name": "超混电驱 全电驱Pro",
+      "official_price": "13.89万"
+    },
+    {
+      "car_id": "79169",
+      "car_year": "2023",
+      "car_name": "超混电驱 全电驱大屏版",
+      "official_price": "14.29万"
+    },
+    {
+      "car_id": "87128",
+      "car_year": "2023",
+      "car_name": "超混电驱 超智联Plus",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "87130",
+      "car_year": "2023",
+      "car_name": "超混电驱 超智驾Max",
+      "official_price": "15.59万"
+    },
+    {
+      "car_id": "79170",
+      "car_year": "2023",
+      "car_name": "超混电驱 超豪华Ultra",
+      "official_price": "17.49万"
+    }
+  ]
+}

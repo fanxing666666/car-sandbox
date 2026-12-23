@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r047",
+  "series_id": "26313",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26313&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:48.020130+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1030019,
+  "sha256": "1ceb150f697270a5f1cf9f09610ab1a0d3f28ebcabde0ef623e3ee5abddaf309",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260098",
+      "car_year": "2026",
+      "car_name": "增程 1315 PLUS",
+      "official_price": "13.68万"
+    },
+    {
+      "car_id": "262544",
+      "car_year": "2026",
+      "car_name": "增程 1315 MAX",
+      "official_price": "14.88万"
+    },
+    {
+      "car_id": "262545",
+      "car_year": "2026",
+      "car_name": "增程 1315 MAX乾崑版",
+      "official_price": "15.78万"
+    },
+    {
+      "car_id": "262546",
+      "car_year": "2026",
+      "car_name": "增程 1315 ULTRA乾崑版",
+      "official_price": "16.78万"
+    },
+    {
+      "car_id": "260099",
+      "car_year": "2026",
+      "car_name": "纯电 650 PLUS",
+      "official_price": "13.98万"
+    },
+    {
+      "car_id": "262547",
+      "car_year": "2026",
+      "car_name": "纯电 715 MAX",
+      "official_price": "15.38万"
+    },
+    {
+      "car_id": "262548",
+      "car_year": "2026",
+      "car_name": "纯电 715 MAX乾崑版",
+      "official_price": "16.28万"
+    },
+    {
+      "car_id": "262549",
+      "car_year": "2026",
+      "car_name": "纯电 715 ULTRA",
+      "official_price": "16.38万"
+    },
+    {
+      "car_id": "260101",
+      "car_year": "2026",
+      "car_name": "纯电 715 ULTRA乾崑版",
+      "official_price": "17.28万"
+    }
+  ]
+}

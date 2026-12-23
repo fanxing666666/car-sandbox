@@ -1,0 +1,52 @@
+{
+  "candidate_id": "sales_r088",
+  "series_id": "9778",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9778&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:39.828361+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 828378,
+  "sha256": "d9a51fc1c17b6349d70f350458fbdafa555c188b4652ffe6058583296d7b61c2",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "264144",
+      "car_year": "2027",
+      "car_name": "75kWh后驱 Max版",
+      "official_price": "22.98万"
+    },
+    {
+      "car_id": "262901",
+      "car_year": "2027",
+      "car_name": "85kWh后驱 Max+版",
+      "official_price": "23.98万"
+    },
+    {
+      "car_id": "264176",
+      "car_year": "2027",
+      "car_name": "103kWh四驱 Ultra版",
+      "official_price": "26.98万"
+    },
+    {
+      "car_id": "252973",
+      "car_year": "2026",
+      "car_name": "75kWh后驱 Max版",
+      "official_price": "22.98万"
+    },
+    {
+      "car_id": "253012",
+      "car_year": "2026",
+      "car_name": "103kWh后驱 Max版",
+      "official_price": "24.98万"
+    },
+    {
+      "car_id": "250586",
+      "car_year": "2026",
+      "car_name": "103kWh四驱 Ultra版",
+      "official_price": "26.98万"
+    }
+  ]
+}

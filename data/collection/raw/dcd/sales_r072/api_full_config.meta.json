@@ -1,0 +1,76 @@
+{
+  "candidate_id": "sales_r072",
+  "series_id": "2794",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=2794&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:16.199477+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 965027,
+  "sha256": "4d4b55739306f83b715cf90ac2fa394e4fd8f7dcea8182240a270acaf111f4ce",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "252979",
+      "car_year": "2026",
+      "car_name": "第五代 虎款 鲲鹏1.6T 自动舒适型",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "252978",
+      "car_year": "2026",
+      "car_name": "第五代 虎款 鲲鹏1.6T 自动豪华型",
+      "official_price": "10.99万"
+    },
+    {
+      "car_id": "252981",
+      "car_year": "2026",
+      "car_name": "第五代 虎款 鲲鹏1.6T 自动尊贵型",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "252980",
+      "car_year": "2026",
+      "car_name": "第五代 虎款 鲲鹏1.6T 自动旗舰型",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "252982",
+      "car_year": "2026",
+      "car_name": "第五代 豹款 鲲鹏1.6T 自动舒适型",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "252983",
+      "car_year": "2026",
+      "car_name": "第五代 豹款 鲲鹏1.6T 自动豪华型",
+      "official_price": "10.99万"
+    },
+    {
+      "car_id": "252984",
+      "car_year": "2026",
+      "car_name": "第五代 豹款 鲲鹏1.6T 自动尊贵型",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "252985",
+      "car_year": "2026",
+      "car_name": "第五代 豹款 鲲鹏1.6T 自动旗舰型",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "240997",
+      "car_year": "2025",
+      "car_name": "卓越版 230TCI 手动舒适版",
+      "official_price": "10.99万"
+    },
+    {
+      "car_id": "240998",
+      "car_year": "2025",
+      "car_name": "卓越版 230TCI 自动豪华版",
+      "official_price": "11.99万"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "candidate_id": "sales_r043",
+  "series_id": "26377",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26377&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:41.473892+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 517694,
+  "sha256": "89067c9521097a6b750db965d74d61dffb0face8d4345a372425191856cb49f0",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260984",
+      "car_year": "2026",
+      "car_name": "Pro版",
+      "official_price": "20.99万"
+    },
+    {
+      "car_id": "260982",
+      "car_year": "2026",
+      "car_name": "Max版",
+      "official_price": "23.99万"
+    }
+  ]
+}

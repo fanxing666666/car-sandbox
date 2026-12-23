@@ -1,0 +1,58 @@
+{
+  "candidate_id": "sales_r045",
+  "series_id": "26051",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26051&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:44.685878+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 925052,
+  "sha256": "398a990286777baf5aead5dbfb6e57febf56dfdf744abe366323df7660521a7d",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263218",
+      "car_year": "2027",
+      "car_name": "602 越享型",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "264638",
+      "car_year": "2027",
+      "car_name": "602 越享+型",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "263219",
+      "car_year": "2027",
+      "car_name": "602 智享型",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "261982",
+      "car_year": "2027",
+      "car_name": "700 智享型",
+      "official_price": "15.99万"
+    },
+    {
+      "car_id": "257691",
+      "car_year": "2027",
+      "car_name": "700 智尊型",
+      "official_price": "16.99万"
+    },
+    {
+      "car_id": "263220",
+      "car_year": "2027",
+      "car_name": "670 双电机智享型",
+      "official_price": "16.99万"
+    },
+    {
+      "car_id": "263221",
+      "car_year": "2027",
+      "car_name": "1600 双电机智享型",
+      "official_price": "15.19万"
+    }
+  ]
+}

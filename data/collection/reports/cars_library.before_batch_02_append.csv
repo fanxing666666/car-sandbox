@@ -1,0 +1,28 @@
+id,name,brand,year,energy_type,length_mm,width_mm,height_mm,wheelbase_mm,power_kw,battery_kwh,range_cltc_km,seats,price_cny,source_url
+lib_model3,特斯拉 Model 3 2027款 长续航后轮驱动版,特斯拉,2027,bev,4720,1848,1442,2875,225,78.4,830,5,259500,https://car.yiche.com/model3/m192231/peizhi/
+lib_su7pro,小米SU7 2026款 后驱Pro版,小米,2026,bev,4997,1963,1445,3000,235,96.3,902,5,249900,https://www.dongchedi.com/auto/params-carIds-255154
+lib_zeekr007,ZEEKR 007 2026款 长续航后驱Max版 103kWh,极氪,2026,bev,4858,1900,1450,2925,370,103,905,5,223900,https://www.dongchedi.com/auto/params-carIds-256138
+lib_magotan,大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型,大众,2026,ice,4866,1832,1479,2871,162,,,5,206900,https://www.dongchedi.com/auto/params-carIds-x-415
+lib_passat,大众 帕萨特 2026款 出众款 380TSI 星空龙耀版,大众,2026,ice,4948,1836,1469,2871,162,,,5,192900,https://www.dongchedi.com/auto/params-carIds-x-398
+lib_golf,大众 高尔夫 2026款 300TSI R-Line,大众,2026,ice,4289,1788,1479,2631,118,,,5,158900,https://www.dongchedi.com/auto/params-carIds-x-410
+lib_cc,大众 CC 2026款 380TSI 夺目 3000万辆甄选款,大众,2026,ice,4865,1870,1459,2841,162,,,5,242900,https://www.dongchedi.com/auto/params-carIds-x-416
+lib_lavida,大众 朗逸 2026款 Pro 1.5L 如逸版,大众,2026,ice,4720,1806,1482,2688,81,,,5,120900,https://www.dongchedi.com/auto/params-carIds-x-393
+lib_bora,大众 宝来 2026款 280TSI DSG舒行版,大众,2026,ice,4672,1815,1478,2688,110,,,5,105900,https://www.dongchedi.com/auto/params-carIds-x-409
+lib_sagitar,大众 速腾 2026款 S 1.5L 自动精英版,大众,2026,ice,4702,1815,1484,2688,81,,,5,104800,https://www.dongchedi.com/auto/params-carIds-x-414
+lib_corolla,丰田 卡罗拉 2026款 2.0L CVT精英版,丰田,2026,ice,4710,1780,1435,2750,126,,,5,149800,https://www.dongchedi.com/auto/params-carIds-x-542
+lib_levin,丰田 雷凌 2026款 雷凌L 2.0L 领先PLUS版,丰田,2026,ice,4695,1780,1435,2750,126,,,5,137800,https://www.dongchedi.com/auto/params-carIds-x-534
+lib_camry,丰田 凯美瑞 2027款 2.0S 运动版,丰田,2027,ice,4915,1840,1450,2825,127,,,5,196800,https://www.dongchedi.com/auto/params-carIds-x-535
+lib_bz3,丰田 bZ3 2026款 智享家 PRO+,丰田,2026,bev,4725,1835,1475,2880,180,65.3,610,5,139800,https://www.dongchedi.com/auto/params-carIds-x-6126
+lib_avalon,丰田 亚洲龙 2027款 2.0L CVT 豪华版,丰田,2027,ice,5055,1850,1450,2870,127,,,5,208800,https://www.dongchedi.com/auto/params-carIds-x-3068
+lib_corolla_hev,丰田 卡罗拉 2026款 智能电混双擎 1.8L E-CVT先锋版,丰田,2026,hev,4710,1780,1435,2750,72,,,5,126800,https://www.dongchedi.com/auto/params-carIds-254666
+lib_crv_hev,本田CR-V 2027款 全能荣耀款 电混 2.0L 两驱风尚版,本田,2027,hev,4703,1866,1680,2701,110,,,5,166900,https://www.dongchedi.com/auto/params-carIds-264064
+lib_es300h,雷克萨斯ES 2026款 300h,雷克萨斯,2026,hev,5140,1920,1555,2950,112,,,5,299900,https://www.dongchedi.com/auto/params-carIds-256836
+lib_avalon_hev,丰田 亚洲龙 2027款 智能电混双擎 2.0L E-CVT 臻选版,丰田,2027,hev,5055,1850,1450,2870,112,,,5,206800,https://www.dongchedi.com/auto/params-carIds-263982
+lib_id3_gtx,大众ID.3 2026款 聪明款 出众版GTX套件款,大众,2026,bev,4266,1778,1568,2765,125,53.6,451,5,148388,https://www.dongchedi.com/auto/params-carIds-249189
+lib_smart1,smart精灵#1 2026款 灵动长续航版,smart,2026,bev,4270,1822,1636,2750,175,66,545,5,174900,https://www.dongchedi.com/auto/params-carIds-248879
+lib_bz3x,丰田 铂智3X 2026款 610 Max,丰田,2026,bev,4600,1850,1645,2765,165,67.92,610,5,159800,https://www.dongchedi.com/auto/params-carIds-258498
+lib_911_carrera,保时捷911 2026款 Carrera 3.0T,保时捷,2026,ice,4542,1852,1302,2450,290,,,4,1468000,https://www.dongchedi.com/auto/params-carIds-252828
+lib_rs6_performance,奥迪RS 6 2025款 RS 6 4.0T Avant Performance,奥迪,2025,ice,4995,1951,1483,2930,463,,,5,1453800,https://www.dongchedi.com/auto/params-carIds-252073
+lib_amg_gt63,奔驰 AMG GT 2026款 AMG GT 63 4MATIC+,奔驰,2026,ice,4729,1984,1357,2700,430,,,4,1924800,https://www.dongchedi.com/auto/params-carIds-253690
+lib_civic,本田 思域 2026款 240TURBO CVT 智趣PLUS版,本田,2026,ice,4685,1802,1415,2735,134,,,5,109900,https://www.dongchedi.com/auto/params-carIds-258082
+lib_mazda3,马自达3 昂克赛拉 2025款 1.5L 自动质悦版,马自达,2025,ice,4662,1797,1445,2726,86,,,5,99900,https://www.dongchedi.com/auto/params-carIds-250310

@@ -1,0 +1,76 @@
+{
+  "candidate_id": "sales_r023",
+  "series_id": "9268",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9268&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:12.976871+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1031737,
+  "sha256": "8f2384ae7f90a894e79f1e4b21d2a2ce96419edb28d75c27089b3cc81ac26826",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260860",
+      "car_year": "2027",
+      "car_name": "540舒享版",
+      "official_price": "9.98万"
+    },
+    {
+      "car_id": "260861",
+      "car_year": "2027",
+      "car_name": "540悦享版",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "258688",
+      "car_year": "2027",
+      "car_name": "540激光雷达版",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "260862",
+      "car_year": "2027",
+      "car_name": "610悦享版",
+      "official_price": "11.58万"
+    },
+    {
+      "car_id": "258691",
+      "car_year": "2027",
+      "car_name": "610激光雷达版",
+      "official_price": "12.58万"
+    },
+    {
+      "car_id": "246030",
+      "car_year": "2025",
+      "car_name": "510舒享版",
+      "official_price": "9.98万"
+    },
+    {
+      "car_id": "246031",
+      "car_year": "2025",
+      "car_name": "510悦享版",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "246041",
+      "car_year": "2025",
+      "car_name": "510激光雷达版",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "246042",
+      "car_year": "2025",
+      "car_name": "600悦享版",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "246044",
+      "car_year": "2025",
+      "car_name": "600激光雷达版",
+      "official_price": "12.98万"
+    }
+  ]
+}

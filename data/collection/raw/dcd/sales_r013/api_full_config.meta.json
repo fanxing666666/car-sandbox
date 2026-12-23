@@ -1,0 +1,40 @@
+{
+  "candidate_id": "sales_r013",
+  "series_id": "26044",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26044&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:56.292640+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 670479,
+  "sha256": "c29d9a93041fe612a56370acb533a20de5f603540042d55dbd0d367cc8bda451",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257698",
+      "car_year": "2026",
+      "car_name": "Hi4 Max 五座版",
+      "official_price": "20.98万"
+    },
+    {
+      "car_id": "261139",
+      "car_year": "2026",
+      "car_name": "Hi4 Pro 六座版",
+      "official_price": "21.18万"
+    },
+    {
+      "car_id": "261037",
+      "car_year": "2026",
+      "car_name": "Hi4 Max 六座版",
+      "official_price": "22.18万"
+    },
+    {
+      "car_id": "257697",
+      "car_year": "2026",
+      "car_name": "Hi4 Ultra 六座版",
+      "official_price": "23.18万"
+    }
+  ]
+}

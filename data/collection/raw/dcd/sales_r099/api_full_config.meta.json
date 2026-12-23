@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r099",
+  "series_id": "26133",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26133&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:56.610373+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 679743,
+  "sha256": "c122096e87713739c4107c42bd658856c7c31a3a4c6f89edfde0db895efb917a",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "258567",
+      "car_year": "2026",
+      "car_name": "Pure",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "262018",
+      "car_year": "2026",
+      "car_name": "Neo",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "262019",
+      "car_year": "2026",
+      "car_name": "Pro",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "262393",
+      "car_year": "2026",
+      "car_name": "Pro领航版",
+      "official_price": "14.49万"
+    },
+    {
+      "car_id": "262020",
+      "car_year": "2026",
+      "car_name": "Max",
+      "official_price": "14.99万"
+    }
+  ]
+}

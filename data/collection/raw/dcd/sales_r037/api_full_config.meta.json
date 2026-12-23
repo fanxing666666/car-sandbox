@@ -1,0 +1,94 @@
+{
+  "candidate_id": "sales_r037",
+  "series_id": "4857",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4857&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:31.484596+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1389956,
+  "sha256": "3adc80f01efb7d3bd0e72f99741377c0db49f4aaa1a904c914a2b96fd20c8505",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257975",
+      "car_year": "2026",
+      "car_name": "i-HEV智擎混动 1.5T 凌云版",
+      "official_price": "14.57万"
+    },
+    {
+      "car_id": "257973",
+      "car_year": "2026",
+      "car_name": "i-HEV智擎混动 1.5T 星汉版",
+      "official_price": "15.37万"
+    },
+    {
+      "car_id": "257974",
+      "car_year": "2026",
+      "car_name": "i-HEV智擎混动 1.5T 望舒版",
+      "official_price": "15.97万"
+    },
+    {
+      "car_id": "251747",
+      "car_year": "2026",
+      "car_name": "2.0TD 高功自动两驱东方曜霄汉版",
+      "official_price": "15.87万"
+    },
+    {
+      "car_id": "251746",
+      "car_year": "2026",
+      "car_name": "2.0TD 高功自动两驱东方曜揽星版",
+      "official_price": "16.87万"
+    },
+    {
+      "car_id": "251745",
+      "car_year": "2026",
+      "car_name": "2.0TD 高功自动四驱东方曜望月版",
+      "official_price": "17.97万"
+    },
+    {
+      "car_id": "255980",
+      "car_year": "2026",
+      "car_name": "2.0TD 长风越山版",
+      "official_price": "13.97万"
+    },
+    {
+      "car_id": "255909",
+      "car_year": "2026",
+      "car_name": "2.0TD 长风青云版",
+      "official_price": "14.77万"
+    },
+    {
+      "car_id": "245315",
+      "car_year": "2025",
+      "car_name": "2.0TD 两驱行云版",
+      "official_price": "15.67万"
+    },
+    {
+      "car_id": "98891",
+      "car_year": "2024",
+      "car_name": "油混 1.5T 星云版",
+      "official_price": "15.97万"
+    },
+    {
+      "car_id": "95790",
+      "car_year": "2024",
+      "car_name": "油混 1.5T 星河版",
+      "official_price": "16.77万"
+    },
+    {
+      "car_id": "94113",
+      "car_year": "2024",
+      "car_name": "油混 1.5T 天宫版",
+      "official_price": "17.77万"
+    },
+    {
+      "car_id": "98720",
+      "car_year": "2024",
+      "car_name": "2.0TD DCT EVO两驱长风版",
+      "official_price": "14.77万"
+    }
+  ]
+}

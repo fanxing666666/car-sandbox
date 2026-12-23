@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r011",
+  "series_id": "5248",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5248&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:52.798795+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 948473,
+  "sha256": "e63c11a2a03ccd63972b832db2ff60c5b225774095462101ab8b66983df5e04d",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "256906",
+      "car_year": "2026",
+      "car_name": "540KM 领先型",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "258915",
+      "car_year": "2026",
+      "car_name": "540KM 超越型",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "258916",
+      "car_year": "2026",
+      "car_name": "630KM 超越型",
+      "official_price": "14.29万"
+    },
+    {
+      "car_id": "256910",
+      "car_year": "2026",
+      "car_name": "630KM 卓越型",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "245073",
+      "car_year": "2025",
+      "car_name": "智驾版 430KM 领先型",
+      "official_price": "11.58万"
+    },
+    {
+      "car_id": "245072",
+      "car_year": "2025",
+      "car_name": "智驾版 430KM 超越型",
+      "official_price": "12.28万"
+    },
+    {
+      "car_id": "245071",
+      "car_year": "2025",
+      "car_name": "智驾版 510KM 领先型",
+      "official_price": "12.58万"
+    },
+    {
+      "car_id": "245070",
+      "car_year": "2025",
+      "car_name": "智驾版 510KM 超越型",
+      "official_price": "13.58万"
+    },
+    {
+      "car_id": "244463",
+      "car_year": "2025",
+      "car_name": "智驾版 510KM 卓越型",
+      "official_price": "14.58万"
+    }
+  ]
+}

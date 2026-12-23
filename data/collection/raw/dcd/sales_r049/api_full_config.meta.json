@@ -1,0 +1,76 @@
+{
+  "candidate_id": "sales_r049",
+  "series_id": "5369",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5369&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:51.332046+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 984969,
+  "sha256": "bf45cdc5ff2be6a31da202b1d0f79cd8d110ba4cd5374328afd43c5c7f172276",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "252252",
+      "car_year": "2026",
+      "car_name": "2.0L CVT舒适版",
+      "official_price": "13.28万"
+    },
+    {
+      "car_id": "264093",
+      "car_year": "2026",
+      "car_name": "2.0L CVT光辉版",
+      "official_price": "13.58万"
+    },
+    {
+      "car_id": "252253",
+      "car_year": "2026",
+      "car_name": "2.0L CVT舒适PLUS版",
+      "official_price": "13.78万"
+    },
+    {
+      "car_id": "252255",
+      "car_year": "2026",
+      "car_name": "2.0L CVT豪华版",
+      "official_price": "14.98万"
+    },
+    {
+      "car_id": "252254",
+      "car_year": "2026",
+      "car_name": "2.0L CVT豪华PLUS版",
+      "official_price": "15.58万"
+    },
+    {
+      "car_id": "252259",
+      "car_year": "2026",
+      "car_name": "2.0L 智能电混双擎 领先版",
+      "official_price": "14.58万"
+    },
+    {
+      "car_id": "252258",
+      "car_year": "2026",
+      "car_name": "2.0L 智能电混双擎 领先PLUS版",
+      "official_price": "15.08万"
+    },
+    {
+      "car_id": "252261",
+      "car_year": "2026",
+      "car_name": "2.0L 智能电混双擎 豪华版",
+      "official_price": "15.98万"
+    },
+    {
+      "car_id": "252260",
+      "car_year": "2026",
+      "car_name": "2.0L 智能电混双擎 豪华PLUS版",
+      "official_price": "16.58万"
+    },
+    {
+      "car_id": "252262",
+      "car_year": "2026",
+      "car_name": "2.0L 智能电混双擎 尊贵版",
+      "official_price": "17.28万"
+    }
+  ]
+}

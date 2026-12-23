@@ -1,0 +1,86 @@
+﻿id,name,brand,year,energy_type,length_mm,width_mm,height_mm,wheelbase_mm,power_kw,battery_kwh,range_cltc_km,seats,price_cny,source_url
+lib_dcd_20154,吉利银河 星愿 2026款 480km 探索+版,吉利银河,2026,bev,4135,1805,1570,2650,85,47.14,480,5,94800,https://www.dongchedi.com/auto/params-carIds-259296
+lib_dcd_9689,比亚迪 元UP 2027款 飞驰版 501KM卓越型,比亚迪,2027,bev,4310,1830,1675,2620,70,51.13,501,5,104800,https://www.dongchedi.com/auto/params-carIds-263122
+lib_dcd_4363,特斯拉 Model Y 2027款 长续航全轮驱动版,特斯拉,2027,bev,4797,1920,1624,2890,370,78.4,750,5,313500,https://www.dongchedi.com/auto/params-carIds-263434
+lib_dcd_9267,零跑汽车 零跑A10 2026款 505S,零跑汽车,2026,bev,4270,1810,1635,2605,90,53,505,5,92800,https://www.dongchedi.com/auto/params-carIds-263785
+lib_dcd_25557,理想汽车 理想i6 2026款 四驱 标准版,理想汽车,2026,bev,4950,1935,1655,3000,400,96,710,5,269800,https://www.dongchedi.com/auto/params-carIds-262900
+lib_dcd_25634,长安启源Q05 2027款 506 畅享版,长安启源,2027,bev,4435,1855,1595,2735,120,51.9,506,5,101900,https://www.dongchedi.com/auto/params-carIds-263724
+lib_dcd_25339,小米汽车 小米澎程N90 2026款 Max,小米汽车,2026,erev,5285,1998,1825,3080,310,76,464,7,269900,https://www.dongchedi.com/auto/params-carIds-260898
+lib_dcd_5382,丰田 卡罗拉锐放 2026款 2.0L 智能电混双擎 豪华版,丰田,2026,hev,4460,1825,1625,2640,116,,,5,159800,https://www.dongchedi.com/auto/params-carIds-253245
+lib_dcd_5248,比亚迪 元PLUS 2026款 630KM 卓越型,比亚迪,2026,bev,4665,1895,1675,2770,240,68.547,630,5,149900,https://www.dongchedi.com/auto/params-carIds-256910
+lib_dcd_5008,比亚迪 海豚 2025款 智驾版 520KM骑士版,比亚迪,2025,bev,4280,1770,1570,2700,150,60.48,520,5,125800,https://www.dongchedi.com/auto/params-carIds-243300
+lib_dcd_26044,哈弗 长城H10 2026款 Hi4 Ultra 六座版,哈弗,2026,phev,5299,2050,1970,3000,320,42.8,227,6,231800,https://www.dongchedi.com/auto/params-carIds-257697
+lib_dcd_26039,五菱汽车 缤果Pro 2026款 403km 旗舰宁德版,五菱汽车,2026,bev,4050,1758,1580,2560,65,37.9,403,5,73800,https://www.dongchedi.com/auto/params-carIds-264751
+lib_dcd_6025,吉利汽车 博越L 2027款 第四代 i-HEV 1.5TD 千里远行,吉利汽车,2027,hev,4713,1910,1700,2785,120,,,5,136900,https://www.dongchedi.com/auto/params-carIds-262993
+lib_dcd_25225,小鹏汽车 小鹏MONA L03 2026款 纯电 625 Ultra SE,小鹏汽车,2026,bev,4650,1920,1600,2850,183,69,625,5,156800,https://www.dongchedi.com/auto/params-carIds-257680
+lib_dcd_546,丰田 RAV4荣放 2027款 双擎 2.5L 四驱旗舰版,丰田,2027,hev,4620,1855,1680,2690,136,,,5,228800,https://www.dongchedi.com/auto/params-carIds-264239
+lib_dcd_25643,埃安 AION i60 2027款 1738 激光雷达版,埃安,2027,erev,4685,1876,1690,2775,160,45.37,350,5,142800,https://www.dongchedi.com/auto/params-carIds-263008
+lib_dcd_26149,小鹏汽车 小鹏MONA L05 2027款 纯电 635 Ultra SE,小鹏汽车,2027,bev,4870,1930,1636,2940,183,71.1,635,5,176800,https://www.dongchedi.com/auto/params-carIds-263231
+lib_dcd_3504,比亚迪 宋Pro DM 2026款 DM-i 飞驰版 301KM 卓越型,比亚迪,2026,phev,4735,1860,1690,2712,120,34.27,301,5,132900,https://www.dongchedi.com/auto/params-carIds-258090
+lib_dcd_25400,比亚迪 海狮06EV 2026款 710远航旗舰版,比亚迪,2026,bev,4810,1920,1675,2820,270,82.73,710,5,179900,https://www.dongchedi.com/auto/params-carIds-256467
+lib_dcd_25678,奇瑞QQ QQ3 EV 2026款 420摩登版,奇瑞QQ,2026,bev,4229,1812,1573,2700,90,41.28,420,5,88900,https://www.dongchedi.com/auto/params-carIds-262367
+lib_dcd_9268,零跑汽车 零跑B10 2027款 610激光雷达版,零跑汽车,2027,bev,4515,1885,1655,2735,185,69.7,610,5,125800,https://www.dongchedi.com/auto/params-carIds-258691
+lib_dcd_5828,MG4 2026款 改款 半固态安芯版,MG,2026,bev,4395,1842,1551,2750,120,53.9,530,5,102800,https://www.dongchedi.com/auto/params-carIds-257841
+lib_dcd_9307,零跑汽车 零跑C10 2027款 增程式 290激光雷达版,零跑汽车,2027,erev,4749,1900,1680,2825,200,38.7,290,5,135800,https://www.dongchedi.com/auto/params-carIds-257657
+lib_dcd_25401,ARCFOX极狐 极狐 贝塔T1 2026款 530MAX换电版,ARCFOX极狐,2026,bev,4375,1860,1572,2770,95,54,530,5,100000,https://www.dongchedi.com/auto/params-carIds-264309
+lib_dcd_25559,方程豹 钛7 PHEV 2026款 300KM四驱Ultra版,方程豹,2026,phev,4999,1995,1865,2920,360,50,300,5,225800,https://www.dongchedi.com/auto/params-carIds-262288
+lib_dcd_4567,北京越野BJ30 2027款 旅行家 1.5T DHT混动高光版,北京越野,2027,hev,4730,1910,1790,2820,116,,,5,139900,https://www.dongchedi.com/auto/params-carIds-260119
+lib_dcd_25994,方程豹 钛7 EV 2026款 675KM四驱闪充版,方程豹,2026,bev,4999,1995,1865,2920,515,105.7,675,5,239800,https://www.dongchedi.com/auto/params-carIds-256887
+lib_dcd_26012,MG 07 EV 2026款 845 旗舰版,MG,2026,bev,4886,1900,1485,2825,235,91,845,5,159900,https://www.dongchedi.com/auto/params-carIds-261406
+lib_dcd_5952,比亚迪 海鸥 2027款 智趣版,比亚迪,2027,bev,4205,1810,1570,2650,95,39.2,420,5,99900,https://www.dongchedi.com/auto/params-carIds-261005
+lib_dcd_25139,比亚迪 海狮05EV 2026款 630智航版,比亚迪,2026,bev,4620,1860,1630,2770,240,68.55,630,5,145900,https://www.dongchedi.com/auto/params-carIds-255254
+lib_dcd_4857,吉利汽车 星越L 2026款 2.0TD 高功自动四驱东方曜望月版,吉利汽车,2026,ice,4795,1895,1689,2845,200,,,5,179700,https://www.dongchedi.com/auto/params-carIds-251745
+lib_dcd_26077,荣威 家越07 2026款 651纯电激光雷达智尊版,荣威,2026,bev,4900,1910,1753,2908,245,80.6,651,5,157800,https://www.dongchedi.com/auto/params-carIds-263849
+lib_dcd_4563,哈弗 长城大狗 2026款 2.0T 四驱 中华田园犬领航版,哈弗,2026,ice,4620,1890,1780,2738,175,,,5,158900,https://www.dongchedi.com/auto/params-carIds-263271
+lib_dcd_26052,大众 ID.AURA T6 2026款 660 Ultra 激光雷达版,大众,2026,bev,4811,1879,1648,2836,170,77.5,660,5,166900,https://www.dongchedi.com/auto/params-carIds-257754
+lib_dcd_10213,深蓝汽车 深蓝S05 2027款 620智臻激光版,深蓝汽车,2027,bev,4620,1900,1600,2880,200,68.82,620,5,151900,https://www.dongchedi.com/auto/params-carIds-261271
+lib_dcd_404,大众 途观L 2027款 Pro 380TSI 四驱旗舰版,大众,2027,ice,4735,1859,1682,2791,162,,,5,266800,https://www.dongchedi.com/auto/params-carIds-262659
+lib_dcd_26377,小米汽车 小米澎程N70 2026款 Max版,小米汽车,2026,erev,4960,1998,1765,2950,310,76,505,5,239900,https://www.dongchedi.com/auto/params-carIds-260982
+lib_dcd_26152,吉利银河 银河TT 2026款 Ultra,吉利银河,2026,bev,4999,1919,1479,2920,425,75.2,650,5,195900,https://www.dongchedi.com/auto/params-carIds-258719
+lib_dcd_26051,长安启源Q06 2027款 670 双电机智享型,长安启源,2027,bev,4837,1970,1670,2940,330,80.02,670,5,169900,https://www.dongchedi.com/auto/params-carIds-263220
+lib_dcd_25116,firefly萤火虫 2026款 420km glow rod收藏版,firefly萤火虫,2026,bev,4003,1781,1557,2615,120,42.1,420,5,181800,https://www.dongchedi.com/auto/params-carIds-265148
+lib_dcd_26313,ARCFOX极狐 极狐 阿尔法T7 2026款 纯电 715 ULTRA乾崑版,ARCFOX极狐,2026,bev,5020,1996,1685,3040,227,84.8,715,5,172800,https://www.dongchedi.com/auto/params-carIds-260101
+lib_dcd_145,宝马3系 2026款 330Li 尊享型 M运动曜夜套装,宝马,2026,ice,4838,1827,1454,2961,200,,,5,338000,https://www.dongchedi.com/auto/params-carIds-255692
+lib_dcd_5369,丰田 锋兰达 2026款 2.0L 智能电混双擎 尊贵版,丰田,2026,hev,4490,1825,1625,2640,116,,,5,172800,https://www.dongchedi.com/auto/params-carIds-252262
+lib_dcd_25934,比亚迪 大唐EV 2026款 大唐盛世版,比亚迪,2026,bev,5263,1999,1790,3130,585,130.1,850,7,309900,https://www.dongchedi.com/auto/params-carIds-258890
+lib_dcd_26031,零跑汽车 零跑A05 2027款 510S,零跑汽车,2027,bev,4200,1800,1560,2605,90,53,510,5,90900,https://www.dongchedi.com/auto/params-carIds-260970
+lib_dcd_20041,小米汽车 小米YU7 2026款 四驱GT,小米汽车,2026,bev,5015,2007,1597,3000,738,101.7,705,5,389900,https://www.dongchedi.com/auto/params-carIds-256134
+lib_dcd_4172,丰田 威兰达 2026款 双擎 2.5L 四驱MAX,丰田,2026,hev,4600,1855,1680,2690,136,,,5,230800,https://www.dongchedi.com/auto/params-carIds-254047
+lib_dcd_26027,比亚迪 宋Ultra DM 2026款 DM-i 310KM卓越型,比亚迪,2026,phev,4850,1910,1670,2840,175,38,310,5,159900,https://www.dongchedi.com/auto/params-carIds-259361
+lib_dcd_1145,日产 轩逸 2026款 1.6L CVT 智驾版,日产,2026,ice,4652,1815,1450,2712,99,,,5,133900,https://www.dongchedi.com/auto/params-carIds-250718
+lib_dcd_214,奔驰E级 2026款 E 300 L  星铂版 轿车,奔驰,2026,ice,5092,1880,1493,3094,190,,,5,509800,https://www.dongchedi.com/auto/params-carIds-264112
+lib_dcd_6325,AITO问界 问界M9 2026款 纯电 Ultimate 六座版,AITO问界,2026,bev,5402,2026,1845,3236,497,120,700,6,659800,https://www.dongchedi.com/auto/params-carIds-259231
+lib_dcd_20138,比亚迪 海狮05DM 2026款 DM-i 305KM智航版,比亚迪,2026,phev,4620,1860,1630,2770,120,34.28,305,5,127900,https://www.dongchedi.com/auto/params-carIds-256868
+lib_dcd_2835,大众 探岳 2027款 探岳L 380TSI 四驱豪华Easy包,大众,2027,ice,4695,1866,1684,2791,162,,,5,259900,https://www.dongchedi.com/auto/params-carIds-264058
+lib_dcd_216,奔驰GLC 2027款 GLC 300 L 4MATIC 星铂版,奔驰,2027,ice,4826,1938,1714,2977,190,,,5,455800,https://www.dongchedi.com/auto/params-carIds-264363
+lib_dcd_1616,蔚来ES8 2026款 六座玄金揽月特别版,蔚来,2026,bev,5280,2010,1800,3130,520,102,635,6,458800,https://www.dongchedi.com/auto/params-carIds-264912
+lib_dcd_2975,吉利汽车 缤越 2027款 1.5L CVT超能MAX,吉利汽车,2027,ice,4345,1800,1609,2600,93,,,5,78800,https://www.dongchedi.com/auto/params-carIds-263411
+lib_dcd_25571,五菱汽车 缤果S 2026款 525km 旗舰款,五菱汽车,2026,bev,4265,1785,1600,2610,75,52.9,525,5,89800,https://www.dongchedi.com/auto/params-carIds-256638
+lib_dcd_2794,奇瑞 瑞虎8 2026款 第五代 豹款 鲲鹏1.6T 自动旗舰型,奇瑞,2026,ice,4725,1880,1705,2825,147,,,5,129900,https://www.dongchedi.com/auto/params-carIds-252985
+lib_dcd_25573,ARCFOX极狐 极狐 贝塔S3 2026款 535ULTRA激光换电版,ARCFOX极狐,2026,bev,4916,1900,1480,2876,159,54,535,5,125300,https://www.dongchedi.com/auto/params-carIds-264308
+lib_dcd_3476,吉利汽车 星瑞 2026款 2.0T 东方曜·望月版,吉利汽车,2026,ice,4825,1869,1469,2800,200,,,5,138700,https://www.dongchedi.com/auto/params-carIds-251742
+lib_dcd_10026,吉利银河 银河E5 2027款 635 智充激光版,吉利银河,2027,bev,4630,1920,1670,2745,245,70.01,635,5,147800,https://www.dongchedi.com/auto/params-carIds-263175
+lib_dcd_146,宝马5系 2026款 530Li 曜影限量版,宝马,2026,ice,5175,1900,1520,3105,211,,,5,468000,https://www.dongchedi.com/auto/params-carIds-264933
+lib_dcd_25922,比亚迪 宋Ultra EV 2026款 710KM卓越型,比亚迪,2026,bev,4850,1910,1670,2840,270,82.7,710,5,179900,https://www.dongchedi.com/auto/params-carIds-256584
+lib_dcd_25238,比亚迪 海豹06EV 2027款 630旗舰型,比亚迪,2027,bev,4870,1890,1495,2820,240,64.315,630,5,155900,https://www.dongchedi.com/auto/params-carIds-245370
+lib_dcd_26292,大众 ID. ERA 8X 2026款 Ultra 长续航版,大众,2026,erev,5020,1997,1750,2970,380,65.2,451,5,289800,https://www.dongchedi.com/auto/params-carIds-260067
+lib_dcd_25904,蔚来ES9 2026款 地平线特别版 6座通道,蔚来,2026,bev,5365,2029,1870,3250,520,102,600,6,628000,https://www.dongchedi.com/auto/params-carIds-258778
+lib_dcd_1462,长安CS75 2026款 PRO 1.5T DCT尊享型 7座,长安,2026,ice,4742,1870,1720,2786,141,,,7,118900,https://www.dongchedi.com/auto/params-carIds-252655
+lib_dcd_5852,奇瑞 艾瑞泽8 2027款 征服版 2.0T AT御,奇瑞,2027,ice,4780,1843,1489,2790,187,,,5,139900,https://www.dongchedi.com/auto/params-carIds-257728
+lib_dcd_25983,享界G9 2026款 纯电 Ultra+ 六座版,享界,2026,bev,5206,2050,1897,3160,437,120,701,6,549800,https://www.dongchedi.com/auto/params-carIds-261751
+lib_dcd_10170,小鹏汽车 小鹏MONA M03 2026款 610 超长续航 Ultra SE版,小鹏汽车,2026,bev,4785,1896,1445,2815,160,61.6,610,5,151800,https://www.dongchedi.com/auto/params-carIds-257524
+lib_dcd_9778,极氪 ZEEKR 7X 2027款 103kWh四驱 Ultra版,极氪,2027,bev,4825,1930,1656,2925,585,103,715,5,269800,https://www.dongchedi.com/auto/params-carIds-264176
+lib_dcd_2836,大众 途岳 2027款 新锐 300TSI 百万锐享版,大众,2027,ice,4355,1762,1605,2651,118,,,5,115900,https://www.dongchedi.com/auto/params-carIds-263816
+lib_dcd_6303,魏牌 高山 PHEV 2027款 高山9智慧版,魏牌,2027,phev,5410,1960,1890,3275,235,53.9,265,6,385800,https://www.dongchedi.com/auto/params-carIds-261849
+lib_dcd_25486,长安启源A06 2027款 800 激光旗舰版,长安启源,2027,bev,4885,1916,1496,2922,245,80.02,800,5,159900,https://www.dongchedi.com/auto/params-carIds-263486
+lib_dcd_733,吉利汽车 帝豪 2027款 i-HEV智擎混动 1.5L 登峰版,吉利汽车,2027,hev,4815,1885,1480,2755,82,,,5,97900,https://www.dongchedi.com/auto/params-carIds-256169
+lib_dcd_26487,北京越野 北汽星钽5X PHEV 2027款 285km 四驱 乾崑智驾版,北京越野,2027,phev,4865,2000,1910,2875,400,50.4,285,5,174900,https://www.dongchedi.com/auto/params-carIds-263167
+lib_dcd_25880,五菱汽车 星光L 2026款 260km 六座旗舰型,五菱汽车,2026,phev,4980,1930,1760,2950,170,37.9,260,6,135800,https://www.dongchedi.com/auto/params-carIds-258195
+lib_dcd_9266,零跑汽车 零跑B01 2027款 670激光雷达版,零跑汽车,2027,bev,4770,1880,1490,2735,185,69.7,670,5,119800,https://www.dongchedi.com/auto/params-carIds-258731
+lib_dcd_2812,宝马X3 2027款 xDrive30L 尊享型 M运动曜夜套装,宝马,2027,ice,4865,1920,1664,2975,211,,,5,398000,https://www.dongchedi.com/auto/params-carIds-262834
+lib_dcd_26082,方程豹 方程S 2026款 GT 730KM 云辇A四驱版,方程豹,2026,bev,5025,1967,1458,2960,490,92.093,730,5,239900,https://www.dongchedi.com/auto/params-carIds-263103
+lib_dcd_26133,大众 ID. ERA 5S 2026款 Max,大众,2026,phev,4836,1880,1505,2766,130,19.1,160,5,149900,https://www.dongchedi.com/auto/params-carIds-262020
+lib_dcd_25695,华境S 2027款 235km 四驱乾崑尊享鸿蒙+ 五座版,华境,2027,phev,5235,1999,1800,3105,386,41.9,235,5,204800,https://www.dongchedi.com/auto/params-carIds-264759
+lib_dcd_25399,比亚迪 海狮06DM 2026款 DM-i 310旗舰版,比亚迪,2026,phev,4810,1920,1675,2820,175,38,310,5,159900,https://www.dongchedi.com/auto/params-carIds-255263
+lib_dcd_6132,红旗H5 2026款 2.0T 自动旗领Pro版,红旗,2026,ice,4988,1875,1470,2920,165,,,5,189800,https://www.dongchedi.com/auto/params-carIds-257340
+lib_dcd_5273,宝马X5 2026款 xDrive40Li 尊享型M运动曜夜套装,宝马,2026,ice,5060,2004,1768,3105,311,,,5,748000,https://www.dongchedi.com/auto/params-carIds-255923

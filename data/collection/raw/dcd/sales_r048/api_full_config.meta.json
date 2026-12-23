@@ -1,0 +1,94 @@
+{
+  "candidate_id": "sales_r048",
+  "series_id": "145",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=145&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:49.639766+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1136245,
+  "sha256": "7ab745b2ff7e522b7ac4954a029f359d29cdb32b5ecbca2bf1315ffa38469014",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "255689",
+      "car_year": "2026",
+      "car_name": "325i M运动套装",
+      "official_price": "25.8万"
+    },
+    {
+      "car_id": "255691",
+      "car_year": "2026",
+      "car_name": "330i M运动曜夜套装",
+      "official_price": "29.8万"
+    },
+    {
+      "car_id": "255690",
+      "car_year": "2026",
+      "car_name": "325Li M运动套装",
+      "official_price": "27.8万"
+    },
+    {
+      "car_id": "255681",
+      "car_year": "2026",
+      "car_name": "330Li M运动曜夜套装",
+      "official_price": "30.8万"
+    },
+    {
+      "car_id": "256473",
+      "car_year": "2026",
+      "car_name": "330Li 马年版",
+      "official_price": "31.8万"
+    },
+    {
+      "car_id": "255692",
+      "car_year": "2026",
+      "car_name": "330Li 尊享型 M运动曜夜套装",
+      "official_price": "33.8万"
+    },
+    {
+      "car_id": "93944",
+      "car_year": "2025",
+      "car_name": "325i M运动套装",
+      "official_price": "31.99万"
+    },
+    {
+      "car_id": "247742",
+      "car_year": "2025",
+      "car_name": "330i 50周年限量版",
+      "official_price": "34.49万"
+    },
+    {
+      "car_id": "93945",
+      "car_year": "2025",
+      "car_name": "330i M运动曜夜套装",
+      "official_price": "35.99万"
+    },
+    {
+      "car_id": "93948",
+      "car_year": "2025",
+      "car_name": "325Li M运动套装",
+      "official_price": "33.99万"
+    },
+    {
+      "car_id": "246939",
+      "car_year": "2025",
+      "car_name": "330Li 50周年限量版",
+      "official_price": "35.99万"
+    },
+    {
+      "car_id": "93951",
+      "car_year": "2025",
+      "car_name": "330Li M运动曜夜套装",
+      "official_price": "36.99万"
+    },
+    {
+      "car_id": "110021",
+      "car_year": "2025",
+      "car_name": "330Li 尊享型 M运动曜夜套装",
+      "official_price": "39.99万"
+    }
+  ]
+}

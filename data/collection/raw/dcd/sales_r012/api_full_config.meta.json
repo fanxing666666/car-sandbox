@@ -1,0 +1,34 @@
+{
+  "candidate_id": "sales_r012",
+  "series_id": "5008",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5008&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:54.662048+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 498391,
+  "sha256": "9cc81b9d10900aaeaa05600809f97779dd2a57a2b03a619ee5360e644abf5ee3",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "243298",
+      "car_year": "2025",
+      "car_name": "智驾版 420KM自由版",
+      "official_price": "9.98万"
+    },
+    {
+      "car_id": "243299",
+      "car_year": "2025",
+      "car_name": "智驾版 410KM时尚版",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "243300",
+      "car_year": "2025",
+      "car_name": "智驾版 520KM骑士版",
+      "official_price": "12.58万"
+    }
+  ]
+}

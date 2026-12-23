@@ -1,0 +1,40 @@
+{
+  "candidate_id": "sales_r050",
+  "series_id": "25934",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25934&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:52.905202+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 629184,
+  "sha256": "f233d45271ca326fb0e75ca05c02aae6277a190f332c3972d5e86be45f1d1aea",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "255542",
+      "car_year": "2026",
+      "car_name": "800KM后驱激光雷达尊荣型",
+      "official_price": "23.99万"
+    },
+    {
+      "car_id": "256135",
+      "car_year": "2026",
+      "car_name": "950KM后驱激光雷达旗舰型",
+      "official_price": "26.99万"
+    },
+    {
+      "car_id": "256137",
+      "car_year": "2026",
+      "car_name": "850KM四驱激光雷达旗舰型",
+      "official_price": "28.99万"
+    },
+    {
+      "car_id": "258890",
+      "car_year": "2026",
+      "car_name": "大唐盛世版",
+      "official_price": "30.99万"
+    }
+  ]
+}

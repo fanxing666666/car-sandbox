@@ -1,0 +1,101 @@
+﻿rank,series_id,brand,series_name,sales_count,dcd_price_range,existing_library_ids,decision
+1,20154,吉利银河,星愿,58527,6.18-9.18万,,missing_fetch_candidate
+2,9689,比亚迪,元UP,35836,6.98-10.48万,,missing_fetch_candidate
+3,4363,特斯拉,Model Y,35339,26.35-36.90万,,missing_fetch_candidate
+4,4499,五菱汽车,五菱宏光MINIEV,28711,3.28-5.28万,,missing_fetch_candidate
+5,9267,零跑汽车,零跑A10,24036,6.58-9.28万,,missing_fetch_candidate
+6,25557,理想汽车,理想i6,21854,24.98-26.98万,,missing_fetch_candidate
+7,25634,长安启源,长安启源Q05,20384,6.99-10.99万,,missing_fetch_candidate
+8,25339,小米汽车,小米澎程N90,20038,26.99-29.99万,,missing_fetch_candidate
+9,3762,特斯拉,Model 3,19252,23.55-33.95万,lib_model3,skip_existing_series
+10,5382,丰田,卡罗拉锐放,18762,9.38-12.68万,,missing_fetch_candidate
+11,5248,比亚迪,元PLUS,18650,10.98-14.99万,,missing_fetch_candidate
+12,5008,比亚迪,海豚,17902,9.18-11.78万,,missing_fetch_candidate
+13,26044,哈弗,长城H10,16820,20.18-22.38万,,missing_fetch_candidate
+14,26039,五菱汽车,缤果Pro,16713,5.68-7.38万,,missing_fetch_candidate
+15,6025,吉利汽车,博越L,15776,9.29-12.99万,,missing_fetch_candidate
+16,25225,小鹏汽车,小鹏MONA L03,15693,12.38-15.68万,,missing_fetch_candidate
+17,546,丰田,RAV4荣放,15389,14.68-20.58万,,missing_fetch_candidate
+18,25643,埃安,AION i60,15078,8.28-12.98万,,missing_fetch_candidate
+19,26149,小鹏汽车,小鹏MONA L05,15050,13.95-17.18万,,missing_fetch_candidate
+20,3504,比亚迪,宋Pro DM,14896,9.58-12.99万,,missing_fetch_candidate
+21,25400,比亚迪,海狮06EV,14369,14.38-17.99万,,missing_fetch_candidate
+22,25678,奇瑞QQ,QQ3 EV,14275,5.89-9.69万,,missing_fetch_candidate
+23,9268,零跑汽车,零跑B10,14178,9.28-12.58万,,missing_fetch_candidate
+24,5828,MG,MG4,13782,6.58-9.58万,,missing_fetch_candidate
+25,9307,零跑汽车,零跑C10,13409,11.88-14.13万,,missing_fetch_candidate
+26,535,丰田,凯美瑞,13235,13.18-21.98万,lib_camry,skip_existing_series
+27,25401,ARCFOX极狐,极狐 贝塔T1,13144,6.98-9.10万,,missing_fetch_candidate
+28,25559,方程豹,钛7 PHEV,13032,17.28-22.58万,,missing_fetch_candidate
+29,8956,奔腾,奔腾小马,12522,3.79-5.49万,,missing_fetch_candidate
+30,4567,北京越野,北京越野BJ30,12481,6.99-10.99万,,missing_fetch_candidate
+31,25994,方程豹,钛7 EV,12234,19.98-23.48万,,missing_fetch_candidate
+32,26012,MG,MG 07 EV,11743,11.39-15.69万,,missing_fetch_candidate
+33,5952,比亚迪,海鸥,11695,6.39-9.99万,,missing_fetch_candidate
+34,6187,小米汽车,小米SU7,11605,21.99-30.39万,lib_su7pro,skip_existing_series
+35,393,大众,朗逸,11548,5.99-8.69万,lib_lavida,skip_existing_series
+36,25139,比亚迪,海狮05EV,11423,11.78-14.59万,,missing_fetch_candidate
+37,4857,吉利汽车,星越L,11400,12.47-16.47万,,missing_fetch_candidate
+38,26077,荣威,家越07,11327,11.98-14.98万,,missing_fetch_candidate
+39,4563,哈弗,长城大狗,11184,9.09-12.59万,,missing_fetch_candidate
+40,26052,大众,ID.AURA T6,11010,12.99-16.69万,,missing_fetch_candidate
+41,10213,深蓝汽车,深蓝S05,10847,11.09-14.29万,,missing_fetch_candidate
+42,404,大众,途观L,10522,11.48-19.48万,,missing_fetch_candidate
+43,26377,小米汽车,小米澎程N70,10506,20.99-23.99万,,missing_fetch_candidate
+44,26152,吉利银河,银河TT,10491,12.99-18.59万,,missing_fetch_candidate
+45,26051,长安启源,长安启源Q06,10403,13.59-16.59万,,missing_fetch_candidate
+46,25116,firefly萤火虫,firefly萤火虫,10367,11.98-18.18万,,missing_fetch_candidate
+47,26313,ARCFOX极狐,极狐 阿尔法T7,10321,13.28-16.88万,,missing_fetch_candidate
+48,145,宝马,宝马3系,10207,20.80-31.99万,,missing_fetch_candidate
+49,5369,丰田,锋兰达,10094,9.38-13.38万,,missing_fetch_candidate
+50,25934,比亚迪,大唐EV,10018,23.99-30.99万,,missing_fetch_candidate
+51,414,大众,速腾,9844,6.78-13.19万,lib_sagitar,skip_existing_series
+52,8987,丰田,铂智3X,9251,9.48-14.48万,lib_bz3x,skip_existing_series
+53,26031,零跑汽车,零跑A05,9204,6.39-9.09万,,missing_fetch_candidate
+54,20041,小米汽车,小米YU7,9105,23.35-38.99万,,missing_fetch_candidate
+55,4172,丰田,威兰达,9021,13.88-19.98万,,missing_fetch_candidate
+56,398,大众,帕萨特,8821,10.95-25.48万,lib_passat,skip_existing_series
+57,26027,比亚迪,宋Ultra DM,8802,12.99-15.99万,,missing_fetch_candidate
+58,1145,日产,轩逸,8665,6.00-14.19万,,missing_fetch_candidate
+59,214,奔驰,奔驰E级,8552,25.38-40.38万,,missing_fetch_candidate
+60,6325,AITO问界,问界M9,8548,47.98-65.98万,,missing_fetch_candidate
+61,20138,比亚迪,海狮05DM,8230,9.79-12.79万,,missing_fetch_candidate
+62,542,丰田,卡罗拉,8136,8.08-15.58万,lib_corolla_hev,skip_existing_series
+63,2835,大众,探岳,7904,13.19-20.49万,,missing_fetch_candidate
+64,5845,理想汽车,理想L6,7826,24.98万,lib_l6_ultra51,skip_existing_series
+65,280,本田,本田CR-V,7769,13.79-20.69万,lib_crv_hev,skip_existing_series
+66,415,大众,迈腾,7756,11.99-20.69万,lib_magotan,skip_existing_series
+67,216,奔驰,奔驰GLC,7746,24.58-35.68万,,missing_fetch_candidate
+68,4802,比亚迪,秦PLUS DM,7671,7.48-9.79万,lib_qinplus_dmi220,skip_existing_series
+69,1616,蔚来,蔚来ES8,7499,38.28-45.88万,,missing_fetch_candidate
+70,2975,吉利汽车,缤越,7334,5.88-8.58万,,missing_fetch_candidate
+71,25571,五菱汽车,缤果S,7252,5.98-8.28万,,missing_fetch_candidate
+72,2794,奇瑞,瑞虎8,7167,7.99-11.99万,,missing_fetch_candidate
+73,25573,ARCFOX极狐,极狐 贝塔S3,7119,7.78-10.88万,,missing_fetch_candidate
+74,3068,丰田,亚洲龙,7018,12.68-20.48万,lib_avalon_hev,skip_existing_series
+75,3476,吉利汽车,星瑞,6959,9.37-13.97万,,missing_fetch_candidate
+76,10026,吉利银河,银河E5,6933,9.18-16.48万,,missing_fetch_candidate
+77,9113,哈弗,哈弗猛龙PHEV,6923,13.08-17.38万,lib_haval_ximo_150,skip_existing_series
+78,146,宝马,宝马5系,6793,29.50-46.80万,,missing_fetch_candidate
+79,6148,吉利银河,熊猫,6775,3.49-4.39万,,missing_fetch_candidate
+80,25922,比亚迪,宋Ultra EV,6651,15.19-17.99万,,missing_fetch_candidate
+81,25238,比亚迪,海豹06EV,6531,10.98-15.59万,,missing_fetch_candidate
+82,26292,大众,ID. ERA 8X,6508,20.68-26.98万,,missing_fetch_candidate
+83,25904,蔚来,蔚来ES9,6406,49.80-62.80万,,missing_fetch_candidate
+84,1462,长安,长安CS75,6257,8.59-10.69万,,missing_fetch_candidate
+85,5852,奇瑞,艾瑞泽8,6179,8.79-12.89万,,missing_fetch_candidate
+86,25983,享界,享界G9,6084,42.98-54.98万,,missing_fetch_candidate
+87,10170,小鹏汽车,小鹏MONA M03,6037,11.98-15.18万,,missing_fetch_candidate
+88,9778,极氪,ZEEKR 7X,5950,22.98-26.98万,,missing_fetch_candidate
+89,2836,大众,途岳,5903,5.99-14.86万,,missing_fetch_candidate
+90,6303,魏牌,高山 PHEV,5881,25.88-37.98万,,missing_fetch_candidate
+91,25486,长安启源,长安启源A06,5651,10.99-15.69万,,missing_fetch_candidate
+92,733,吉利汽车,帝豪,5640,5.29-8.89万,,missing_fetch_candidate
+93,26487,北京越野,北汽星钽5X PHEV,5531,13.49-17.49万,,missing_fetch_candidate
+94,25880,五菱汽车,星光L,5388,10.98-13.28万,,missing_fetch_candidate
+95,9266,零跑汽车,零跑B01,5156,8.88-11.98万,,missing_fetch_candidate
+96,10125,零跑汽车,零跑C16,5107,14.38-17.38万,lib_c16_280_6,skip_existing_series
+97,2812,宝马,宝马X3,5093,26.80-33.70万,,missing_fetch_candidate
+98,26082,方程豹,方程S,5032,18.99-23.99万,,missing_fetch_candidate
+99,26133,大众,ID. ERA 5S,5007,8.99-11.99万,,missing_fetch_candidate
+100,25695,华境,华境S,5003,14.98-19.68万,,missing_fetch_candidate

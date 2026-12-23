@@ -1,0 +1,58 @@
+{
+  "candidate_id": "sales_r101",
+  "series_id": "25399",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25399&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:10:23.983935+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 868900,
+  "sha256": "99b05de4fda8eeb174d358091388af4805f5eecd3dc2cb4c5e9afea4f0660fa9",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "259194",
+      "car_year": "2026",
+      "car_name": "DM-i 205领航版",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "258525",
+      "car_year": "2026",
+      "car_name": "DM-i 205领航Pro版",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "256872",
+      "car_year": "2026",
+      "car_name": "DM-i 310远航版",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "255263",
+      "car_year": "2026",
+      "car_name": "DM-i 310旗舰版",
+      "official_price": "15.99万"
+    },
+    {
+      "car_id": "250167",
+      "car_year": "2025",
+      "car_name": "DM-i 132KM领航版",
+      "official_price": "13.98万"
+    },
+    {
+      "car_id": "250168",
+      "car_year": "2025",
+      "car_name": "DM-i 205KM领航Pro版",
+      "official_price": "14.68万"
+    },
+    {
+      "car_id": "250169",
+      "car_year": "2025",
+      "car_name": "DM-i 205KM领航Plus版",
+      "official_price": "15.68万"
+    }
+  ]
+}

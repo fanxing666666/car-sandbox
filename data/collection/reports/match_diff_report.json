@@ -1,0 +1,361 @@
+{
+  "before_count": 15,
+  "after_count": 27,
+  "cases": [
+    {
+      "label": "紧凑纯电 A 级",
+      "before_scope": {
+        "energy_type": "bev",
+        "group": "electric",
+        "level": "same_type",
+        "candidates": 4,
+        "degraded": false
+      },
+      "after_scope": {
+        "energy_type": "bev",
+        "group": "electric",
+        "level": "same_type",
+        "candidates": 7,
+        "degraded": false
+      },
+      "before_top3": [
+        {
+          "id": "lib_bz3",
+          "name": "丰田 bZ3 2026款 智享家 PRO+",
+          "similarity": 0.9159
+        },
+        {
+          "id": "lib_model3",
+          "name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+          "similarity": 0.828
+        },
+        {
+          "id": "lib_su7pro",
+          "name": "小米SU7 2026款 后驱Pro版",
+          "similarity": 0.7479
+        }
+      ],
+      "after_top3": [
+        {
+          "id": "lib_bz3",
+          "name": "丰田 bZ3 2026款 智享家 PRO+",
+          "similarity": 0.9159
+        },
+        {
+          "id": "lib_bz3x",
+          "name": "丰田 铂智3X 2026款 610 Max",
+          "similarity": 0.9085
+        },
+        {
+          "id": "lib_smart1",
+          "name": "smart精灵#1 2026款 灵动长续航版",
+          "similarity": 0.8856
+        }
+      ],
+      "old_candidates_scored_before": 4,
+      "old_candidates_still_scored_after": 4,
+      "old_common_similarity_changed": {},
+      "new_in_top3": [
+        "lib_bz3x",
+        "lib_smart1"
+      ]
+    },
+    {
+      "label": "中型纯电轿车（对标 Model 3）",
+      "before_scope": {
+        "energy_type": "bev",
+        "group": "electric",
+        "level": "same_type",
+        "candidates": 4,
+        "degraded": false
+      },
+      "after_scope": {
+        "energy_type": "bev",
+        "group": "electric",
+        "level": "same_type",
+        "candidates": 7,
+        "degraded": false
+      },
+      "before_top3": [
+        {
+          "id": "lib_model3",
+          "name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+          "similarity": 0.9481
+        },
+        {
+          "id": "lib_bz3",
+          "name": "丰田 bZ3 2026款 智享家 PRO+",
+          "similarity": 0.8898
+        },
+        {
+          "id": "lib_su7pro",
+          "name": "小米SU7 2026款 后驱Pro版",
+          "similarity": 0.873
+        }
+      ],
+      "after_top3": [
+        {
+          "id": "lib_model3",
+          "name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+          "similarity": 0.9481
+        },
+        {
+          "id": "lib_bz3",
+          "name": "丰田 bZ3 2026款 智享家 PRO+",
+          "similarity": 0.8898
+        },
+        {
+          "id": "lib_su7pro",
+          "name": "小米SU7 2026款 后驱Pro版",
+          "similarity": 0.873
+        }
+      ],
+      "old_candidates_scored_before": 4,
+      "old_candidates_still_scored_after": 4,
+      "old_common_similarity_changed": {},
+      "new_in_top3": []
+    },
+    {
+      "label": "中型燃油轿车",
+      "before_scope": {
+        "energy_type": "ice",
+        "group": "fuel",
+        "level": "same_type",
+        "candidates": 11,
+        "degraded": false
+      },
+      "after_scope": {
+        "energy_type": "ice",
+        "group": "fuel",
+        "level": "same_type",
+        "candidates": 16,
+        "degraded": false
+      },
+      "before_top3": [
+        {
+          "id": "lib_magotan",
+          "name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
+          "similarity": 1.0
+        },
+        {
+          "id": "lib_cc",
+          "name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
+          "similarity": 0.985
+        },
+        {
+          "id": "lib_passat",
+          "name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
+          "similarity": 0.9801
+        }
+      ],
+      "after_top3": [
+        {
+          "id": "lib_magotan",
+          "name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
+          "similarity": 1.0
+        },
+        {
+          "id": "lib_cc",
+          "name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
+          "similarity": 0.985
+        },
+        {
+          "id": "lib_passat",
+          "name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
+          "similarity": 0.9801
+        }
+      ],
+      "old_candidates_scored_before": 11,
+      "old_candidates_still_scored_after": 11,
+      "old_common_similarity_changed": {},
+      "new_in_top3": []
+    },
+    {
+      "label": "中大型燃油轿车",
+      "before_scope": {
+        "energy_type": "ice",
+        "group": "fuel",
+        "level": "same_type",
+        "candidates": 11,
+        "degraded": false
+      },
+      "after_scope": {
+        "energy_type": "ice",
+        "group": "fuel",
+        "level": "same_type",
+        "candidates": 16,
+        "degraded": false
+      },
+      "before_top3": [
+        {
+          "id": "lib_passat",
+          "name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
+          "similarity": 0.9663
+        },
+        {
+          "id": "lib_magotan",
+          "name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
+          "similarity": 0.9553
+        },
+        {
+          "id": "lib_cc",
+          "name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
+          "similarity": 0.9507
+        }
+      ],
+      "after_top3": [
+        {
+          "id": "lib_passat",
+          "name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
+          "similarity": 0.9663
+        },
+        {
+          "id": "lib_magotan",
+          "name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
+          "similarity": 0.9553
+        },
+        {
+          "id": "lib_cc",
+          "name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
+          "similarity": 0.9507
+        }
+      ],
+      "old_candidates_scored_before": 11,
+      "old_candidates_still_scored_after": 11,
+      "old_common_similarity_changed": {},
+      "new_in_top3": []
+    },
+    {
+      "label": "高性能纯电",
+      "before_scope": {
+        "energy_type": "bev",
+        "group": "electric",
+        "level": "same_type",
+        "candidates": 4,
+        "degraded": false
+      },
+      "after_scope": {
+        "energy_type": "bev",
+        "group": "electric",
+        "level": "same_type",
+        "candidates": 7,
+        "degraded": false
+      },
+      "before_top3": [
+        {
+          "id": "lib_zeekr007",
+          "name": "ZEEKR 007 2026款 长续航后驱Max版 103kWh",
+          "similarity": 0.9333
+        },
+        {
+          "id": "lib_su7pro",
+          "name": "小米SU7 2026款 后驱Pro版",
+          "similarity": 0.7565
+        },
+        {
+          "id": "lib_model3",
+          "name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+          "similarity": 0.7339
+        }
+      ],
+      "after_top3": [
+        {
+          "id": "lib_zeekr007",
+          "name": "ZEEKR 007 2026款 长续航后驱Max版 103kWh",
+          "similarity": 0.9333
+        },
+        {
+          "id": "lib_su7pro",
+          "name": "小米SU7 2026款 后驱Pro版",
+          "similarity": 0.7565
+        },
+        {
+          "id": "lib_model3",
+          "name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+          "similarity": 0.7339
+        }
+      ],
+      "old_candidates_scored_before": 4,
+      "old_candidates_still_scored_after": 4,
+      "old_common_similarity_changed": {},
+      "new_in_top3": []
+    },
+    {
+      "label": "油电混动 HEV（走降级链）",
+      "before_scope": {
+        "energy_type": "hev",
+        "group": "fuel",
+        "level": "same_group",
+        "candidates": 11,
+        "degraded": true
+      },
+      "after_scope": {
+        "energy_type": "hev",
+        "group": "fuel",
+        "level": "same_type",
+        "candidates": 4,
+        "degraded": false
+      },
+      "before_top3": [
+        {
+          "id": "lib_corolla",
+          "name": "丰田 卡罗拉 2026款 2.0L CVT精英版",
+          "similarity": 0.9561
+        },
+        {
+          "id": "lib_levin",
+          "name": "丰田 雷凌 2026款 雷凌L 2.0L 领先PLUS版",
+          "similarity": 0.9545
+        },
+        {
+          "id": "lib_cc",
+          "name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
+          "similarity": 0.9499
+        }
+      ],
+      "after_top3": [
+        {
+          "id": "lib_avalon_hev",
+          "name": "丰田 亚洲龙 2027款 智能电混双擎 2.0L E-CVT 臻选版",
+          "similarity": 0.8898
+        },
+        {
+          "id": "lib_crv_hev",
+          "name": "本田CR-V 2027款 全能荣耀款 电混 2.0L 两驱风尚版",
+          "similarity": 0.8801
+        },
+        {
+          "id": "lib_corolla_hev",
+          "name": "丰田 卡罗拉 2026款 智能电混双擎 1.8L E-CVT先锋版",
+          "similarity": 0.8701
+        }
+      ],
+      "old_candidates_scored_before": 11,
+      "old_candidates_still_scored_after": 0,
+      "old_common_similarity_changed": {},
+      "new_in_top3": [
+        "lib_avalon_hev",
+        "lib_crv_hev",
+        "lib_corolla_hev"
+      ]
+    }
+  ],
+  "all_old_common_scores_stable": true,
+  "export_nonofficial_fields_same": true,
+  "export_old_15_records_identical_to_before_payload": true,
+  "export_added_ids": [
+    "lib_corolla_hev",
+    "lib_crv_hev",
+    "lib_es300h",
+    "lib_avalon_hev",
+    "lib_id3_gtx",
+    "lib_smart1",
+    "lib_bz3x",
+    "lib_911_carrera",
+    "lib_rs6_performance",
+    "lib_amg_gt63",
+    "lib_civic",
+    "lib_mazda3"
+  ],
+  "after_match_data_sha256": "a0d285cd1fd714afc5a112883ea58bcef77472526e95b326ba1017ae997d9e28"
+}

@@ -1,0 +1,64 @@
+{
+  "candidate_id": "sales_r014",
+  "series_id": "26039",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26039&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:57.869323+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 764343,
+  "sha256": "bc52e8abf7ad3cb96d17e320edceee51935c826b1c8d768b94078e112d52e188",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257327",
+      "car_year": "2026",
+      "car_name": "330km 尊享款",
+      "official_price": "5.68万"
+    },
+    {
+      "car_id": "264748",
+      "car_year": "2026",
+      "car_name": "330km 尊享宁德版",
+      "official_price": "5.98万"
+    },
+    {
+      "car_id": "257791",
+      "car_year": "2026",
+      "car_name": "330km 旗舰款",
+      "official_price": "6.38万"
+    },
+    {
+      "car_id": "264749",
+      "car_year": "2026",
+      "car_name": "330km 旗舰宁德版",
+      "official_price": "6.68万"
+    },
+    {
+      "car_id": "254473",
+      "car_year": "2026",
+      "car_name": "403km 尊享款",
+      "official_price": "6.48万"
+    },
+    {
+      "car_id": "264750",
+      "car_year": "2026",
+      "car_name": "403km 尊享宁德版",
+      "official_price": "6.78万"
+    },
+    {
+      "car_id": "257248",
+      "car_year": "2026",
+      "car_name": "403km 旗舰款",
+      "official_price": "7.08万"
+    },
+    {
+      "car_id": "264751",
+      "car_year": "2026",
+      "car_name": "403km 旗舰宁德版",
+      "official_price": "7.38万"
+    }
+  ]
+}

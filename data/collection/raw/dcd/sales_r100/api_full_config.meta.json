@@ -1,0 +1,76 @@
+{
+  "candidate_id": "sales_r100",
+  "series_id": "25695",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25695&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:58.185202+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1106456,
+  "sha256": "222941ff6698545b5b76ee4b902a19e10ea62d4b325b02242b0a7aab4cfdb18e",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "264760",
+      "car_year": "2027",
+      "car_name": "255km 乾崑尊享鸿蒙+ 五座版",
+      "official_price": "18.68万"
+    },
+    {
+      "car_id": "264759",
+      "car_year": "2027",
+      "car_name": "235km 四驱乾崑尊享鸿蒙+ 五座版",
+      "official_price": "20.48万"
+    },
+    {
+      "car_id": "257607",
+      "car_year": "2026",
+      "car_name": "200km乾崑悦享版 六座版",
+      "official_price": "15.98万"
+    },
+    {
+      "car_id": "262970",
+      "car_year": "2026",
+      "car_name": "200km 乾崑悦享鸿蒙+ 六座版",
+      "official_price": "16.28万"
+    },
+    {
+      "car_id": "257606",
+      "car_year": "2026",
+      "car_name": "255km乾崑臻享版 六座版",
+      "official_price": "17.58万"
+    },
+    {
+      "car_id": "262971",
+      "car_year": "2026",
+      "car_name": "255km 乾崑臻享鸿蒙+ 六座版",
+      "official_price": "17.88万"
+    },
+    {
+      "car_id": "256068",
+      "car_year": "2026",
+      "car_name": "255km乾崑尊享版 六座版",
+      "official_price": "18.58万"
+    },
+    {
+      "car_id": "262972",
+      "car_year": "2026",
+      "car_name": "255km 乾崑尊享鸿蒙+ 六座版",
+      "official_price": "18.88万"
+    },
+    {
+      "car_id": "251622",
+      "car_year": "2026",
+      "car_name": "235km四驱乾崑尊享版 六座版",
+      "official_price": "20.38万"
+    },
+    {
+      "car_id": "262973",
+      "car_year": "2026",
+      "car_name": "235km 四驱乾崑尊享鸿蒙+ 六座版",
+      "official_price": "20.68万"
+    }
+  ]
+}

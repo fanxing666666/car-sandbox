@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r057",
+  "series_id": "26027",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26027&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:59.468630+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 711162,
+  "sha256": "5359c21fd2eca14c6e5522313fcdbf3efad00fb92ef961aca2e0e4fdb87e143a",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "256873",
+      "car_year": "2026",
+      "car_name": "DM-i 205KM领先型",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "256871",
+      "car_year": "2026",
+      "car_name": "DM-i 205KM超越版",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "259363",
+      "car_year": "2026",
+      "car_name": "DM-i 310KM领先型",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "259362",
+      "car_year": "2026",
+      "car_name": "DM-i 310KM超越型",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "259361",
+      "car_year": "2026",
+      "car_name": "DM-i 310KM卓越型",
+      "official_price": "15.99万"
+    }
+  ]
+}

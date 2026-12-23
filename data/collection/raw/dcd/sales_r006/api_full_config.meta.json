@@ -1,0 +1,28 @@
+{
+  "candidate_id": "sales_r006",
+  "series_id": "25557",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25557&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:46.367812+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 479652,
+  "sha256": "058e520453847b45273534f7e37f3b67cbe26a0cea54d5e3abd82c5595358c00",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "262899",
+      "car_year": "2026",
+      "car_name": "两驱 标准版",
+      "official_price": "24.98万"
+    },
+    {
+      "car_id": "262900",
+      "car_year": "2026",
+      "car_name": "四驱 标准版",
+      "official_price": "26.98万"
+    }
+  ]
+}

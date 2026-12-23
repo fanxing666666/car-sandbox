@@ -1,0 +1,82 @@
+{
+  "candidate_id": "sales_r055",
+  "series_id": "4172",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4172&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:57.762163+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1115628,
+  "sha256": "022555ec62f22215eea21c686b24c667e2dd551bca4d035ca5be640342007fc6",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "254040",
+      "car_year": "2026",
+      "car_name": "2.0L 两驱AIR",
+      "official_price": "16.98万"
+    },
+    {
+      "car_id": "264095",
+      "car_year": "2026",
+      "car_name": "2.0L 两驱光辉版",
+      "official_price": "17.28万"
+    },
+    {
+      "car_id": "254041",
+      "car_year": "2026",
+      "car_name": "2.0L 两驱PRO",
+      "official_price": "18.18万"
+    },
+    {
+      "car_id": "254042",
+      "car_year": "2026",
+      "car_name": "2.0L 两驱PRO+",
+      "official_price": "19.18万"
+    },
+    {
+      "car_id": "253647",
+      "car_year": "2026",
+      "car_name": "2.0L 四驱PRO+",
+      "official_price": "20.18万"
+    },
+    {
+      "car_id": "254043",
+      "car_year": "2026",
+      "car_name": "双擎 2.0L 两驱AIR",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "264094",
+      "car_year": "2026",
+      "car_name": "双擎 2.0L 两驱光辉版",
+      "official_price": "18.28万"
+    },
+    {
+      "car_id": "254044",
+      "car_year": "2026",
+      "car_name": "双擎 2.0L 两驱PRO",
+      "official_price": "18.98万"
+    },
+    {
+      "car_id": "254045",
+      "car_year": "2026",
+      "car_name": "双擎 2.0L 两驱PRO+",
+      "official_price": "19.98万"
+    },
+    {
+      "car_id": "254046",
+      "car_year": "2026",
+      "car_name": "双擎 2.5L 四驱PRO",
+      "official_price": "21.28万"
+    },
+    {
+      "car_id": "254047",
+      "car_year": "2026",
+      "car_name": "双擎 2.5L 四驱MAX",
+      "official_price": "23.08万"
+    }
+  ]
+}

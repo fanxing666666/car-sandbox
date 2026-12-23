@@ -1,0 +1,106 @@
+{
+  "candidate_id": "sales_r092",
+  "series_id": "733",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=733&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:46.581071+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1419125,
+  "sha256": "a1588e362b8c2252eb3ac61d2eb2b771a36b6f6df2eae5ca05a0694d2cb66145",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260252",
+      "car_year": "2027",
+      "car_name": "i-HEV智擎混动 1.5L 驭风版",
+      "official_price": "8.79万"
+    },
+    {
+      "car_id": "258538",
+      "car_year": "2027",
+      "car_name": "i-HEV智擎混动 1.5L 追光版",
+      "official_price": "9.39万"
+    },
+    {
+      "car_id": "256169",
+      "car_year": "2027",
+      "car_name": "i-HEV智擎混动 1.5L 登峰版",
+      "official_price": "9.79万"
+    },
+    {
+      "car_id": "263564",
+      "car_year": "2027",
+      "car_name": "向上 1.5L 手动登阶版",
+      "official_price": "6.89万"
+    },
+    {
+      "car_id": "263810",
+      "car_year": "2027",
+      "car_name": "向上 1.5L CVT登阶版",
+      "official_price": "7.79万"
+    },
+    {
+      "car_id": "263958",
+      "car_year": "2027",
+      "car_name": "向上 1.5L CVT望辰版",
+      "official_price": "8.29万"
+    },
+    {
+      "car_id": "253574",
+      "car_year": "2026",
+      "car_name": "第5代 1.5L CVT豪华型",
+      "official_price": "7.49万"
+    },
+    {
+      "car_id": "251833",
+      "car_year": "2026",
+      "car_name": "第5代 1.5L CVT尊贵型",
+      "official_price": "7.99万"
+    },
+    {
+      "car_id": "250585",
+      "car_year": "2026",
+      "car_name": "第5代 1.5T DCT尊贵型",
+      "official_price": "8.79万"
+    },
+    {
+      "car_id": "252699",
+      "car_year": "2026",
+      "car_name": "第5代 1.5T DCT旗舰型",
+      "official_price": "9.19万"
+    },
+    {
+      "car_id": "101380",
+      "car_year": "2026",
+      "car_name": "400万纪念款 1.5L 手动超越型",
+      "official_price": "6.89万"
+    },
+    {
+      "car_id": "254963",
+      "car_year": "2026",
+      "car_name": "400万纪念款 1.5L CVT星耀版",
+      "official_price": "7.29万"
+    },
+    {
+      "car_id": "244372",
+      "car_year": "2026",
+      "car_name": "400万纪念款 1.5L CVT超越型",
+      "official_price": "7.79万"
+    },
+    {
+      "car_id": "101567",
+      "car_year": "2026",
+      "car_name": "400万纪念款 1.5L CVT飞越型",
+      "official_price": "8.29万"
+    },
+    {
+      "car_id": "238762",
+      "car_year": "2025",
+      "car_name": "1.5L 手动星耀版",
+      "official_price": "6.29万"
+    }
+  ]
+}

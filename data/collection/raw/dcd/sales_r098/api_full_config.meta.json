@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r098",
+  "series_id": "26082",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26082&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:54.933504+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 922429,
+  "sha256": "a2628dfea9b66cf111c1705206e0aa7074dfbb5ecb12191b78dcecd53f09a3d8",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260070",
+      "car_year": "2026",
+      "car_name": "730KM 云辇C后驱版",
+      "official_price": "18.99万"
+    },
+    {
+      "car_id": "263100",
+      "car_year": "2026",
+      "car_name": "900KM 云辇A后驱版",
+      "official_price": "20.99万"
+    },
+    {
+      "car_id": "260071",
+      "car_year": "2026",
+      "car_name": "900KM 云辇M后驱版",
+      "official_price": "20.99万"
+    },
+    {
+      "car_id": "263101",
+      "car_year": "2026",
+      "car_name": "750KM 云辇A四驱版",
+      "official_price": "22.99万"
+    },
+    {
+      "car_id": "258271",
+      "car_year": "2026",
+      "car_name": "750KM 云辇M四驱版",
+      "official_price": "22.99万"
+    },
+    {
+      "car_id": "263102",
+      "car_year": "2026",
+      "car_name": "GT 850KM 云辇A后驱版",
+      "official_price": "21.99万"
+    },
+    {
+      "car_id": "260083",
+      "car_year": "2026",
+      "car_name": "GT 850KM 云辇M后驱版",
+      "official_price": "21.99万"
+    },
+    {
+      "car_id": "263103",
+      "car_year": "2026",
+      "car_name": "GT 730KM 云辇A四驱版",
+      "official_price": "23.99万"
+    },
+    {
+      "car_id": "258269",
+      "car_year": "2026",
+      "car_name": "GT 730KM 云辇M四驱版",
+      "official_price": "23.99万"
+    }
+  ]
+}

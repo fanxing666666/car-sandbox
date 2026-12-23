@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r020",
+  "series_id": "3504",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=3504&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:08.081609+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 992055,
+  "sha256": "39e28fc2e0d263d5cf347115b6eddf633ea368a7d5f91e71747cc9397f53a944",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "258089",
+      "car_year": "2026",
+      "car_name": "DM-i 飞驰版 220KM 领先型",
+      "official_price": "10.29万"
+    },
+    {
+      "car_id": "258091",
+      "car_year": "2026",
+      "car_name": "DM-i 飞驰版 220KM 超越型",
+      "official_price": "11.59万"
+    },
+    {
+      "car_id": "256890",
+      "car_year": "2026",
+      "car_name": "DM-i 飞驰版 301KM 超越型",
+      "official_price": "11.89万"
+    },
+    {
+      "car_id": "258090",
+      "car_year": "2026",
+      "car_name": "DM-i 飞驰版 301KM 卓越型",
+      "official_price": "13.29万"
+    },
+    {
+      "car_id": "253184",
+      "car_year": "2026",
+      "car_name": "DM-i 133KM 进取型",
+      "official_price": "10.28万"
+    },
+    {
+      "car_id": "253185",
+      "car_year": "2026",
+      "car_name": "DM-i 133KM 超越型",
+      "official_price": "11.28万"
+    },
+    {
+      "car_id": "253186",
+      "car_year": "2026",
+      "car_name": "DM-i 133KM 卓越型",
+      "official_price": "12.58万"
+    },
+    {
+      "car_id": "252605",
+      "car_year": "2026",
+      "car_name": "DM-i 220KM 超越型",
+      "official_price": "12.28万"
+    },
+    {
+      "car_id": "255334",
+      "car_year": "2026",
+      "car_name": "DM-i 220KM 卓越型",
+      "official_price": "13.08万"
+    }
+  ]
+}

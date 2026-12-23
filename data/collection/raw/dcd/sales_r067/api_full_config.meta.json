@@ -1,0 +1,76 @@
+{
+  "candidate_id": "sales_r067",
+  "series_id": "216",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=216&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:09.563422+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1015732,
+  "sha256": "f9ef81d9aae0436e1628fa2145f88336dbd3435f80f188abc40907b48c8a4c63",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "264361",
+      "car_year": "2027",
+      "car_name": "GLC 260 L 4MATIC 皓雅版",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "264362",
+      "car_year": "2027",
+      "car_name": "GLC 300 L 4MATIC 晖银版",
+      "official_price": "39.98万"
+    },
+    {
+      "car_id": "264364",
+      "car_year": "2027",
+      "car_name": "GLC 300 L 4MATIC 鎏金版",
+      "official_price": "41.98万"
+    },
+    {
+      "car_id": "264363",
+      "car_year": "2027",
+      "car_name": "GLC 300 L 4MATIC 星铂版",
+      "official_price": "45.58万"
+    },
+    {
+      "car_id": "257602",
+      "car_year": "2026",
+      "car_name": "GLC 260 L 4MATIC 经典版 5座",
+      "official_price": "35.18万"
+    },
+    {
+      "car_id": "257601",
+      "car_year": "2026",
+      "car_name": "GLC 260 L 4MATIC 动感型 5座",
+      "official_price": "37.68万"
+    },
+    {
+      "car_id": "257600",
+      "car_year": "2026",
+      "car_name": "GLC 260 L 4MATIC 豪华型 5座",
+      "official_price": "39.98万"
+    },
+    {
+      "car_id": "257599",
+      "car_year": "2026",
+      "car_name": "GLC 300 L 4MATIC 动感型 5座",
+      "official_price": "42.18万"
+    },
+    {
+      "car_id": "257598",
+      "car_year": "2026",
+      "car_name": "GLC 300 L 4MATIC 动感型 7座",
+      "official_price": "42.68万"
+    },
+    {
+      "car_id": "257597",
+      "car_year": "2026",
+      "car_name": "GLC 300 L 4MATIC 豪华型 5座",
+      "official_price": "46.28万"
+    }
+  ]
+}

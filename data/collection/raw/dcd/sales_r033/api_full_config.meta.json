@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r033",
+  "series_id": "5952",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5952&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:27.871903+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 886976,
+  "sha256": "577c2ae31e51c45d3fe12f22f41299fb17b41c865133eaa3bf459c6a775c1aff",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263905",
+      "car_year": "2027",
+      "car_name": "活力版",
+      "official_price": "6.59万"
+    },
+    {
+      "car_id": "262869",
+      "car_year": "2027",
+      "car_name": "自由版",
+      "official_price": "7.29万"
+    },
+    {
+      "car_id": "263904",
+      "car_year": "2027",
+      "car_name": "自在版",
+      "official_price": "7.59万"
+    },
+    {
+      "car_id": "261009",
+      "car_year": "2027",
+      "car_name": "飞翔版",
+      "official_price": "8.29万"
+    },
+    {
+      "car_id": "261005",
+      "car_year": "2027",
+      "car_name": "智趣版",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "255307",
+      "car_year": "2026",
+      "car_name": "活力版",
+      "official_price": "6.99万"
+    },
+    {
+      "car_id": "255305",
+      "car_year": "2026",
+      "car_name": "自由版",
+      "official_price": "7.89万"
+    },
+    {
+      "car_id": "255308",
+      "car_year": "2026",
+      "car_name": "自在版",
+      "official_price": "7.89万"
+    },
+    {
+      "car_id": "255306",
+      "car_year": "2026",
+      "car_name": "飞翔版",
+      "official_price": "8.59万"
+    }
+  ]
+}

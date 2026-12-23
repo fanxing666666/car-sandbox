@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r025",
+  "series_id": "9307",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9307&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:16.268548+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1059548,
+  "sha256": "ac36af2233367f3e886d8b01d74d57909378937be91804fdee50bcff06e01ff5",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "259814",
+      "car_year": "2027",
+      "car_name": "增程式 290智享版",
+      "official_price": "12.58万"
+    },
+    {
+      "car_id": "257657",
+      "car_year": "2027",
+      "car_name": "增程式 290激光雷达版",
+      "official_price": "13.58万"
+    },
+    {
+      "car_id": "259816",
+      "car_year": "2027",
+      "car_name": "纯电版 660智享版",
+      "official_price": "13.28万"
+    },
+    {
+      "car_id": "257658",
+      "car_year": "2027",
+      "car_name": "纯电版 660激光雷达版 ",
+      "official_price": "14.28万"
+    },
+    {
+      "car_id": "248016",
+      "car_year": "2026",
+      "car_name": "增程式 210悦享版",
+      "official_price": "12.28万"
+    },
+    {
+      "car_id": "248017",
+      "car_year": "2026",
+      "car_name": "增程式 210激光雷达版",
+      "official_price": "13.28万"
+    },
+    {
+      "car_id": "248323",
+      "car_year": "2026",
+      "car_name": "纯电版 530舒享版",
+      "official_price": "12.28万"
+    },
+    {
+      "car_id": "248018",
+      "car_year": "2026",
+      "car_name": "纯电版 605悦享版",
+      "official_price": "13.28万"
+    },
+    {
+      "car_id": "248019",
+      "car_year": "2026",
+      "car_name": "纯电版 605激光雷达版 ",
+      "official_price": "14.28万"
+    }
+  ]
+}

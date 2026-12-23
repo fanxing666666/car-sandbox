@@ -1,0 +1,34 @@
+{
+  "candidate_id": "sales_r031",
+  "series_id": "25994",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25994&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:24.661618+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 530007,
+  "sha256": "2e6d1ed89d9ef4df71001266a5588e273e36881c90c32bc2d766478cc0a75d99",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "256237",
+      "car_year": "2026",
+      "car_name": "675KM后驱闪充版",
+      "official_price": "19.98万"
+    },
+    {
+      "car_id": "258454",
+      "car_year": "2026",
+      "car_name": "755KM后驱闪充版",
+      "official_price": "20.98万"
+    },
+    {
+      "car_id": "256887",
+      "car_year": "2026",
+      "car_name": "675KM四驱闪充版",
+      "official_price": "23.98万"
+    }
+  ]
+}

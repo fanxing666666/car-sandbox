@@ -1,0 +1,88 @@
+{
+  "candidate_id": "sales_r102",
+  "series_id": "6132",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=6132&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:10:26.246595+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1082732,
+  "sha256": "663f7a927cbc3c46dc0fb2e2e0f572fdd15e12cb83f7dfaff62805c451987cf6",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257969",
+      "car_year": "2026",
+      "car_name": "1.5T DCT旗韵Pro版",
+      "official_price": "15.98万"
+    },
+    {
+      "car_id": "257590",
+      "car_year": "2026",
+      "car_name": "1.5T DCT玄影Pro版",
+      "official_price": "16.28万"
+    },
+    {
+      "car_id": "257576",
+      "car_year": "2026",
+      "car_name": "2.0T 自动旗畅Pro版",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "257406",
+      "car_year": "2026",
+      "car_name": "2.0T 自动玄影Pro版",
+      "official_price": "18.28万"
+    },
+    {
+      "car_id": "257340",
+      "car_year": "2026",
+      "car_name": "2.0T 自动旗领Pro版",
+      "official_price": "18.98万"
+    },
+    {
+      "car_id": "240722",
+      "car_year": "2025",
+      "car_name": "1.5T DCT旗悦版",
+      "official_price": "15.98万"
+    },
+    {
+      "car_id": "111168",
+      "car_year": "2025",
+      "car_name": "1.5T DCT旗韵版",
+      "official_price": "16.98万"
+    },
+    {
+      "car_id": "250709",
+      "car_year": "2025",
+      "car_name": "1.5T DCT玄影200万辆纪念版",
+      "official_price": "17.28万"
+    },
+    {
+      "car_id": "238887",
+      "car_year": "2025",
+      "car_name": "2.0T 自动旗享版",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "131063",
+      "car_year": "2025",
+      "car_name": "2.0T 自动旗畅版",
+      "official_price": "18.98万"
+    },
+    {
+      "car_id": "250710",
+      "car_year": "2025",
+      "car_name": "2.0T 自动玄影200万辆纪念版",
+      "official_price": "19.28万"
+    },
+    {
+      "car_id": "240725",
+      "car_year": "2025",
+      "car_name": "2.0T 自动旗领版",
+      "official_price": "21.58万"
+    }
+  ]
+}

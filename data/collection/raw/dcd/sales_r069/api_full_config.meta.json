@@ -1,0 +1,58 @@
+{
+  "candidate_id": "sales_r069",
+  "series_id": "1616",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=1616&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:11.220034+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 911038,
+  "sha256": "6d905f3474ba6f5705645481110c820ad2420b1a7fe79e9d4f4a6177087548e9",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260614",
+      "car_year": "2026",
+      "car_name": "五座行政豪华版",
+      "official_price": "38.28万"
+    },
+    {
+      "car_id": "260377",
+      "car_year": "2026",
+      "car_name": "五座行政签名版",
+      "official_price": "42.28万"
+    },
+    {
+      "car_id": "264911",
+      "car_year": "2026",
+      "car_name": "五座玄金揽月特别版",
+      "official_price": "43.48万"
+    },
+    {
+      "car_id": "250653",
+      "car_year": "2026",
+      "car_name": "七座行政豪华版",
+      "official_price": "40.68万"
+    },
+    {
+      "car_id": "242921",
+      "car_year": "2026",
+      "car_name": "六座行政豪华版",
+      "official_price": "40.68万"
+    },
+    {
+      "car_id": "250949",
+      "car_year": "2026",
+      "car_name": "六座行政签名版",
+      "official_price": "44.68万"
+    },
+    {
+      "car_id": "264912",
+      "car_year": "2026",
+      "car_name": "六座玄金揽月特别版",
+      "official_price": "45.88万"
+    }
+  ]
+}

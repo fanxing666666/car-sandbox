@@ -1,0 +1,118 @@
+{
+  "candidate_id": "sales_r076",
+  "series_id": "10026",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=10026&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:21.240824+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1621207,
+  "sha256": "4d7f71b156125237fbd23234974285cd748bd1dd5be162b94edad860b37f8ea5",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263286",
+      "car_year": "2027",
+      "car_name": "530 全球经典版",
+      "official_price": "10.78万"
+    },
+    {
+      "car_id": "263285",
+      "car_year": "2027",
+      "car_name": "550 智充启航版",
+      "official_price": "11.78万"
+    },
+    {
+      "car_id": "263284",
+      "car_year": "2027",
+      "car_name": "550 智充探索版",
+      "official_price": "12.58万"
+    },
+    {
+      "car_id": "263283",
+      "car_year": "2027",
+      "car_name": "550 智充激光版",
+      "official_price": "13.78万"
+    },
+    {
+      "car_id": "263099",
+      "car_year": "2027",
+      "car_name": "635 智充探索+版",
+      "official_price": "13.58万"
+    },
+    {
+      "car_id": "263175",
+      "car_year": "2027",
+      "car_name": "635 智充激光版",
+      "official_price": "14.78万"
+    },
+    {
+      "car_id": "250106",
+      "car_year": "2026",
+      "car_name": "530km 启航版",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "250114",
+      "car_year": "2026",
+      "car_name": "530km 探索版",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "250115",
+      "car_year": "2026",
+      "car_name": "610km 远航版",
+      "official_price": "12.58万"
+    },
+    {
+      "car_id": "250116",
+      "car_year": "2026",
+      "car_name": "610km 探索+版",
+      "official_price": "13.58万"
+    },
+    {
+      "car_id": "250133",
+      "car_year": "2026",
+      "car_name": "610km 星舰版",
+      "official_price": "14.58万"
+    },
+    {
+      "car_id": "110836",
+      "car_year": "2024",
+      "car_name": "440km 启航版",
+      "official_price": "10.78万"
+    },
+    {
+      "car_id": "249617",
+      "car_year": "2024",
+      "car_name": "530km 公务版",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "110837",
+      "car_year": "2024",
+      "car_name": "440km 探索版",
+      "official_price": "11.78万"
+    },
+    {
+      "car_id": "110838",
+      "car_year": "2024",
+      "car_name": "530km 远航版",
+      "official_price": "12.38万"
+    },
+    {
+      "car_id": "110839",
+      "car_year": "2024",
+      "car_name": "530km 探索+版",
+      "official_price": "13.38万"
+    },
+    {
+      "car_id": "110840",
+      "car_year": "2024",
+      "car_name": "530km 星舰版",
+      "official_price": "14.38万"
+    }
+  ]
+}

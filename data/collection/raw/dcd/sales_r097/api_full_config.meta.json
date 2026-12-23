@@ -1,0 +1,58 @@
+{
+  "candidate_id": "sales_r097",
+  "series_id": "2812",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=2812&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:53.346887+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 771840,
+  "sha256": "1e42602226e3410e882ecab35b4a0ef0600d60ce7e393cee4e48dbf42c002d4a",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "262246",
+      "car_year": "2027",
+      "car_name": " xDrive25L M运动曜夜套装",
+      "official_price": "31.8万"
+    },
+    {
+      "car_id": "262828",
+      "car_year": "2027",
+      "car_name": "xDrive30L 领先型 M运动曜夜套装",
+      "official_price": "35.8万"
+    },
+    {
+      "car_id": "262834",
+      "car_year": "2027",
+      "car_name": "xDrive30L 尊享型 M运动曜夜套装",
+      "official_price": "39.8万"
+    },
+    {
+      "car_id": "256466",
+      "car_year": "2026",
+      "car_name": "xDrive30L 马年版",
+      "official_price": "36.8万"
+    },
+    {
+      "car_id": "255799",
+      "car_year": "2026",
+      "car_name": "xDrive25L M运动曜夜套装",
+      "official_price": "31.8万"
+    },
+    {
+      "car_id": "255798",
+      "car_year": "2026",
+      "car_name": "xDrive30L 领先型 M运动曜夜套装",
+      "official_price": "35.8万"
+    },
+    {
+      "car_id": "255800",
+      "car_year": "2026",
+      "car_name": "xDrive30L 尊享型 M运动曜夜套装",
+      "official_price": "39.8万"
+    }
+  ]
+}

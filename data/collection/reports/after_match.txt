@@ -1,0 +1,207 @@
+﻿==============================================================================
+车型匹配自检：库内 27 款车，Top 3
+==============================================================================
+
+各维度实际权重（已含售价降权，合计 1.0000）：
+  length_mm         space       0.0987  
+  wheelbase_mm      space       0.0987  
+  height_mm         space       0.0592  
+  power_kw          performance 0.4211  
+  battery_kwh       economy     0.1053  
+  range_cltc_km     economy     0.1053  
+  price_cny         economy     0.0526  （售价，×0.5）
+  seats             space       0.0592  
+
+------------------------------------------------------------------------------
+输入：紧凑纯电 A 级
+  引擎成本 202325 元 → 售价带 202325 ~ 313604 元；CLTC 续航 596 km
+  匹配范围 same_type（能源 bev / 大类 electric，候选 7 款）
+  名次  车型                                               相似度  最大差异                        
+  1   丰田 bZ3 2026款 智享家 PRO+                         0.9159  price_cny +62525 (+44.7%)
+  2   丰田 铂智3X 2026款 610 Max                         0.9085  price_cny +42525 (+26.6%)
+  3   smart精灵#1 2026款 灵动长续航版                        0.8856  price_cny +27425 (+15.7%)
+  跨能源参考：无（差值未达阈值或全是同类型车）
+
+------------------------------------------------------------------------------
+输入：中型纯电轿车（对标 Model 3）
+  引擎成本 221708 元 → 售价带 221708 ~ 343647 元；CLTC 续航 718 km
+  匹配范围 same_type（能源 bev / 大类 electric，候选 7 款）
+  名次  车型                                               相似度  最大差异                        
+  1   特斯拉 Model 3 2027款 长续航后轮驱动版                    0.9481  range_cltc_km -112 (-13.5%)
+  2   丰田 bZ3 2026款 智享家 PRO+                         0.8898  price_cny +81908 (+58.6%)
+  3   小米SU7 2026款 后驱Pro版                            0.8730  range_cltc_km -184 (-20.4%)
+  跨能源参考：无（差值未达阈值或全是同类型车）
+
+------------------------------------------------------------------------------
+输入：中型燃油轿车
+  引擎成本 155368 元 → 售价带 155368 ~ 240820 元；CLTC 续航 0 km
+  匹配范围 same_type（能源 ice / 大类 fuel，候选 16 款）
+  名次  车型                                               相似度  最大差异                        
+  1   大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型           1.0000  length_mm +0 (+0.0%)
+  2   大众 CC 2026款 380TSI 夺目 3000万辆甄选款               0.9850  height_mm +20 (+1.4%)
+  3   大众 帕萨特 2026款 出众款 380TSI 星空龙耀版                 0.9801  length_mm -82 (-1.7%)
+  跨能源参考：无（差值未达阈值或全是同类型车）
+
+------------------------------------------------------------------------------
+输入：中大型燃油轿车
+  引擎成本 157867 元 → 售价带 157867 ~ 244694 元；CLTC 续航 0 km
+  匹配范围 same_type（能源 ice / 大类 fuel，候选 16 款）
+  名次  车型                                               相似度  最大差异                        
+  1   大众 帕萨特 2026款 出众款 380TSI 星空龙耀版                 0.9663  power_kw +18 (+11.1%)
+  2   大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型           0.9553  power_kw +18 (+11.1%)
+  3   大众 CC 2026款 380TSI 夺目 3000万辆甄选款               0.9507  power_kw +18 (+11.1%)
+  跨能源参考：无（差值未达阈值或全是同类型车）
+
+------------------------------------------------------------------------------
+输入：高性能纯电
+  引擎成本 251450 元 → 售价带 251450 ~ 389748 元；CLTC 续航 810 km
+  匹配范围 same_type（能源 bev / 大类 electric，候选 7 款）
+  名次  车型                                               相似度  最大差异                        
+  1   ZEEKR 007 2026款 长续航后驱Max版 103kWh              0.9333  price_cny +27550 (+12.3%)
+  2   小米SU7 2026款 后驱Pro版                            0.7565  power_kw +165 (+70.2%)
+  3   特斯拉 Model 3 2027款 长续航后轮驱动版                    0.7339  power_kw +175 (+77.8%)
+  跨能源参考：无（差值未达阈值或全是同类型车）
+
+------------------------------------------------------------------------------
+输入：油电混动 HEV（走降级链）
+  引擎成本 153428 元 → 售价带 153428 ~ 237813 元；CLTC 续航 0 km
+  匹配范围 same_type（能源 hev / 大类 fuel，候选 4 款）
+  名次  车型                                               相似度  最大差异                        
+  1   丰田 亚洲龙 2027款 智能电混双擎 2.0L E-CVT 臻选版            0.8898  power_kw +38 (+33.9%)
+  2   本田CR-V 2027款 全能荣耀款 电混 2.0L 两驱风尚版              0.8801  power_kw +40 (+36.4%)
+  3   丰田 卡罗拉 2026款 智能电混双擎 1.8L E-CVT先锋版             0.8701  power_kw +78 (+108.3%)
+  跨能源参考（ice，可比 6 维）：丰田 卡罗拉 2026款 2.0L CVT精英版  差 +0.0663
+
+==============================================================================
+MatchResult 样例（中型纯电轿车 → 第 1 名，完整 JSON）
+==============================================================================
+{
+  "matches": [
+    {
+      "rank": 1,
+      "car_id": "lib_model3",
+      "car_name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+      "brand": "特斯拉",
+      "similarity": 0.9481,
+      "diffs": [
+        {
+          "metric": "range_cltc_km",
+          "user": 718,
+          "car": 830,
+          "delta": -112,
+          "delta_pct": -13.5,
+          "unit": "km",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "length_mm",
+          "user": 4720,
+          "car": 4720,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "wheelbase_mm",
+          "user": 2875,
+          "car": 2875,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "height_mm",
+          "user": 1442,
+          "car": 1442,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "mm",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "power_kw",
+          "user": 225,
+          "car": 225,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "kW",
+          "weight": 0.4211,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "battery_kwh",
+          "user": 78.4,
+          "car": 78.4,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "kWh",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "price_cny",
+          "user": null,
+          "car": 259500,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "元",
+          "weight": 0.0526,
+          "missing": false,
+          "within_tolerance": true,
+          "band_low": 221708,
+          "band_high": 343647
+        },
+        {
+          "metric": "seats",
+          "user": 5,
+          "car": 5,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "座",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        }
+      ]
+    }
+  ],
+  "weights_used": {
+    "performance": 0.421,
+    "space": 0.3158,
+    "economy": 0.2632
+  },
+  "dimension_order": [
+    "length_mm",
+    "wheelbase_mm",
+    "height_mm",
+    "power_kw",
+    "battery_kwh",
+    "range_cltc_km",
+    "price_cny",
+    "seats"
+  ],
+  "match_scope": {
+    "energy_type": "bev",
+    "group": "electric",
+    "level": "same_type",
+    "candidates": 7,
+    "degraded": false
+  },
+  "cross_energy_match": null
+}
+
+==============================================================================
+✅ 自检通过：6 组固定输入两次运行结果完全一致（可复现）
+==============================================================================

@@ -1,0 +1,90 @@
+{
+  "candidate_id": "phev08",
+  "series_id": "24787",
+  "car_id_target": "254969",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=24787&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:42.553725+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1360243,
+  "sha256": "05f1b4c8ad6dd731ae3e042398fc5fd979ea58476c5fff9946d81e74a6169cfe",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "259240",
+      "car_year": "2026",
+      "car_name": "L 前驱Pro",
+      "official_price": "26.98万"
+    },
+    {
+      "car_id": "259262",
+      "car_year": "2026",
+      "car_name": "L 四驱Max",
+      "official_price": "28.98万"
+    },
+    {
+      "car_id": "259263",
+      "car_year": "2026",
+      "car_name": "L 四驱Ultra",
+      "official_price": "30.98万"
+    },
+    {
+      "car_id": "252914",
+      "car_year": "2026",
+      "car_name": "宗师 尊享版",
+      "official_price": "26.99万"
+    },
+    {
+      "car_id": "252915",
+      "car_year": "2026",
+      "car_name": "宗师 激光雷达版",
+      "official_price": "28.99万"
+    },
+    {
+      "car_id": "254969",
+      "car_year": "2026",
+      "car_name": "鸿蒙座舱版",
+      "official_price": "30.99万"
+    },
+    {
+      "car_id": "254970",
+      "car_year": "2026",
+      "car_name": "乾崑 Max 奢享舱",
+      "official_price": "34.99万"
+    },
+    {
+      "car_id": "254971",
+      "car_year": "2026",
+      "car_name": "乾崑 Ultra 头等舱",
+      "official_price": "38.99万"
+    },
+    {
+      "car_id": "250317",
+      "car_year": "2025",
+      "car_name": "鸿蒙座舱版",
+      "official_price": "32.99万"
+    },
+    {
+      "car_id": "248610",
+      "car_year": "2025",
+      "car_name": "乾崑 Pro 舒享舱",
+      "official_price": "35.99万"
+    },
+    {
+      "car_id": "248611",
+      "car_year": "2025",
+      "car_name": "乾崑 Max 奢享舱",
+      "official_price": "37.99万"
+    },
+    {
+      "car_id": "248612",
+      "car_year": "2025",
+      "car_name": "乾崑 Ultra 头等舱",
+      "official_price": "40.99万"
+    }
+  ],
+  "target_present": true
+}

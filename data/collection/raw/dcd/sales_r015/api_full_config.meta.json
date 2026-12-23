@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r015",
+  "series_id": "6025",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=6025&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:59.496097+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1015929,
+  "sha256": "5ed2a1e8e4f340850a1611c1540d9510b9ca31c61ae8098f459fde366e5f6ad6",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263128",
+      "car_year": "2027",
+      "car_name": "第四代 1.5TD Pro DCT 扬帆",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "263127",
+      "car_year": "2027",
+      "car_name": "第四代 1.5TD Pro DCT 启程",
+      "official_price": "10.69万"
+    },
+    {
+      "car_id": "263126",
+      "car_year": "2027",
+      "car_name": "第四代 1.5TD Pro DCT 山河",
+      "official_price": "11.69万"
+    },
+    {
+      "car_id": "262737",
+      "car_year": "2027",
+      "car_name": "第四代 1.5TD Pro DCT 千里锦绣",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "263030",
+      "car_year": "2027",
+      "car_name": "第四代 2.0TD DCT 热爱",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "263315",
+      "car_year": "2027",
+      "car_name": "第四代 i-HEV 1.5TD 启行",
+      "official_price": "10.69万"
+    },
+    {
+      "car_id": "262769",
+      "car_year": "2027",
+      "car_name": "第四代 i-HEV 1.5TD 稳行",
+      "official_price": "11.29万"
+    },
+    {
+      "car_id": "262667",
+      "car_year": "2027",
+      "car_name": "第四代 i-HEV 1.5TD 致行",
+      "official_price": "12.29万"
+    },
+    {
+      "car_id": "262993",
+      "car_year": "2027",
+      "car_name": "第四代 i-HEV 1.5TD 千里远行",
+      "official_price": "13.69万"
+    }
+  ]
+}

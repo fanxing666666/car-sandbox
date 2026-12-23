@@ -1,0 +1,40 @@
+{
+  "candidate_id": "sales_r003",
+  "series_id": "4363",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4363&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:41.371965+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 586170,
+  "sha256": "b429c6b7015f2e893adc7c9702daecbe952f3e752289eb262ef92d4656da3e62",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263432",
+      "car_year": "2027",
+      "car_name": "后轮驱动版",
+      "official_price": "26.35万"
+    },
+    {
+      "car_id": "263433",
+      "car_year": "2027",
+      "car_name": "长续航后轮驱动版",
+      "official_price": "28.85万"
+    },
+    {
+      "car_id": "263434",
+      "car_year": "2027",
+      "car_name": "长续航全轮驱动版",
+      "official_price": "31.35万"
+    },
+    {
+      "car_id": "261004",
+      "car_year": "2026",
+      "car_name": "高性能全轮驱动版",
+      "official_price": "36.9万"
+    }
+  ]
+}

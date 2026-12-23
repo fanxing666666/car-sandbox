@@ -1,0 +1,88 @@
+{
+  "candidate_id": "sales_r017",
+  "series_id": "546",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=546&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:02.808917+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1186129,
+  "sha256": "03bd64902b0d132dea7beed72be28ac2decde948816cc9a2dcddb92b99530f68",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "264235",
+      "car_year": "2027",
+      "car_name": "2.0L 两驱豪华版",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "264236",
+      "car_year": "2027",
+      "car_name": "2.0L 四驱豪华版",
+      "official_price": "18.98万"
+    },
+    {
+      "car_id": "264237",
+      "car_year": "2027",
+      "car_name": "双擎 2.0L 两驱精英版",
+      "official_price": "16.98万"
+    },
+    {
+      "car_id": "264231",
+      "car_year": "2027",
+      "car_name": "双擎 2.0L 两驱豪华版",
+      "official_price": "18.78万"
+    },
+    {
+      "car_id": "264238",
+      "car_year": "2027",
+      "car_name": "双擎 2.5L 四驱豪华版",
+      "official_price": "21.28万"
+    },
+    {
+      "car_id": "264239",
+      "car_year": "2027",
+      "car_name": "双擎 2.5L 四驱旗舰版",
+      "official_price": "22.88万"
+    },
+    {
+      "car_id": "253986",
+      "car_year": "2026",
+      "car_name": "2.0L 两驱豪华版",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "253987",
+      "car_year": "2026",
+      "car_name": "2.0L 四驱豪华版",
+      "official_price": "18.98万"
+    },
+    {
+      "car_id": "253991",
+      "car_year": "2026",
+      "car_name": "双擎 2.0L 两驱精英版",
+      "official_price": "16.98万"
+    },
+    {
+      "car_id": "253992",
+      "car_year": "2026",
+      "car_name": "双擎 2.0L 两驱豪华版",
+      "official_price": "18.78万"
+    },
+    {
+      "car_id": "253993",
+      "car_year": "2026",
+      "car_name": "双擎 2.5L 四驱豪华版",
+      "official_price": "21.28万"
+    },
+    {
+      "car_id": "253994",
+      "car_year": "2026",
+      "car_name": "双擎 2.5L 四驱旗舰版",
+      "official_price": "22.88万"
+    }
+  ]
+}

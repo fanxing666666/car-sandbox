@@ -1,0 +1,58 @@
+{
+  "candidate_id": "sales_r007",
+  "series_id": "25634",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25634&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:48.004182+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 802824,
+  "sha256": "5083f5763d393dfd0d91d1eebc5807ad5aebc785b29a2c04c101661a0aaa588b",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263929",
+      "car_year": "2027",
+      "car_name": "405 畅享版",
+      "official_price": "8.99万"
+    },
+    {
+      "car_id": "263723",
+      "car_year": "2027",
+      "car_name": "506 乐享版",
+      "official_price": "8.99万"
+    },
+    {
+      "car_id": "263722",
+      "car_year": "2027",
+      "car_name": "506 舒享版",
+      "official_price": "9.59万"
+    },
+    {
+      "car_id": "263724",
+      "car_year": "2027",
+      "car_name": "506 畅享版",
+      "official_price": "10.19万"
+    },
+    {
+      "car_id": "254067",
+      "car_year": "2026",
+      "car_name": "405 Air",
+      "official_price": "7.99万"
+    },
+    {
+      "car_id": "253922",
+      "car_year": "2026",
+      "car_name": "405 激光极智版",
+      "official_price": "10.49万"
+    },
+    {
+      "car_id": "252912",
+      "car_year": "2026",
+      "car_name": "506 激光极智版",
+      "official_price": "11.49万"
+    }
+  ]
+}

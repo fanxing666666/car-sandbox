@@ -1,0 +1,282 @@
+{
+  "candidate_id": "erev02",
+  "series_id": "5820",
+  "car_id_target": "264806",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5820&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:46.104050+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 4066585,
+  "sha256": "cc9e44c4c3f2902cebb5b630e03246c5bb84d05ea367cf15d139473bae289704",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "264801",
+      "car_year": "2027",
+      "car_name": "纯电 Max 五座 后驱版",
+      "official_price": "30.98万"
+    },
+    {
+      "car_id": "264802",
+      "car_year": "2027",
+      "car_name": "纯电 Max 五座 四驱版",
+      "official_price": "32.98万"
+    },
+    {
+      "car_id": "264803",
+      "car_year": "2027",
+      "car_name": "纯电 Max 六座 后驱版",
+      "official_price": "32.98万"
+    },
+    {
+      "car_id": "264804",
+      "car_year": "2027",
+      "car_name": "纯电 Max 六座 四驱版",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "264797",
+      "car_year": "2027",
+      "car_name": "纯电 Ultra 五座 后驱版",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "264712",
+      "car_year": "2027",
+      "car_name": "纯电 Ultra 五座 四驱版",
+      "official_price": "36.98万"
+    },
+    {
+      "car_id": "264798",
+      "car_year": "2027",
+      "car_name": "纯电 Ultra 六座 后驱版",
+      "official_price": "36.98万"
+    },
+    {
+      "car_id": "264710",
+      "car_year": "2027",
+      "car_name": "纯电 Ultra 六座 四驱版",
+      "official_price": "38.98万"
+    },
+    {
+      "car_id": "264805",
+      "car_year": "2027",
+      "car_name": "增程 Max 五座 后驱版",
+      "official_price": "28.98万"
+    },
+    {
+      "car_id": "264806",
+      "car_year": "2027",
+      "car_name": "增程 Max 五座 四驱版",
+      "official_price": "30.98万"
+    },
+    {
+      "car_id": "264807",
+      "car_year": "2027",
+      "car_name": "增程 Max 六座 后驱版",
+      "official_price": "30.98万"
+    },
+    {
+      "car_id": "264808",
+      "car_year": "2027",
+      "car_name": "增程 Max 六座 四驱版",
+      "official_price": "32.98万"
+    },
+    {
+      "car_id": "264799",
+      "car_year": "2027",
+      "car_name": "增程 Ultra 五座 后驱版",
+      "official_price": "32.98万"
+    },
+    {
+      "car_id": "264711",
+      "car_year": "2027",
+      "car_name": "增程 Ultra 五座 四驱版",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "264800",
+      "car_year": "2027",
+      "car_name": "增程 Ultra 六座 后驱版",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "264709",
+      "car_year": "2027",
+      "car_name": "增程 Ultra 六座 四驱版",
+      "official_price": "36.98万"
+    },
+    {
+      "car_id": "264829",
+      "car_year": "2027",
+      "car_name": "经典版 增程 五座 四驱版",
+      "official_price": "27.98万"
+    },
+    {
+      "car_id": "264830",
+      "car_year": "2027",
+      "car_name": "经典版 增程 六座 四驱版",
+      "official_price": "29.98万"
+    },
+    {
+      "car_id": "251339",
+      "car_year": "2026",
+      "car_name": "纯电 Max 五座 长续航版(192线激光雷达)",
+      "official_price": "31.98万"
+    },
+    {
+      "car_id": "257165",
+      "car_year": "2026",
+      "car_name": "纯电 Max 五座 长续航版(896线激光雷达)",
+      "official_price": "32.98万"
+    },
+    {
+      "car_id": "250890",
+      "car_year": "2026",
+      "car_name": "纯电 Max 六座 长续航版(192线激光雷达)",
+      "official_price": "33.98万"
+    },
+    {
+      "car_id": "257166",
+      "car_year": "2026",
+      "car_name": "纯电 Max 六座 长续航版(896线激光雷达)",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "250593",
+      "car_year": "2026",
+      "car_name": "纯电 Max 五座 四驱版(192线激光雷达)",
+      "official_price": "33.98万"
+    },
+    {
+      "car_id": "257167",
+      "car_year": "2026",
+      "car_name": "纯电 Max 五座 四驱版(896线激光雷达)",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "250594",
+      "car_year": "2026",
+      "car_name": "纯电 Max 六座 四驱版(192线激光雷达)",
+      "official_price": "35.98万"
+    },
+    {
+      "car_id": "257168",
+      "car_year": "2026",
+      "car_name": "纯电 Max 六座 四驱版(896线激光雷达)",
+      "official_price": "36.98万"
+    },
+    {
+      "car_id": "251490",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra 五座 四驱版(192线激光雷达)",
+      "official_price": "35.98万"
+    },
+    {
+      "car_id": "257169",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra 五座 四驱版(896线激光雷达)",
+      "official_price": "36.98万"
+    },
+    {
+      "car_id": "251491",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra 六座 四驱版(192线激光雷达)",
+      "official_price": "37.98万"
+    },
+    {
+      "car_id": "257170",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra 六座 四驱版(896线激光雷达)",
+      "official_price": "38.98万"
+    },
+    {
+      "car_id": "251493",
+      "car_year": "2026",
+      "car_name": "增程 Pro+ 六座 四驱版",
+      "official_price": "29.98万"
+    },
+    {
+      "car_id": "251495",
+      "car_year": "2026",
+      "car_name": "增程 Pro+ 五座 四驱版",
+      "official_price": "27.98万"
+    },
+    {
+      "car_id": "255332",
+      "car_year": "2026",
+      "car_name": "增程 Max 五座 长续航版(192线激光雷达)",
+      "official_price": "29.98万"
+    },
+    {
+      "car_id": "257171",
+      "car_year": "2026",
+      "car_name": "增程 Max 五座 长续航版(896线激光雷达)",
+      "official_price": "30.98万"
+    },
+    {
+      "car_id": "251494",
+      "car_year": "2026",
+      "car_name": "增程 Max 五座 四驱版(192线激光雷达)",
+      "official_price": "31.98万"
+    },
+    {
+      "car_id": "257172",
+      "car_year": "2026",
+      "car_name": "增程 Max 五座 四驱版(896线激光雷达)",
+      "official_price": "32.98万"
+    },
+    {
+      "car_id": "255333",
+      "car_year": "2026",
+      "car_name": "增程 Max 六座 长续航版(192线激光雷达)",
+      "official_price": "31.98万"
+    },
+    {
+      "car_id": "257173",
+      "car_year": "2026",
+      "car_name": "增程 Max 六座 长续航版(896线激光雷达)",
+      "official_price": "32.98万"
+    },
+    {
+      "car_id": "251492",
+      "car_year": "2026",
+      "car_name": "增程 Max 六座 四驱版(192线激光雷达)",
+      "official_price": "33.98万"
+    },
+    {
+      "car_id": "257174",
+      "car_year": "2026",
+      "car_name": "增程 Max 六座 四驱版(896线激光雷达)",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "250595",
+      "car_year": "2026",
+      "car_name": "增程 Ultra 五座 四驱版(192线激光雷达)",
+      "official_price": "33.98万"
+    },
+    {
+      "car_id": "257175",
+      "car_year": "2026",
+      "car_name": "增程 Ultra 五座 四驱版(896线激光雷达)",
+      "official_price": "34.98万"
+    },
+    {
+      "car_id": "250596",
+      "car_year": "2026",
+      "car_name": "增程 Ultra 六座 四驱版(192线激光雷达)",
+      "official_price": "35.98万"
+    },
+    {
+      "car_id": "257176",
+      "car_year": "2026",
+      "car_name": "增程 Ultra 六座 四驱版(896线激光雷达)",
+      "official_price": "36.98万"
+    }
+  ],
+  "target_present": true
+}

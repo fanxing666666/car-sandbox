@@ -1,0 +1,88 @@
+{
+  "candidate_id": "sales_r060",
+  "series_id": "6325",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=6325&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:04.511368+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1372458,
+  "sha256": "62e51eba8f87e9898138804fe841670b3d521f1d0cb7b4e49c3605e646850133",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "258133",
+      "car_year": "2026",
+      "car_name": "增程 Max+ 五座版",
+      "official_price": "47.98万"
+    },
+    {
+      "car_id": "259197",
+      "car_year": "2026",
+      "car_name": "增程 Max+ 六座版",
+      "official_price": "48.98万"
+    },
+    {
+      "car_id": "259198",
+      "car_year": "2026",
+      "car_name": "纯电 Max+ 五座版",
+      "official_price": "49.98万"
+    },
+    {
+      "car_id": "259199",
+      "car_year": "2026",
+      "car_name": "纯电 Max+ 六座版",
+      "official_price": "50.98万"
+    },
+    {
+      "car_id": "256893",
+      "car_year": "2026",
+      "car_name": "增程 Ultra 五座版",
+      "official_price": "53.98万"
+    },
+    {
+      "car_id": "256894",
+      "car_year": "2026",
+      "car_name": "增程 Ultra 六座版",
+      "official_price": "54.98万"
+    },
+    {
+      "car_id": "256895",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra 五座版",
+      "official_price": "53.98万"
+    },
+    {
+      "car_id": "257870",
+      "car_year": "2026",
+      "car_name": "纯电 Ultra 六座版",
+      "official_price": "54.98万"
+    },
+    {
+      "car_id": "258134",
+      "car_year": "2026",
+      "car_name": "增程 Ultimate 五座版",
+      "official_price": "64.98万"
+    },
+    {
+      "car_id": "259229",
+      "car_year": "2026",
+      "car_name": "增程 Ultimate 六座版",
+      "official_price": "65.98万"
+    },
+    {
+      "car_id": "259230",
+      "car_year": "2026",
+      "car_name": "纯电 Ultimate 五座版",
+      "official_price": "64.98万"
+    },
+    {
+      "car_id": "259231",
+      "car_year": "2026",
+      "car_name": "纯电 Ultimate 六座版",
+      "official_price": "65.98万"
+    }
+  ]
+}

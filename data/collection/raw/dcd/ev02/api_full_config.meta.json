@@ -1,0 +1,11 @@
+{
+  "candidate_id": "ev02",
+  "series_id": 5322,
+  "url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5322&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T08:44:55.753202+00:00",
+  "status_code": 200,
+  "bytes": 766101,
+  "sha256": "9e36b1b4f236b60fc415e45632cd4eff699476bb5d9e91b77560e5efb4e6aaa0",
+  "ok": true,
+  "summary": "cars=6 2027 535 Max [258704] ¥15.29万 | 2027 535 Ultra [261778] ¥17.29万 | 2026 灵动升级版 [248889] ¥15.49万 | 2026 灵动长续航版 [248879] ¥17.49万 | 2026 灵动新奢版 [248880] ¥19.99万 | 2026 BRABUS性能版 [246360] ¥24.99万"
+}

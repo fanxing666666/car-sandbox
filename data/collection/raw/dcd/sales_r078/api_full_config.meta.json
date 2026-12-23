@@ -1,0 +1,112 @@
+{
+  "candidate_id": "sales_r078",
+  "series_id": "146",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=146&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:23.007256+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1406249,
+  "sha256": "86e716e3982d19bee7075a8a60ddfc6f1d70191e62449a161ad0b17985f15310",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "255842",
+      "car_year": "2026",
+      "car_name": "525Li 豪华套装",
+      "official_price": "36.8万"
+    },
+    {
+      "car_id": "255841",
+      "car_year": "2026",
+      "car_name": "525Li M运动套装",
+      "official_price": "36.8万"
+    },
+    {
+      "car_id": "255843",
+      "car_year": "2026",
+      "car_name": "530Li 领先型 豪华套装",
+      "official_price": "40.8万"
+    },
+    {
+      "car_id": "255844",
+      "car_year": "2026",
+      "car_name": "530Li 领先型 M运动套装",
+      "official_price": "40.8万"
+    },
+    {
+      "car_id": "256468",
+      "car_year": "2026",
+      "car_name": "530Li 马年版",
+      "official_price": "41.8万"
+    },
+    {
+      "car_id": "255845",
+      "car_year": "2026",
+      "car_name": "530Li xDrive M运动套装",
+      "official_price": "42.8万"
+    },
+    {
+      "car_id": "255846",
+      "car_year": "2026",
+      "car_name": "530Li 尊享型 豪华套装",
+      "official_price": "44.8万"
+    },
+    {
+      "car_id": "255847",
+      "car_year": "2026",
+      "car_name": "530Li 尊享型 M运动套装",
+      "official_price": "44.8万"
+    },
+    {
+      "car_id": "264933",
+      "car_year": "2026",
+      "car_name": "530Li 曜影限量版",
+      "official_price": "46.8万"
+    },
+    {
+      "car_id": "251380",
+      "car_year": "2025",
+      "car_name": "改款 525Li 豪华套装",
+      "official_price": "43.99万"
+    },
+    {
+      "car_id": "251381",
+      "car_year": "2025",
+      "car_name": "改款 525Li M运动套装",
+      "official_price": "43.99万"
+    },
+    {
+      "car_id": "251382",
+      "car_year": "2025",
+      "car_name": "改款 530Li 领先型 豪华套装",
+      "official_price": "48.59万"
+    },
+    {
+      "car_id": "251383",
+      "car_year": "2025",
+      "car_name": "改款 530Li 领先型 M运动套装",
+      "official_price": "48.59万"
+    },
+    {
+      "car_id": "251384",
+      "car_year": "2025",
+      "car_name": "改款 530Li xDrive M运动套装",
+      "official_price": "50.59万"
+    },
+    {
+      "car_id": "251385",
+      "car_year": "2025",
+      "car_name": "改款 530Li 尊享型 豪华套装",
+      "official_price": "52.59万"
+    },
+    {
+      "car_id": "251386",
+      "car_year": "2025",
+      "car_name": "改款 530Li 尊享型 M运动套装",
+      "official_price": "52.59万"
+    }
+  ]
+}

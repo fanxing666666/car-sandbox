@@ -1,0 +1,11 @@
+{
+  "candidate_id": "hev04",
+  "series_id": 888,
+  "url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=888&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T08:44:52.161156+00:00",
+  "status_code": 200,
+  "bytes": 628976,
+  "sha256": "bce2240d4c9c2511d7a42b7a3c25348de2fa8a095421d25d9b7d12edd3e7e066",
+  "ok": true,
+  "summary": "cars=4 2026 200 月影双色特别版 [256349] ¥30.78万 | 2026 300h [256836] ¥29.99万 | 2025 200 臻享版 [241525] ¥29.99万 | 2025 200 特别版 [253276] ¥31.27万"
+}

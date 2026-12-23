@@ -1,0 +1,12 @@
+{
+  "candidate_id": "ev01",
+  "series_id": "5217",
+  "car_id_target": "249189",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5217&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T08:41:14.555175+00:00",
+  "status_code": 200,
+  "bytes": 601954,
+  "sha256": "286f0c3719d9ccca9d58f6e4ce5c9654d3a0f28c3ed1a33df6aad81f7bc70382",
+  "ok": true,
+  "normalization": "copy of api_full_config_raw_first.json; original preserved; timestamp from original mtime"
+}

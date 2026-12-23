@@ -1,0 +1,114 @@
+{
+  "candidate_id": "erev03",
+  "series_id": "10125",
+  "car_id_target": "259824",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=10125&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:48.853964+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1708349,
+  "sha256": "8e4aef47afa6e408bba50143ace2e5eb599192d5a98b566dd2dce43324e4e8fb",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "259823",
+      "car_year": "2027",
+      "car_name": "增程式 280尊享版 五座",
+      "official_price": "14.58万"
+    },
+    {
+      "car_id": "259824",
+      "car_year": "2027",
+      "car_name": "增程式 280尊享版 六座",
+      "official_price": "14.88万"
+    },
+    {
+      "car_id": "259299",
+      "car_year": "2027",
+      "car_name": "增程式 280激光雷达智尊版 五座",
+      "official_price": "15.98万"
+    },
+    {
+      "car_id": "257667",
+      "car_year": "2027",
+      "car_name": "增程式 280激光雷达智尊版 六座",
+      "official_price": "16.28万"
+    },
+    {
+      "car_id": "259821",
+      "car_year": "2027",
+      "car_name": "纯电版 630尊享版 五座",
+      "official_price": "15.28万"
+    },
+    {
+      "car_id": "259822",
+      "car_year": "2027",
+      "car_name": "纯电版 630尊享版 六座",
+      "official_price": "15.58万"
+    },
+    {
+      "car_id": "259300",
+      "car_year": "2027",
+      "car_name": "纯电版 630激光雷达智尊版 五座",
+      "official_price": "16.68万"
+    },
+    {
+      "car_id": "257688",
+      "car_year": "2027",
+      "car_name": "纯电版 630激光雷达智尊版 六座",
+      "official_price": "16.98万"
+    },
+    {
+      "car_id": "249254",
+      "car_year": "2026",
+      "car_name": "增程式 200尊享版 6座",
+      "official_price": "15.18万"
+    },
+    {
+      "car_id": "249005",
+      "car_year": "2026",
+      "car_name": "增程式 280激光雷达版 6座",
+      "official_price": "16.18万"
+    },
+    {
+      "car_id": "249006",
+      "car_year": "2026",
+      "car_name": "增程式 280激光雷达智尊版 6座",
+      "official_price": "17.18万"
+    },
+    {
+      "car_id": "249007",
+      "car_year": "2026",
+      "car_name": "增程式 280激光雷达智尊版 5座",
+      "official_price": "16.88万"
+    },
+    {
+      "car_id": "249256",
+      "car_year": "2026",
+      "car_name": "纯电版 580尊享版 6座",
+      "official_price": "16.18万"
+    },
+    {
+      "car_id": "249009",
+      "car_year": "2026",
+      "car_name": "纯电版 630激光雷达版 6座",
+      "official_price": "17.18万"
+    },
+    {
+      "car_id": "249010",
+      "car_year": "2026",
+      "car_name": "纯电版 630激光雷达智尊版 6座",
+      "official_price": "18.18万"
+    },
+    {
+      "car_id": "249011",
+      "car_year": "2026",
+      "car_name": "纯电版 630激光雷达智尊版 5座",
+      "official_price": "17.88万"
+    }
+  ],
+  "target_present": true
+}

@@ -1,0 +1,88 @@
+{
+  "candidate_id": "sales_r042",
+  "series_id": "404",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=404&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:39.805887+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1155140,
+  "sha256": "d7f73ca3928c51322e6b81aa929e2f9e5c483b9f3f0ef7220d0b50d312aaa8bd",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "262656",
+      "car_year": "2027",
+      "car_name": "Pro 300TSI 两驱舒适版",
+      "official_price": "21.38万"
+    },
+    {
+      "car_id": "262657",
+      "car_year": "2027",
+      "car_name": "Pro 380TSI 两驱豪华版",
+      "official_price": "23.68万"
+    },
+    {
+      "car_id": "262658",
+      "car_year": "2027",
+      "car_name": "Pro 380TSI 两驱领航版",
+      "official_price": "25.18万"
+    },
+    {
+      "car_id": "262659",
+      "car_year": "2027",
+      "car_name": "Pro 380TSI 四驱旗舰版",
+      "official_price": "26.68万"
+    },
+    {
+      "car_id": "257516",
+      "car_year": "2026",
+      "car_name": "Pro 300TSI 两驱智悦版",
+      "official_price": "21.38万"
+    },
+    {
+      "car_id": "251579",
+      "car_year": "2026",
+      "car_name": "Pro 380TSI 两驱智行版",
+      "official_price": "23.68万"
+    },
+    {
+      "car_id": "254339",
+      "car_year": "2026",
+      "car_name": "Pro 380TSI 两驱R-Line领航版",
+      "official_price": "25.18万"
+    },
+    {
+      "car_id": "251581",
+      "car_year": "2026",
+      "car_name": "Pro 380TSI 四驱R-Line智尊版",
+      "official_price": "26.68万"
+    },
+    {
+      "car_id": "251580",
+      "car_year": "2026",
+      "car_name": "Pro 380TSI 两驱R-Line智领版",
+      "official_price": "24.68万"
+    },
+    {
+      "car_id": "250494",
+      "car_year": "2025",
+      "car_name": "出众款 300TSI 两驱龙腾版",
+      "official_price": "18.68万"
+    },
+    {
+      "car_id": "250796",
+      "car_year": "2025",
+      "car_name": "出众款 330TSI 两驱龙腾版",
+      "official_price": "20.97万"
+    },
+    {
+      "car_id": "250507",
+      "car_year": "2025",
+      "car_name": "出众款 330TSI 两驱R-Line龙耀版",
+      "official_price": "21.7万"
+    }
+  ]
+}

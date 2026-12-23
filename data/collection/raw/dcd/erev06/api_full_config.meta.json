@@ -1,0 +1,60 @@
+{
+  "candidate_id": "erev06",
+  "series_id": "9118",
+  "car_id_target": "250741",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9118&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:54.139800+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 931717,
+  "sha256": "e3a8655ffd561b28c8a5525816a14f8b148266095c5fccb9f7c30b4f0e84670d",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "262640",
+      "car_year": "2027",
+      "car_name": "纯电 Max",
+      "official_price": "20.29万"
+    },
+    {
+      "car_id": "262639",
+      "car_year": "2027",
+      "car_name": "纯电 Pro Max",
+      "official_price": "22.29万"
+    },
+    {
+      "car_id": "262633",
+      "car_year": "2027",
+      "car_name": " 纯电 Ultra",
+      "official_price": "26.49万"
+    },
+    {
+      "car_id": "250781",
+      "car_year": "2026",
+      "car_name": "增程 52 Max",
+      "official_price": "22.99万"
+    },
+    {
+      "car_id": "252897",
+      "car_year": "2026",
+      "car_name": "增程 52 Max+",
+      "official_price": "24.49万"
+    },
+    {
+      "car_id": "250741",
+      "car_year": "2026",
+      "car_name": "增程 66 Max",
+      "official_price": "24.49万"
+    },
+    {
+      "car_id": "250782",
+      "car_year": "2026",
+      "car_name": "增程 66 Max+",
+      "official_price": "26.49万"
+    }
+  ],
+  "target_present": true
+}

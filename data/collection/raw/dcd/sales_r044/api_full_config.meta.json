@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r044",
+  "series_id": "26152",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26152&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:43.133476+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 673581,
+  "sha256": "9628e1f4dea85b90d6777784e2715566d7ee4dc503375930af69164004786e37",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "262937",
+      "car_year": "2026",
+      "car_name": "640 后驱尊享",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "262938",
+      "car_year": "2026",
+      "car_name": "640 后驱尊贵",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "258722",
+      "car_year": "2026",
+      "car_name": "640 后驱旗舰",
+      "official_price": "15.99万"
+    },
+    {
+      "car_id": "262939",
+      "car_year": "2026",
+      "car_name": "725 后驱旗舰",
+      "official_price": "16.99万"
+    },
+    {
+      "car_id": "258719",
+      "car_year": "2026",
+      "car_name": "Ultra",
+      "official_price": "19.59万"
+    }
+  ]
+}

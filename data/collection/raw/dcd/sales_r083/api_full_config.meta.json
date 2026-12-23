@@ -1,0 +1,52 @@
+{
+  "candidate_id": "sales_r083",
+  "series_id": "25904",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25904&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:31.448795+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 826136,
+  "sha256": "fc03dc7ca4b2dfb613e3f46246937b4310e2cfcc0fba20215abc75112fd4887c",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "258776",
+      "car_year": "2026",
+      "car_name": "行政豪华版 6座通道",
+      "official_price": "49.8万"
+    },
+    {
+      "car_id": "257700",
+      "car_year": "2026",
+      "car_name": "行政豪华版 6座中岛",
+      "official_price": "49.8万"
+    },
+    {
+      "car_id": "258777",
+      "car_year": "2026",
+      "car_name": "行政签名版 6座通道",
+      "official_price": "55.8万"
+    },
+    {
+      "car_id": "254658",
+      "car_year": "2026",
+      "car_name": "行政签名版 6座中岛",
+      "official_price": "55.8万"
+    },
+    {
+      "car_id": "258778",
+      "car_year": "2026",
+      "car_name": "地平线特别版 6座通道",
+      "official_price": "62.8万"
+    },
+    {
+      "car_id": "257254",
+      "car_year": "2026",
+      "car_name": "地平线特别版 6座中岛",
+      "official_price": "62.8万"
+    }
+  ]
+}

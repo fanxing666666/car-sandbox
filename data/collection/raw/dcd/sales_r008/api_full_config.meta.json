@@ -1,0 +1,28 @@
+{
+  "candidate_id": "sales_r008",
+  "series_id": "25339",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25339&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:49.588250+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 526861,
+  "sha256": "17adad768af1b4f5ccab8fcea479961d61719d4b0458c7ad4b64e531a4f6bc48",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260898",
+      "car_year": "2026",
+      "car_name": "Max",
+      "official_price": "26.99万"
+    },
+    {
+      "car_id": "261033",
+      "car_year": "2026",
+      "car_name": "Max 探索版 ",
+      "official_price": "29.99万"
+    }
+  ]
+}

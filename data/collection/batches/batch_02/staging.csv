@@ -1,0 +1,16 @@
+﻿id,name,brand,year,energy_type,length_mm,width_mm,height_mm,wheelbase_mm,power_kw,battery_kwh,range_cltc_km,seats,price_cny,source_url
+lib_qinplus_dmi220,比亚迪 秦PLUS DM 2027款 DM-i 220KM 超越型,比亚迪,2027,phev,4840,1900,1498,2800,120,24.3,220,5,90900,https://www.dongchedi.com/auto/params-carIds-260986
+lib_songplus_dmi112,比亚迪 宋PLUS DM 2025款 智驾版 DM-i 112KM尊荣型,比亚迪,2025,phev,4775,1890,1670,2765,160,18.3,112,5,155800,https://www.dongchedi.com/auto/params-carIds-244758
+lib_xingjian7_135,吉利银河 银河星舰7 EM-i 2026款 135KM 智航版,吉利银河,2026,phev,4740,1905,1685,2755,175,19.09,135,5,112800,https://www.dongchedi.com/auto/params-carIds-253459
+lib_xingyao8_225,吉利银河 银河星耀8 PHEV 2026款 225km EM-i 远航家航海版,吉利银河,2026,phev,5018,1918,1480,2928,175,28.3,225,5,142800,https://www.dongchedi.com/auto/params-carIds-257109
+lib_qiyuan_a05_145,长安启源A05经典 2025款 真香版 145 领先型,长安启源,2025,phev,4785,1840,1460,2765,158,18.4,145,5,93900,https://www.dongchedi.com/auto/params-carIds-241129
+lib_haval_ximo_150,哈弗猛龙PHEV 2026款 1.5T Hi4 150 Ultra 磷酸铁锂,哈弗,2026,phev,4800,1950,1843,2738,220,27.54,150,5,192800,https://www.dongchedi.com/auto/params-carIds-250749
+lib_hongqi_h5_170,红旗H5 PHEV 2026款 170超混Pro版,红旗,2026,phev,4988,1875,1500,2920,168,23.9,170,5,179800,https://www.dongchedi.com/auto/params-carIds-263836
+lib_chuanqi_m8_248,广汽传祺 传祺向往M8 2026款 鸿蒙座舱版,广汽传祺,2026,phev,5217,1893,1823,3070,160,44.5,248,7,309900,https://www.dongchedi.com/auto/params-carIds-254969
+lib_l6_ultra51,理想汽车 理想L6 2026款 Ultra,理想汽车,2026,erev,4935,1960,1735,2920,300,51,300,5,249800,https://www.dongchedi.com/auto/params-carIds-258702
+lib_m7_max5_awd56,AITO问界 问界M7 2027款 增程 Max 五座 四驱版,AITO问界,2027,erev,5080,1999,1780,3030,397,56,330,5,309800,https://www.dongchedi.com/auto/params-carIds-264806
+lib_c16_280_6,零跑汽车 零跑C16 2027款 增程式 280尊享版 六座,零跑汽车,2027,erev,4925,1905,1770,2825,200,38.9,280,6,148800,https://www.dongchedi.com/auto/params-carIds-259824
+lib_s07_300_ultra,深蓝汽车 深蓝S07 2026款 300Ultra 华为乾崑激光版,深蓝汽车,2026,erev,4750,1930,1625,2900,200,39.05,300,5,176900,https://www.dongchedi.com/auto/params-carIds-250052
+lib_free_awd_awaken,岚图FREE 2025款 FREE+ 四驱乾崑版,岚图,2025,erev,4915,1960,1645,2960,350,45,259,5,249900,https://www.dongchedi.com/auto/params-carIds-248544
+lib_im_ls6_66max,智己汽车 智己LS6 2026款 增程 66 Max,智己汽车,2026,erev,4937,1988,1673,2960,230,66,450,5,244900,https://www.dongchedi.com/auto/params-carIds-250741
+lib_bj40_erev_252,北京越野BJ40增程 2026款 长续航 252 Ultra,北京越野,2026,erev,4720,1940,1964,2760,391,49.4,252,5,209800,https://www.dongchedi.com/auto/params-carIds-259048

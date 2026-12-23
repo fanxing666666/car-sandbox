@@ -1,0 +1,24 @@
+{
+  "candidate_id": "erev01",
+  "series_id": "5845",
+  "car_id_target": "258702",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5845&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:44.461366+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 438862,
+  "sha256": "cefffb55827aff374366dd8229a46091896a835043878e2fcf321ee886d31582",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "258702",
+      "car_year": "2026",
+      "car_name": "Ultra",
+      "official_price": "24.98万"
+    }
+  ],
+  "target_present": true
+}

@@ -1,0 +1,11 @@
+{
+  "candidate_id": "hev02",
+  "series_id": 542,
+  "url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=542&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T08:44:48.205587+00:00",
+  "status_code": 200,
+  "bytes": 1082418,
+  "sha256": "46ea6825da292df633a3ad6e214c9b650c0207d11bd91ce43b790bb977a24fca",
+  "ok": true,
+  "summary": "cars=12 2026 1.2T S-CVT先锋版 [254664] ¥11.88万 | 2026 1.2T S-CVT精英版 [254665] ¥12.48万 | 2026 智能电混双擎 1.8L E-CVT先锋版 [254666] ¥12.68万 | 2026 智能电混双擎 1.8L E-CVT精英版 [254667] ¥13.68万 | 2026 智能电混双擎 1.8L E-CVT旗舰版 [254668] ¥14.68万 | 2026 2.0L CVT精英版 [253978] ¥14.98万 | 2025 1.2T S-CVT先锋版 [254170] ¥12.28万 | 2025 1.2T S-CVT精英版 [254171] ¥12.88万 | 2025 智能电混双擎 1.8L E-CVT先锋版 [254172] ¥13.18万 | 2024 1.5L CVT先锋版 [110758] ¥11.68万 | 2024 智能电混双擎 1.8L E-CVT精英版 [110751] ¥13.78万 | 2024 智能电混双擎 1.8L E-CVT旗舰版 [110752] ¥15.58万"
+}

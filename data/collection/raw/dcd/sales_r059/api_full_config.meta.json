@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r059",
+  "series_id": "214",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=214&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:02.820139+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 929055,
+  "sha256": "d0fef097e943ca65aee17febebcc2650fb0b5c2ba5e7979d678ece92577cb252",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257504",
+      "car_year": "2026",
+      "car_name": "E 260 L 经典版",
+      "official_price": "37.88万"
+    },
+    {
+      "car_id": "265118",
+      "car_year": "2026",
+      "car_name": "E 260 L 皓雅版 轿车",
+      "official_price": "36.98万"
+    },
+    {
+      "car_id": "257503",
+      "car_year": "2026",
+      "car_name": "E 260 L 轿车",
+      "official_price": "39.78万"
+    },
+    {
+      "car_id": "257502",
+      "car_year": "2026",
+      "car_name": "E 260 L 4MATIC 轿车",
+      "official_price": "42.08万"
+    },
+    {
+      "car_id": "264114",
+      "car_year": "2026",
+      "car_name": "E 300 L  晖银版 轿车",
+      "official_price": "42.38万"
+    },
+    {
+      "car_id": "257500",
+      "car_year": "2026",
+      "car_name": "E 300 L  时尚型 运动轿车",
+      "official_price": "43.98万"
+    },
+    {
+      "car_id": "264115",
+      "car_year": "2026",
+      "car_name": "E 300 L  鎏金版 轿车",
+      "official_price": "46.68万"
+    },
+    {
+      "car_id": "257498",
+      "car_year": "2026",
+      "car_name": "E 300 L  豪华型 运动轿车",
+      "official_price": "46.68万"
+    },
+    {
+      "car_id": "264112",
+      "car_year": "2026",
+      "car_name": "E 300 L  星铂版 轿车",
+      "official_price": "50.98万"
+    }
+  ]
+}

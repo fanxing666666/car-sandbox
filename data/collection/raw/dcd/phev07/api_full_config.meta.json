@@ -1,0 +1,42 @@
+{
+  "candidate_id": "phev07",
+  "series_id": "3801",
+  "car_id_target": "263836",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=3801&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:40.835997+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 599754,
+  "sha256": "cb56bd01deed7aaf0356f43f9d60fbcdfc5a53300d461c7d8ad2bbe93e6ffcd8",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263835",
+      "car_year": "2026",
+      "car_name": "130超混Pro版",
+      "official_price": "16.58万"
+    },
+    {
+      "car_id": "263836",
+      "car_year": "2026",
+      "car_name": "170超混Pro版",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "247051",
+      "car_year": "2025",
+      "car_name": "130 超混版",
+      "official_price": "18.58万"
+    },
+    {
+      "car_id": "247052",
+      "car_year": "2025",
+      "car_name": "170 超混版",
+      "official_price": "19.98万"
+    }
+  ],
+  "target_present": true
+}

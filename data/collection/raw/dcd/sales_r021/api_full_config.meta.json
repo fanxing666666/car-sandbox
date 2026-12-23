@@ -1,0 +1,58 @@
+{
+  "candidate_id": "sales_r021",
+  "series_id": "25400",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25400&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:09.807674+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 806980,
+  "sha256": "f31357e24ec243e7cd174eff82f381ac65520bc4df05bab6dcb87731fa8efe1b",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "256503",
+      "car_year": "2026",
+      "car_name": "605领航版",
+      "official_price": "15.99万"
+    },
+    {
+      "car_id": "256504",
+      "car_year": "2026",
+      "car_name": "710远航版",
+      "official_price": "16.89万"
+    },
+    {
+      "car_id": "256505",
+      "car_year": "2026",
+      "car_name": "605旗舰版",
+      "official_price": "16.89万"
+    },
+    {
+      "car_id": "256467",
+      "car_year": "2026",
+      "car_name": "710远航旗舰版",
+      "official_price": "17.99万"
+    },
+    {
+      "car_id": "250178",
+      "car_year": "2025",
+      "car_name": "520领航版",
+      "official_price": "14.38万"
+    },
+    {
+      "car_id": "250179",
+      "car_year": "2025",
+      "car_name": "605领航Pro版",
+      "official_price": "15.38万"
+    },
+    {
+      "car_id": "250180",
+      "car_year": "2025",
+      "car_name": "605领航Plus版",
+      "official_price": "16.38万"
+    }
+  ]
+}

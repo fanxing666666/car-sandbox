@@ -1,0 +1,112 @@
+{
+  "candidate_id": "sales_r091",
+  "series_id": "25486",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25486&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:44.736815+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1664644,
+  "sha256": "cc8471585d065057d956a3b467a7219fcd4cd59c53412b04d844f7e20205955c",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263482",
+      "car_year": "2027",
+      "car_name": "630 舒享版",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "263301",
+      "car_year": "2027",
+      "car_name": "630 尊享版",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "263484",
+      "car_year": "2027",
+      "car_name": "630 激光耀享版",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "263483",
+      "car_year": "2027",
+      "car_name": "630 激光智享版",
+      "official_price": "14.69万"
+    },
+    {
+      "car_id": "263485",
+      "car_year": "2027",
+      "car_name": "800 激光远航版",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "263486",
+      "car_year": "2027",
+      "car_name": "800 激光旗舰版",
+      "official_price": "15.99万"
+    },
+    {
+      "car_id": "257646",
+      "car_year": "2026",
+      "car_name": "510Pro+",
+      "official_price": "10.99万"
+    },
+    {
+      "car_id": "252452",
+      "car_year": "2026",
+      "car_name": "510Max",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "257647",
+      "car_year": "2026",
+      "car_name": "630Pro+",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "252453",
+      "car_year": "2026",
+      "car_name": "630Max",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "252454",
+      "car_year": "2026",
+      "car_name": "630舒享Ultra",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "252455",
+      "car_year": "2026",
+      "car_name": "630激光Ultra",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "252456",
+      "car_year": "2026",
+      "car_name": "630激光Ultra+",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "253665",
+      "car_year": "2026",
+      "car_name": "240Max",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "253666",
+      "car_year": "2026",
+      "car_name": "240激光Ultra",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "256441",
+      "car_year": "2026",
+      "car_name": "240激光Ultra+",
+      "official_price": "13.99万"
+    }
+  ]
+}

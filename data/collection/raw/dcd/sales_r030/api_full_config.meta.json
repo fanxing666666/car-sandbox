@@ -1,0 +1,88 @@
+{
+  "candidate_id": "sales_r030",
+  "series_id": "4567",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4567&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:22.949292+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1177086,
+  "sha256": "3ce328343185bc1863d533cb1dd44f4c31e18261286248675742868d253a6230",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260851",
+      "car_year": "2027",
+      "car_name": "旅行家 1.5T DCT标准版",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "260852",
+      "car_year": "2027",
+      "car_name": "旅行家 1.5T DCT进阶版",
+      "official_price": "10.99万"
+    },
+    {
+      "car_id": "261648",
+      "car_year": "2027",
+      "car_name": "旅行家 1.5T DCT七座版",
+      "official_price": "11.49万"
+    },
+    {
+      "car_id": "260822",
+      "car_year": "2027",
+      "car_name": "旅行家 1.5T DHT混动进阶版",
+      "official_price": "13.69万"
+    },
+    {
+      "car_id": "259811",
+      "car_year": "2027",
+      "car_name": "旅行家 1.5T DCT燃油高光版",
+      "official_price": "11.29万"
+    },
+    {
+      "car_id": "260119",
+      "car_year": "2027",
+      "car_name": "旅行家 1.5T DHT混动高光版",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "251172",
+      "car_year": "2026",
+      "car_name": "旅行家 1.5T DCT标准版",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "251173",
+      "car_year": "2026",
+      "car_name": "旅行家 1.5T DCT进阶版",
+      "official_price": "10.99万"
+    },
+    {
+      "car_id": "251174",
+      "car_year": "2026",
+      "car_name": "旅行家 1.5T DCT七座版",
+      "official_price": "11.49万"
+    },
+    {
+      "car_id": "251175",
+      "car_year": "2026",
+      "car_name": "旅行家 1.5T DHT混动两驱版",
+      "official_price": "12.19万"
+    },
+    {
+      "car_id": "251176",
+      "car_year": "2026",
+      "car_name": "旅行家 1.5T DHT混动标准版",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "251177",
+      "car_year": "2026",
+      "car_name": "旅行家 1.5T DHT混动进阶版",
+      "official_price": "13.69万"
+    }
+  ]
+}

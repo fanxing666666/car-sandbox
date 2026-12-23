@@ -1,0 +1,11 @@
+{
+  "candidate_id": "ice02",
+  "series_id": 1014,
+  "url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=1014&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T08:45:06.407005+00:00",
+  "status_code": 200,
+  "bytes": 775323,
+  "sha256": "127d60984c199fa1a6e037aa3d62114cc7a139c86a05e6eb2b0f0fa2743b3f7b",
+  "ok": true,
+  "summary": "cars=8 2025 1.5L 手动质美版 [250309] ¥8.99万 | 2025 1.5L 自动质悦版 [250310] ¥9.99万 | 2025 2.0L 自动质擎版 [250311] ¥9.99万 | 2025 2.0L 自动质炫版 [250312] ¥11.29万 | 2025 2.0L 自动质雅版 [250313] ¥11.59万 | 2025 2.0L 自动质耀版 [250314] ¥11.99万 | 2025 2.0L 自动质臻版 [250315] ¥12.29万 | 2025 2.0L 自动质尊版 [250316] ¥14.19万"
+}

@@ -1,0 +1,11 @@
+{
+  "candidate_id": "perf01",
+  "series_id": 157,
+  "url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=157&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T08:44:59.452886+00:00",
+  "status_code": 200,
+  "bytes": 2067453,
+  "sha256": "2cb44ac4ae7e1b92866dd83fff916f4419051a66402ce9095773a955143b4651",
+  "ok": true,
+  "summary": "cars=25 2027 Carrera 3.0T [260380] ¥151.8万 | 2027 Carrera T 3.0T [260391] ¥163.8万 | 2027 Carrera GTS 3.6T [260390] ¥196.8万 | 2027 Carrera 4 GTS 3.6T [260389] ¥204.8万 | 2027 Carrera Cabriolet 3.0T [260388] ¥166.8万 | 2027 Carrera GTS Cabriolet 3.6T [260387] ¥211.8万 | 2027 Carrera 4 GTS Cabriolet 3.6T [260386] ¥219.8万 | 2027 Targa 4 GTS 3.6T [260385] ¥219.8万 | 2027 Turbo S 3.6T [260384] ¥272.8万 | 2027 Turbo S Cabriolet 3.6T [260383] ¥287.8万 | 2027 GT3 4.0L [260382] ¥226.8万 | 2027 GT3 Touring 4.0L [260381] ¥226.8万 | 2026 Carrera 3.0T [252828] ¥146.8万 | 2026 Carrera T 3.0T [252829] ¥163.3万 | 2026 Carrera GTS 3.6T [252830] ¥196.8万 | 2026 Carrera 4 GTS 3.6T [252831] ¥204.8万 | 2026 Carrera Cabriolet 3.0T [252832] ¥166.8万 | 2026 Carrera GTS Cabriolet 3.6T [252833] ¥211.8万 | 2026 Carrera 4 GTS Cabriolet 3.6T [252834] ¥219.8万 | 2026 Targa 4 GTS 3.6T [252835] ¥219.8万 | 2026 Turbo S 3.6T [246616] ¥272.8万 | 2026 Turbo S Cabriolet 3.6T [251632] ¥287.8万 | 2026 GT3 4.0L [252836] ¥226.8万 | 2026 GT3 Touring 4.0L [252837] ¥226.8万 | 2026 Spirit 70 3.6T [247794] ¥266.8万"
+}

@@ -1,0 +1,201 @@
+{
+  "checked_at_utc": "2026-12-23T09:27:19.291368+00:00",
+  "staging": "C:\\Users\\18647\\Desktop\\car-sandbox\\data\\collection\\staging.csv",
+  "base_library": "C:\\Users\\18647\\Desktop\\car-sandbox\\data\\cars_library.csv",
+  "online": false,
+  "errors": [],
+  "checks": [
+    "library_header_unchanged_and_staging_header_exact",
+    "row_types_ranges_energy_and_electric_field_rules",
+    "no_duplicate_id_name_source_within_or_against_library",
+    "raw_sha_and_field_level_provenance"
+  ],
+  "rows": 15,
+  "base_library_rows": 27,
+  "evidences": [
+    {
+      "row": 2,
+      "candidate_id": "phev01",
+      "library_id": "lib_qinplus_dmi220",
+      "dcd_series_id": "4802",
+      "dcd_car_id": "260986",
+      "raw_file": "data/collection/raw/dcd/phev01/api_full_config.json",
+      "raw_sha256": "802f5e0c0f9781f3e6e95da48d60d8da0e49d966769736ccf165b7bab2ff8064",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4802&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4802&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 3,
+      "candidate_id": "phev02",
+      "library_id": "lib_songplus_dmi112",
+      "dcd_series_id": "4865",
+      "dcd_car_id": "244758",
+      "raw_file": "data/collection/raw/dcd/phev02/api_full_config.json",
+      "raw_sha256": "390091c64c7b1a3f877df90db5db061e6b8454810c8ddabdf4925bbf4df4edea",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4865&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4865&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 4,
+      "candidate_id": "phev03",
+      "library_id": "lib_xingjian7_135",
+      "dcd_series_id": "24788",
+      "dcd_car_id": "253459",
+      "raw_file": "data/collection/raw/dcd/phev03/api_full_config.json",
+      "raw_sha256": "004d2e151cc31e5825c1e144e4154633acd594701ad73c5bea06922695fceadf",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=24788&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=24788&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 5,
+      "candidate_id": "phev04",
+      "library_id": "lib_xingyao8_225",
+      "dcd_series_id": "25236",
+      "dcd_car_id": "257109",
+      "raw_file": "data/collection/raw/dcd/phev04/api_full_config.json",
+      "raw_sha256": "e138c94fe0eb2fd3f525c057c7986784763c99141fcc332dfe5b645ebaa74699",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25236&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25236&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 6,
+      "candidate_id": "phev05",
+      "library_id": "lib_qiyuan_a05_145",
+      "dcd_series_id": "9129",
+      "dcd_car_id": "241129",
+      "raw_file": "data/collection/raw/dcd/phev05/api_full_config.json",
+      "raw_sha256": "15b022232eabc02cc781fddaf7ac5154b8443fa96226d680597c6176e43e67d1",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9129&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9129&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 7,
+      "candidate_id": "phev06",
+      "library_id": "lib_haval_ximo_150",
+      "dcd_series_id": "9113",
+      "dcd_car_id": "250749",
+      "raw_file": "data/collection/raw/dcd/phev06/api_full_config.json",
+      "raw_sha256": "50645a59ae2a14e85714b72c6dcc5786ff2cc17b92d44dec8bdb3a4f72256571",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9113&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9113&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 8,
+      "candidate_id": "phev07",
+      "library_id": "lib_hongqi_h5_170",
+      "dcd_series_id": "3801",
+      "dcd_car_id": "263836",
+      "raw_file": "data/collection/raw/dcd/phev07/api_full_config.json",
+      "raw_sha256": "cb56bd01deed7aaf0356f43f9d60fbcdfc5a53300d461c7d8ad2bbe93e6ffcd8",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=3801&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=3801&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 9,
+      "candidate_id": "phev08",
+      "library_id": "lib_chuanqi_m8_248",
+      "dcd_series_id": "24787",
+      "dcd_car_id": "254969",
+      "raw_file": "data/collection/raw/dcd/phev08/api_full_config.json",
+      "raw_sha256": "05f1b4c8ad6dd731ae3e042398fc5fd979ea58476c5fff9946d81e74a6169cfe",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=24787&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=24787&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 10,
+      "candidate_id": "erev01",
+      "library_id": "lib_l6_ultra51",
+      "dcd_series_id": "5845",
+      "dcd_car_id": "258702",
+      "raw_file": "data/collection/raw/dcd/erev01/api_full_config.json",
+      "raw_sha256": "cefffb55827aff374366dd8229a46091896a835043878e2fcf321ee886d31582",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5845&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5845&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 11,
+      "candidate_id": "erev02",
+      "library_id": "lib_m7_max5_awd56",
+      "dcd_series_id": "5820",
+      "dcd_car_id": "264806",
+      "raw_file": "data/collection/raw/dcd/erev02/api_full_config.json",
+      "raw_sha256": "cc9e44c4c3f2902cebb5b630e03246c5bb84d05ea367cf15d139473bae289704",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5820&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5820&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 12,
+      "candidate_id": "erev03",
+      "library_id": "lib_c16_280_6",
+      "dcd_series_id": "10125",
+      "dcd_car_id": "259824",
+      "raw_file": "data/collection/raw/dcd/erev03/api_full_config.json",
+      "raw_sha256": "8e4aef47afa6e408bba50143ace2e5eb599192d5a98b566dd2dce43324e4e8fb",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=10125&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=10125&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 13,
+      "candidate_id": "erev04",
+      "library_id": "lib_s07_300_ultra",
+      "dcd_series_id": "6027",
+      "dcd_car_id": "250052",
+      "raw_file": "data/collection/raw/dcd/erev04/api_full_config.json",
+      "raw_sha256": "95abd7cdabd33f2d088d459f6a1494abfb64a3169e8c1a3da699bdfedd2c1afe",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=6027&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=6027&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 14,
+      "candidate_id": "erev05",
+      "library_id": "lib_free_awd_awaken",
+      "dcd_series_id": "4760",
+      "dcd_car_id": "248544",
+      "raw_file": "data/collection/raw/dcd/erev05/api_full_config.json",
+      "raw_sha256": "fa1748f0ff521799a682ff2c6ec79a6aa7cd5ecb804472b955a2ccc2089f447b",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4760&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4760&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 15,
+      "candidate_id": "erev06",
+      "library_id": "lib_im_ls6_66max",
+      "dcd_series_id": "9118",
+      "dcd_car_id": "250741",
+      "raw_file": "data/collection/raw/dcd/erev06/api_full_config.json",
+      "raw_sha256": "e3a8655ffd561b28c8a5525816a14f8b148266095c5fccb9f7c30b4f0e84670d",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9118&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9118&aid=1839&app_name=auto_web_pc&version_code=476"
+    },
+    {
+      "row": 16,
+      "candidate_id": "erev07",
+      "library_id": "lib_bj40_erev_252",
+      "dcd_series_id": "9723",
+      "dcd_car_id": "259048",
+      "raw_file": "data/collection/raw/dcd/erev07/api_full_config.json",
+      "raw_sha256": "eeb08c32e9a6d3fdc9225c644e7bf5c3fe9dd037ee8178c1c6d90090eb2bbfb2",
+      "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9723&aid=1839&app_name=auto_web_pc&version_code=476",
+      "source_api_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9723&aid=1839&app_name=auto_web_pc&version_code=476"
+    }
+  ],
+  "header": [
+    "id",
+    "name",
+    "brand",
+    "year",
+    "energy_type",
+    "length_mm",
+    "width_mm",
+    "height_mm",
+    "wheelbase_mm",
+    "power_kw",
+    "battery_kwh",
+    "range_cltc_km",
+    "seats",
+    "price_cny",
+    "source_url"
+  ],
+  "passed": true,
+  "total_errors": 0
+}

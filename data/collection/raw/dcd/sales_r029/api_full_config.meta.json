@@ -1,0 +1,76 @@
+{
+  "candidate_id": "sales_r029",
+  "series_id": "8956",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=8956&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:21.318661+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 856571,
+  "sha256": "00fb99a168f5c439edbc0554b20644ee0d43146bc4f6d16ef20129c83517c8a2",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263955",
+      "car_year": "2027",
+      "car_name": "222km 快乐马 五门版",
+      "official_price": "4.49万"
+    },
+    {
+      "car_id": "264042",
+      "car_year": "2027",
+      "car_name": "222km 平安马 五门版",
+      "official_price": "4.99万"
+    },
+    {
+      "car_id": "264043",
+      "car_year": "2027",
+      "car_name": "328km 橙意马 五门版",
+      "official_price": "4.99万"
+    },
+    {
+      "car_id": "260989",
+      "car_year": "2027",
+      "car_name": "328km 如意马 五门版",
+      "official_price": "5.49万"
+    },
+    {
+      "car_id": "262851",
+      "car_year": "2026",
+      "car_name": "222km 吉祥马",
+      "official_price": "3.79万"
+    },
+    {
+      "car_id": "250210",
+      "car_year": "2026",
+      "car_name": "222km 炫彩马",
+      "official_price": "3.89万"
+    },
+    {
+      "car_id": "250211",
+      "car_year": "2026",
+      "car_name": "222km 闪耀马",
+      "official_price": "4.19万"
+    },
+    {
+      "car_id": "263297",
+      "car_year": "2026",
+      "car_name": "222km 开心马",
+      "official_price": "4.19万"
+    },
+    {
+      "car_id": "263296",
+      "car_year": "2026",
+      "car_name": "222km 幸运马",
+      "official_price": "4.59万"
+    },
+    {
+      "car_id": "255568",
+      "car_year": "2026",
+      "car_name": "222km 摩登马",
+      "official_price": "4.59万"
+    }
+  ]
+}

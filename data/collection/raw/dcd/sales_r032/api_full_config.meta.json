@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r032",
+  "series_id": "26012",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26012&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:26.274527+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 645911,
+  "sha256": "a595c820646d2c52b800db32e213349f0a8a8d91ca9d3b6ea9316f2d5285e9f2",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "261507",
+      "car_year": "2026",
+      "car_name": "650 舒享版",
+      "official_price": "11.69万"
+    },
+    {
+      "car_id": "261205",
+      "car_year": "2026",
+      "car_name": "610 激光雷达版",
+      "official_price": "12.69万"
+    },
+    {
+      "car_id": "256726",
+      "car_year": "2026",
+      "car_name": "610 旗舰版",
+      "official_price": "13.69万"
+    },
+    {
+      "car_id": "260805",
+      "car_year": "2026",
+      "car_name": "845 激光雷达版",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "261406",
+      "car_year": "2026",
+      "car_name": "845 旗舰版",
+      "official_price": "15.99万"
+    }
+  ]
+}

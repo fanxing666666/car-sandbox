@@ -1,0 +1,52 @@
+{
+  "candidate_id": "sales_r027",
+  "series_id": "25401",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25401&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:17.967967+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 684224,
+  "sha256": "96b80af9a729bdc027f18e7514d9876cdd437665df1817581c9486b8bf0ccf60",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260251",
+      "car_year": "2026",
+      "car_name": "450PRO",
+      "official_price": "6.98万"
+    },
+    {
+      "car_id": "256151",
+      "car_year": "2026",
+      "car_name": "450MAX",
+      "official_price": "7.98万"
+    },
+    {
+      "car_id": "262668",
+      "car_year": "2026",
+      "car_name": "550PRO",
+      "official_price": "7.78万"
+    },
+    {
+      "car_id": "262669",
+      "car_year": "2026",
+      "car_name": "550MAX",
+      "official_price": "8.78万"
+    },
+    {
+      "car_id": "264465",
+      "car_year": "2026",
+      "car_name": "530PRO换电版",
+      "official_price": "9.2万"
+    },
+    {
+      "car_id": "264309",
+      "car_year": "2026",
+      "car_name": "530MAX换电版",
+      "official_price": "10万"
+    }
+  ]
+}

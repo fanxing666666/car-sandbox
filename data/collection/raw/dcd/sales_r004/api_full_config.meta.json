@@ -1,0 +1,94 @@
+{
+  "candidate_id": "sales_r004",
+  "series_id": "4499",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4499&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:42.958309+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1036943,
+  "sha256": "a358419bf1474a0bf35fe3ca247e57d016bdc4489778b9670b46effe898226b1",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "256634",
+      "car_year": "2026",
+      "car_name": "第五代 205km 磷酸铁锂 四门版 进阶款",
+      "official_price": "4.48万"
+    },
+    {
+      "car_id": "256635",
+      "car_year": "2026",
+      "car_name": "第五代 205km 磷酸铁锂 四门版 臻享款",
+      "official_price": "4.98万"
+    },
+    {
+      "car_id": "256636",
+      "car_year": "2026",
+      "car_name": "第五代 301km 磷酸铁锂 四门版 进阶款",
+      "official_price": "4.98万"
+    },
+    {
+      "car_id": "256637",
+      "car_year": "2026",
+      "car_name": "第五代 301km 磷酸铁锂 四门版 臻享款",
+      "official_price": "5.48万"
+    },
+    {
+      "car_id": "243412",
+      "car_year": "2025",
+      "car_name": " 205km 磷酸铁锂 四门版 进阶款",
+      "official_price": "4.48万"
+    },
+    {
+      "car_id": "240527",
+      "car_year": "2025",
+      "car_name": "205km 磷酸铁锂 四门版 臻享款",
+      "official_price": "4.98万"
+    },
+    {
+      "car_id": "245437",
+      "car_year": "2025",
+      "car_name": "205km 磷酸铁锂 四门版 臻享+款",
+      "official_price": "5.08万"
+    },
+    {
+      "car_id": "253736",
+      "car_year": "2025",
+      "car_name": "301km 磷酸铁锂 四门版 臻享+款",
+      "official_price": "5.58万"
+    },
+    {
+      "car_id": "96349",
+      "car_year": "2024",
+      "car_name": "120km 磷酸铁锂",
+      "official_price": "3.58万"
+    },
+    {
+      "car_id": "239562",
+      "car_year": "2024",
+      "car_name": "170km 三元锂",
+      "official_price": "4.18万"
+    },
+    {
+      "car_id": "96348",
+      "car_year": "2024",
+      "car_name": "170km 磷酸铁锂",
+      "official_price": "4.18万"
+    },
+    {
+      "car_id": "239446",
+      "car_year": "2024",
+      "car_name": "215km青春版 磷酸铁锂",
+      "official_price": "4.08万"
+    },
+    {
+      "car_id": "79759",
+      "car_year": "2024",
+      "car_name": "215km进阶版 磷酸铁锂",
+      "official_price": "4.68万"
+    }
+  ]
+}

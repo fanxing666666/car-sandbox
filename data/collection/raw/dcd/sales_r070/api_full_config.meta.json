@@ -1,0 +1,76 @@
+{
+  "candidate_id": "sales_r070",
+  "series_id": "2975",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=2975&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:12.852750+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 921609,
+  "sha256": "d9a7cd8817b723cd5c1308d119a02c4963ce1413bf64b575618e7b3f97bc4813",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263877",
+      "car_year": "2027",
+      "car_name": "1.5L 手动超能",
+      "official_price": "6.68万"
+    },
+    {
+      "car_id": "263450",
+      "car_year": "2027",
+      "car_name": "1.5L CVT超能",
+      "official_price": "7.38万"
+    },
+    {
+      "car_id": "263411",
+      "car_year": "2027",
+      "car_name": "1.5L CVT超能MAX",
+      "official_price": "7.88万"
+    },
+    {
+      "car_id": "110288",
+      "car_year": "2025",
+      "car_name": "1.5L 手动超能版",
+      "official_price": "6.68万"
+    },
+    {
+      "car_id": "110478",
+      "car_year": "2025",
+      "car_name": "1.5L CVT超能版",
+      "official_price": "7.38万"
+    },
+    {
+      "car_id": "249417",
+      "car_year": "2025",
+      "car_name": "1.5L CVT超能MAX",
+      "official_price": "7.88万"
+    },
+    {
+      "car_id": "246040",
+      "car_year": "2025",
+      "car_name": "缤越L 1.5TD DCT超越版",
+      "official_price": "8.48万"
+    },
+    {
+      "car_id": "239207",
+      "car_year": "2025",
+      "car_name": "缤越L 1.5TD DCT星钻版",
+      "official_price": "8.98万"
+    },
+    {
+      "car_id": "241072",
+      "car_year": "2025",
+      "car_name": "缤越L 1.5TD DCT星耀版",
+      "official_price": "9.68万"
+    },
+    {
+      "car_id": "253758",
+      "car_year": "2025",
+      "car_name": "缤越L 1.5TD DCT Battle版",
+      "official_price": "9.78万"
+    }
+  ]
+}

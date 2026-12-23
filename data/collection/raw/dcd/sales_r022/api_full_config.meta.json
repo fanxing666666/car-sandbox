@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r022",
+  "series_id": "25678",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25678&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:11.367291+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 618320,
+  "sha256": "03941799f4ef7c5a0e025ed6635a12cccb7e01918bb0409fa908f094982f1987",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "256706",
+      "car_year": "2026",
+      "car_name": "310热爱版",
+      "official_price": "5.89万"
+    },
+    {
+      "car_id": "256705",
+      "car_year": "2026",
+      "car_name": "310分享版",
+      "official_price": "6.79万"
+    },
+    {
+      "car_id": "256708",
+      "car_year": "2026",
+      "car_name": "420热爱版",
+      "official_price": "6.89万"
+    },
+    {
+      "car_id": "256707",
+      "car_year": "2026",
+      "car_name": "420分享版",
+      "official_price": "7.89万"
+    },
+    {
+      "car_id": "262367",
+      "car_year": "2026",
+      "car_name": "420摩登版",
+      "official_price": "8.89万"
+    }
+  ]
+}

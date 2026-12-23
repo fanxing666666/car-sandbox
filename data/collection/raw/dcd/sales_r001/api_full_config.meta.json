@@ -1,0 +1,64 @@
+{
+  "candidate_id": "sales_r001",
+  "series_id": "20154",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=20154&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:37.650733+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 824750,
+  "sha256": "2aef88242de0ed7d04a6e7153aa3ae3b4fd3ce27849bde88a6ef546ee27752e5",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "259371",
+      "car_year": "2026",
+      "car_name": "310km 向往版",
+      "official_price": "6.48万"
+    },
+    {
+      "car_id": "259370",
+      "car_year": "2026",
+      "car_name": "310km 乘风版",
+      "official_price": "7.18万"
+    },
+    {
+      "car_id": "259369",
+      "car_year": "2026",
+      "car_name": "410km 向往版",
+      "official_price": "7.18万"
+    },
+    {
+      "car_id": "259295",
+      "car_year": "2026",
+      "car_name": "410km 乘风版",
+      "official_price": "7.88万"
+    },
+    {
+      "car_id": "259283",
+      "car_year": "2026",
+      "car_name": "480km 探索版",
+      "official_price": "8.68万"
+    },
+    {
+      "car_id": "259296",
+      "car_year": "2026",
+      "car_name": "480km 探索+版",
+      "official_price": "9.48万"
+    },
+    {
+      "car_id": "264276",
+      "car_year": "2026",
+      "car_name": "460km STAR Ace",
+      "official_price": "9.18万"
+    },
+    {
+      "car_id": "264277",
+      "car_year": "2026",
+      "car_name": "480km STAR Chill",
+      "official_price": "9.18万"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r005",
+  "series_id": "9267",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9267&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:06:44.697562+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 635883,
+  "sha256": "57636f4cd993f8a4aa06c25824489dd560cd556e8e9ff3312b54c5ff2c26cc19",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257247",
+      "car_year": "2026",
+      "car_name": "403舒享版",
+      "official_price": "6.58万"
+    },
+    {
+      "car_id": "254119",
+      "car_year": "2026",
+      "car_name": "403悦享版",
+      "official_price": "6.98万"
+    },
+    {
+      "car_id": "254120",
+      "car_year": "2026",
+      "car_name": "505悦享版",
+      "official_price": "7.68万"
+    },
+    {
+      "car_id": "92961",
+      "car_year": "2026",
+      "car_name": "505激光雷达版",
+      "official_price": "8.68万"
+    },
+    {
+      "car_id": "263785",
+      "car_year": "2026",
+      "car_name": "505S",
+      "official_price": "9.28万"
+    }
+  ]
+}

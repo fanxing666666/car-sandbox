@@ -1,0 +1,48 @@
+{
+  "candidate_id": "phev04",
+  "series_id": "25236",
+  "car_id_target": "257109",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25236&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:35.605359+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 718744,
+  "sha256": "e138c94fe0eb2fd3f525c057c7986784763c99141fcc332dfe5b645ebaa74699",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257109",
+      "car_year": "2026",
+      "car_name": "225km EM-i 远航家航海版",
+      "official_price": "14.28万"
+    },
+    {
+      "car_id": "256956",
+      "car_year": "2026",
+      "car_name": "225km EM-i 远航家远洋版",
+      "official_price": "15.18万"
+    },
+    {
+      "car_id": "256955",
+      "car_year": "2026",
+      "car_name": "225km EM-i 远航家星河版",
+      "official_price": "16.18万"
+    },
+    {
+      "car_id": "257110",
+      "car_year": "2026",
+      "car_name": "225km EM-P 远航家星河版+耀夜套装",
+      "official_price": "17.28万"
+    },
+    {
+      "car_id": "247833",
+      "car_year": "2025",
+      "car_name": "130km EM-i 尊享版",
+      "official_price": "13.58万"
+    }
+  ],
+  "target_present": true
+}

@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r046",
+  "series_id": "25116",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25116&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:46.330540+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 885594,
+  "sha256": "37d41bfd9edb41f06d0db22e5aa831370d695cfb1c4e69890b7125527a0479af",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257603",
+      "car_year": "2026",
+      "car_name": "420km 自在版",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "257604",
+      "car_year": "2026",
+      "car_name": "420km 发光版",
+      "official_price": "12.58万"
+    },
+    {
+      "car_id": "261219",
+      "car_year": "2026",
+      "car_name": "420km 栖息地",
+      "official_price": "13.33万"
+    },
+    {
+      "car_id": "264671",
+      "car_year": "2026",
+      "car_name": "420km 片刻流金",
+      "official_price": "13.58万"
+    },
+    {
+      "car_id": "263882",
+      "car_year": "2026",
+      "car_name": "560km 自在版",
+      "official_price": "13.68万"
+    },
+    {
+      "car_id": "263963",
+      "car_year": "2026",
+      "car_name": "560km 发光版",
+      "official_price": "14.28万"
+    },
+    {
+      "car_id": "263964",
+      "car_year": "2026",
+      "car_name": "560km 栖息地",
+      "official_price": "15.03万"
+    },
+    {
+      "car_id": "264534",
+      "car_year": "2026",
+      "car_name": "560km 片刻流金",
+      "official_price": "15.28万"
+    },
+    {
+      "car_id": "265148",
+      "car_year": "2026",
+      "car_name": "420km glow rod收藏版",
+      "official_price": "18.18万"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "candidate_id": "sales_r073",
+  "series_id": "25573",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25573&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:17.891001+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 862179,
+  "sha256": "70bd15a367211d461a43825d297a29c07743e28132b6739061a8ac92053e9248",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "258184",
+      "car_year": "2026",
+      "car_name": "535 PLUS换电版",
+      "official_price": "10.48万"
+    },
+    {
+      "car_id": "258186",
+      "car_year": "2026",
+      "car_name": "535 MAX换电版",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "259160",
+      "car_year": "2026",
+      "car_name": "535MAX+换电版",
+      "official_price": "11.68万"
+    },
+    {
+      "car_id": "259155",
+      "car_year": "2026",
+      "car_name": "460 PLUS",
+      "official_price": "8.48万"
+    },
+    {
+      "car_id": "258181",
+      "car_year": "2026",
+      "car_name": "560 MAX",
+      "official_price": "9.28万"
+    },
+    {
+      "car_id": "258182",
+      "car_year": "2026",
+      "car_name": "560 MAX+",
+      "official_price": "9.98万"
+    },
+    {
+      "car_id": "258183",
+      "car_year": "2026",
+      "car_name": "660 ULTRA",
+      "official_price": "11.28万"
+    },
+    {
+      "car_id": "264308",
+      "car_year": "2026",
+      "car_name": "535ULTRA激光换电版",
+      "official_price": "12.53万"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "candidate_id": "sales_r039",
+  "series_id": "4563",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4563&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:34.840774+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 946864,
+  "sha256": "6ffc6e7cb569039affcbe6b7e2edc8db238e60bc2553b2d56416f207f69be91e",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "249821",
+      "car_year": "2026",
+      "car_name": "1.5T 两驱 拉布拉多版",
+      "official_price": "12.39万"
+    },
+    {
+      "car_id": "249613",
+      "car_year": "2026",
+      "car_name": "1.5T 两驱 边牧版",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "263270",
+      "car_year": "2026",
+      "car_name": "1.5T 两驱 边牧领航版",
+      "official_price": "13.89万"
+    },
+    {
+      "car_id": "249397",
+      "car_year": "2026",
+      "car_name": "2.0T 四驱 中华田园犬版",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "263271",
+      "car_year": "2026",
+      "car_name": "2.0T 四驱 中华田园犬领航版",
+      "official_price": "15.89万"
+    },
+    {
+      "car_id": "261032",
+      "car_year": "2026",
+      "car_name": "1.5T Hi2电混 Pro版",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "263269",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4电混 Max版",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "263146",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4电混 Max领航版",
+      "official_price": "13.79万"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r054",
+  "series_id": "20041",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=20041&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:56.086336+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 714108,
+  "sha256": "e5954fed0fce28bf2494e68cbe3df1ec7134cbf89872ee2402837fdf2620fbdf",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "258908",
+      "car_year": "2026",
+      "car_name": "后驱标准版",
+      "official_price": "23.35万"
+    },
+    {
+      "car_id": "256134",
+      "car_year": "2026",
+      "car_name": "四驱GT",
+      "official_price": "38.99万"
+    },
+    {
+      "car_id": "244341",
+      "car_year": "2025",
+      "car_name": "后驱长续航版",
+      "official_price": "25.35万"
+    },
+    {
+      "car_id": "245384",
+      "car_year": "2025",
+      "car_name": "四驱Pro版",
+      "official_price": "27.99万"
+    },
+    {
+      "car_id": "243271",
+      "car_year": "2025",
+      "car_name": "四驱Max版",
+      "official_price": "32.99万"
+    }
+  ]
+}

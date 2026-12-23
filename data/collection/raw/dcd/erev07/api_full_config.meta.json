@@ -1,0 +1,78 @@
+{
+  "candidate_id": "erev07",
+  "series_id": "9723",
+  "car_id_target": "259048",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9723&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:55.893933+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1107649,
+  "sha256": "eeb08c32e9a6d3fdc9225c644e7bf5c3fe9dd037ee8178c1c6d90090eb2bbfb2",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "258156",
+      "car_year": "2026",
+      "car_name": "长续航 201 Max",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "259047",
+      "car_year": "2026",
+      "car_name": "长续航 201 Max+",
+      "official_price": "20.48万"
+    },
+    {
+      "car_id": "259048",
+      "car_year": "2026",
+      "car_name": "长续航 252 Ultra",
+      "official_price": "20.98万"
+    },
+    {
+      "car_id": "264893",
+      "car_year": "2026",
+      "car_name": "252 激光雷达版",
+      "official_price": "20.98万"
+    },
+    {
+      "car_id": "263306",
+      "car_year": "2026",
+      "car_name": "黑曜版",
+      "official_price": "18.48万"
+    },
+    {
+      "car_id": "255867",
+      "car_year": "2026",
+      "car_name": "赤兔标准版",
+      "official_price": "27.98万"
+    },
+    {
+      "car_id": "253800",
+      "car_year": "2025",
+      "car_name": "标准版Ⅰ",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "243495",
+      "car_year": "2025",
+      "car_name": "标准版",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "243496",
+      "car_year": "2025",
+      "car_name": "进阶版",
+      "official_price": "19.98万"
+    },
+    {
+      "car_id": "253718",
+      "car_year": "2025",
+      "car_name": "元境智行版",
+      "official_price": "20.48万"
+    }
+  ],
+  "target_present": true
+}

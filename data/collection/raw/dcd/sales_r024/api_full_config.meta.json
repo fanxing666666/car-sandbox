@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r024",
+  "series_id": "5828",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5828&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:14.605844+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 896159,
+  "sha256": "a881c463fad5c9fd5045388af4bb94b61f961838777137ac2522532fc24f45df",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257836",
+      "car_year": "2026",
+      "car_name": "改款 437 随心版",
+      "official_price": "6.88万"
+    },
+    {
+      "car_id": "257837",
+      "car_year": "2026",
+      "car_name": "改款 437 从容版",
+      "official_price": "7.68万"
+    },
+    {
+      "car_id": "257838",
+      "car_year": "2026",
+      "car_name": "改款 437 自由版",
+      "official_price": "8.38万"
+    },
+    {
+      "car_id": "257840",
+      "car_year": "2026",
+      "car_name": "改款 437 智趣版",
+      "official_price": "8.98万"
+    },
+    {
+      "car_id": "257839",
+      "car_year": "2026",
+      "car_name": "改款 530 智趣版",
+      "official_price": "9.68万"
+    },
+    {
+      "car_id": "264680",
+      "car_year": "2026",
+      "car_name": "530 从容版",
+      "official_price": "8.18万"
+    },
+    {
+      "car_id": "257841",
+      "car_year": "2026",
+      "car_name": "改款 半固态安芯版",
+      "official_price": "10.28万"
+    },
+    {
+      "car_id": "263351",
+      "car_year": "2026",
+      "car_name": "530 周年限量版",
+      "official_price": "8.88万"
+    },
+    {
+      "car_id": "250085",
+      "car_year": "2026",
+      "car_name": "437 随心版",
+      "official_price": "6.88万"
+    }
+  ]
+}

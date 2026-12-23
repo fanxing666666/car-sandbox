@@ -1,0 +1,40 @@
+{
+  "candidate_id": "sales_r040",
+  "series_id": "26052",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26052&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:36.522182+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 595461,
+  "sha256": "4d4a6c39b4e217e0183478be82d70de0737b93c66ac41cf2e4c746bc032ff0de",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "262653",
+      "car_year": "2026",
+      "car_name": "540 Pro",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "262652",
+      "car_year": "2026",
+      "car_name": "660 Pro",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "262651",
+      "car_year": "2026",
+      "car_name": "660 Max 激光雷达版",
+      "official_price": "14.99万"
+    },
+    {
+      "car_id": "257754",
+      "car_year": "2026",
+      "car_name": "660 Ultra 激光雷达版",
+      "official_price": "16.69万"
+    }
+  ]
+}

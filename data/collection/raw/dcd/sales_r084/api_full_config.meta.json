@@ -1,0 +1,52 @@
+{
+  "candidate_id": "sales_r084",
+  "series_id": "1462",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=1462&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:33.267707+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 669013,
+  "sha256": "6eece5b498e673c858116187b8082e9c37c5ebe1238e2f15c424f1449ae1d667",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "252949",
+      "car_year": "2026",
+      "car_name": "PRO 1.5T 手动畅享型 7座",
+      "official_price": "9.79万"
+    },
+    {
+      "car_id": "252943",
+      "car_year": "2026",
+      "car_name": "PRO 1.5T DCT舒享型 5座",
+      "official_price": "10.49万"
+    },
+    {
+      "car_id": "252925",
+      "car_year": "2026",
+      "car_name": "PRO 1.5T DCT舒享型 7座",
+      "official_price": "10.79万"
+    },
+    {
+      "car_id": "252900",
+      "car_year": "2026",
+      "car_name": "PRO 1.5T DCT乐享型 5座",
+      "official_price": "11.09万"
+    },
+    {
+      "car_id": "252924",
+      "car_year": "2026",
+      "car_name": "PRO 1.5T DCT乐享型 7座",
+      "official_price": "11.39万"
+    },
+    {
+      "car_id": "252655",
+      "car_year": "2026",
+      "car_name": "PRO 1.5T DCT尊享型 7座",
+      "official_price": "11.89万"
+    }
+  ]
+}

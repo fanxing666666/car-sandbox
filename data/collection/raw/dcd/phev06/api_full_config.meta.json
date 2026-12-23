@@ -1,0 +1,90 @@
+{
+  "candidate_id": "phev06",
+  "series_id": "9113",
+  "car_id_target": "250749",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9113&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:39.079344+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1237727,
+  "sha256": "50645a59ae2a14e85714b72c6dcc5786ff2cc17b92d44dec8bdb3a4f72256571",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "246245",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4 105 Pro 磷酸铁锂",
+      "official_price": "17.38万"
+    },
+    {
+      "car_id": "246246",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4 150 Pro 磷酸铁锂",
+      "official_price": "18.38万"
+    },
+    {
+      "car_id": "250749",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4 150 Ultra 磷酸铁锂",
+      "official_price": "19.28万"
+    },
+    {
+      "car_id": "256419",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4 150 Ultra 三元锂",
+      "official_price": "19.28万"
+    },
+    {
+      "car_id": "246482",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4 200 Ultra 三元锂",
+      "official_price": "19.98万"
+    },
+    {
+      "car_id": "250872",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4 150 Ultra 领航版 磷酸铁锂",
+      "official_price": "20.18万"
+    },
+    {
+      "car_id": "256420",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4 150 Ultra 领航版 三元锂",
+      "official_price": "20.18万"
+    },
+    {
+      "car_id": "250514",
+      "car_year": "2026",
+      "car_name": "1.5T Hi4 200 Ultra 领航版 三元锂",
+      "official_price": "20.88万"
+    },
+    {
+      "car_id": "100715",
+      "car_year": "2024",
+      "car_name": "1.5T Hi4 102 Air",
+      "official_price": "16.58万"
+    },
+    {
+      "car_id": "100603",
+      "car_year": "2024",
+      "car_name": "1.5T Hi4 102 Pro",
+      "official_price": "17.38万"
+    },
+    {
+      "car_id": "100716",
+      "car_year": "2024",
+      "car_name": "1.5T Hi4 145 Pro",
+      "official_price": "18.38万"
+    },
+    {
+      "car_id": "100291",
+      "car_year": "2024",
+      "car_name": "1.5T Hi4 145 穿越版",
+      "official_price": "19.28万"
+    }
+  ],
+  "target_present": true
+}

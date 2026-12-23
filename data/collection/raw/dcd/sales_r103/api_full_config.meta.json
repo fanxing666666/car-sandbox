@@ -1,0 +1,52 @@
+{
+  "candidate_id": "sales_r103",
+  "series_id": "5273",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=5273&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:10:28.032062+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 698931,
+  "sha256": "e93ddd3bad1ec34fff228cea05349d6ebc1e7d8ce15a0271f04ba5e6ec753ae9",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "264296",
+      "car_year": "2026",
+      "car_name": "xDrive30Li 尊享型M运动曜夜套装",
+      "official_price": "59.8万"
+    },
+    {
+      "car_id": "264292",
+      "car_year": "2026",
+      "car_name": "xDrive30Li 臻藏版",
+      "official_price": "61.8万"
+    },
+    {
+      "car_id": "255924",
+      "car_year": "2026",
+      "car_name": "xDrive40Li M运动曜夜套装",
+      "official_price": "67.8万"
+    },
+    {
+      "car_id": "256128",
+      "car_year": "2026",
+      "car_name": "xDrive40Li 马年版",
+      "official_price": "68.8万"
+    },
+    {
+      "car_id": "255923",
+      "car_year": "2026",
+      "car_name": "xDrive40Li 尊享型M运动曜夜套装",
+      "official_price": "74.8万"
+    },
+    {
+      "car_id": "255925",
+      "car_year": "2026",
+      "car_name": "xDrive30Li 尊享型M运动曜夜套装(2026.11停产)",
+      "official_price": "59.8万"
+    }
+  ]
+}

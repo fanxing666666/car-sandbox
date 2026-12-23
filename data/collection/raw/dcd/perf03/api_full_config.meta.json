@@ -1,0 +1,11 @@
+{
+  "candidate_id": "perf03",
+  "series_id": 260,
+  "url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=260&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T08:45:03.031812+00:00",
+  "status_code": 200,
+  "bytes": 521512,
+  "sha256": "c60fab59112994e8168abad6ca4b2b13703877c87792b6189cde4c081ab3c66b",
+  "ok": true,
+  "summary": "cars=3 2026 AMG GT 50 四门跑车中国特别版 [254385] ¥105.5万 | 2026 AMG GT 63 4MATIC+ [253690] ¥192.48万 | 2025 AMG GT 50 [252178] ¥99.8万"
+}

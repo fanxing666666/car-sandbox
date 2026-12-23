@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r079",
+  "series_id": "6148",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=6148&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:24.902269+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 556431,
+  "sha256": "364bd0714041b77885c9b8bda02d9af413ded0da82ef2b701770628381d256ac",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "262831",
+      "car_year": "2026",
+      "car_name": "210km 熊猫卡丁宁德版",
+      "official_price": "4.99万"
+    },
+    {
+      "car_id": "259221",
+      "car_year": "2026",
+      "car_name": "210km 熊猫勇士",
+      "official_price": "5.09万"
+    },
+    {
+      "car_id": "246471",
+      "car_year": "2025",
+      "car_name": "210km 熊猫mini 元气熊",
+      "official_price": "4.99万"
+    },
+    {
+      "car_id": "241089",
+      "car_year": "2025",
+      "car_name": "210km 熊猫卡丁",
+      "official_price": "4.69万"
+    },
+    {
+      "car_id": "110479",
+      "car_year": "2024",
+      "car_name": "200km 熊猫mini 耐力熊",
+      "official_price": "4.99万"
+    }
+  ]
+}

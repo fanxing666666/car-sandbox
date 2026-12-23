@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r081",
+  "series_id": "25238",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25238&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:28.109957+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 909384,
+  "sha256": "ed2ed08157fccc9f3a232dad84d3b7cbaa2838a994532df5afe352a5ebaf1542",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "262057",
+      "car_year": "2027",
+      "car_name": "530舒享型",
+      "official_price": "10.99万"
+    },
+    {
+      "car_id": "262058",
+      "car_year": "2027",
+      "car_name": "530智享型",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "254449",
+      "car_year": "2027",
+      "car_name": "530尊享型",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "262044",
+      "car_year": "2027",
+      "car_name": "630智享型",
+      "official_price": "13.29万"
+    },
+    {
+      "car_id": "254452",
+      "car_year": "2027",
+      "car_name": "630尊享型",
+      "official_price": "14.29万"
+    },
+    {
+      "car_id": "245370",
+      "car_year": "2027",
+      "car_name": "630旗舰型",
+      "official_price": "15.59万"
+    },
+    {
+      "car_id": "248950",
+      "car_year": "2025",
+      "car_name": "470KM 尊荣型",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "248941",
+      "car_year": "2025",
+      "car_name": "545KM 尊享型",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "248940",
+      "car_year": "2025",
+      "car_name": "545KM 旗舰型",
+      "official_price": "12.98万"
+    }
+  ]
+}

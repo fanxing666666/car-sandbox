@@ -1,0 +1,114 @@
+{
+  "candidate_id": "phev05",
+  "series_id": "9129",
+  "car_id_target": "241129",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9129&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:37.324771+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1381342,
+  "sha256": "15b022232eabc02cc781fddaf7ac5154b8443fa96226d680597c6176e43e67d1",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "241459",
+      "car_year": "2025",
+      "car_name": "真香版 70 领先型",
+      "official_price": "7.89万"
+    },
+    {
+      "car_id": "111117",
+      "car_year": "2025",
+      "car_name": "真香版 70 超越型",
+      "official_price": "8.49万"
+    },
+    {
+      "car_id": "241129",
+      "car_year": "2025",
+      "car_name": "真香版 145 领先型",
+      "official_price": "9.39万"
+    },
+    {
+      "car_id": "241130",
+      "car_year": "2025",
+      "car_name": "真香版 145 超越型",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "111116",
+      "car_year": "2025",
+      "car_name": "真香版 145 卓越型",
+      "official_price": "10.39万"
+    },
+    {
+      "car_id": "94897",
+      "car_year": "2024",
+      "car_name": "70 Lite",
+      "official_price": "8.99万"
+    },
+    {
+      "car_id": "94898",
+      "car_year": "2024",
+      "car_name": "70 Air",
+      "official_price": "9.39万"
+    },
+    {
+      "car_id": "94899",
+      "car_year": "2024",
+      "car_name": "70 Pro",
+      "official_price": "10.39万"
+    },
+    {
+      "car_id": "94900",
+      "car_year": "2024",
+      "car_name": "145 Air",
+      "official_price": "11.69万"
+    },
+    {
+      "car_id": "94901",
+      "car_year": "2024",
+      "car_name": "145 Pro",
+      "official_price": "12.29万"
+    },
+    {
+      "car_id": "94902",
+      "car_year": "2024",
+      "car_name": "145 Max",
+      "official_price": "13.29万"
+    },
+    {
+      "car_id": "100166",
+      "car_year": "2024",
+      "car_name": "真香版 70 领先型",
+      "official_price": "7.89万"
+    },
+    {
+      "car_id": "100214",
+      "car_year": "2024",
+      "car_name": "真香版 70 超越型",
+      "official_price": "8.49万"
+    },
+    {
+      "car_id": "100215",
+      "car_year": "2024",
+      "car_name": "真香版 145 尊贵型",
+      "official_price": "9.39万"
+    },
+    {
+      "car_id": "100216",
+      "car_year": "2024",
+      "car_name": "真香版 145 领先型",
+      "official_price": "9.99万"
+    },
+    {
+      "car_id": "100217",
+      "car_year": "2024",
+      "car_name": "真香版 145 超越型",
+      "official_price": "10.99万"
+    }
+  ],
+  "target_present": true
+}

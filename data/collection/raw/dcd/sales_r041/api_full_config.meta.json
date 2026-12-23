@@ -1,0 +1,52 @@
+{
+  "candidate_id": "sales_r041",
+  "series_id": "10213",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=10213&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:38.191600+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 829773,
+  "sha256": "f96330e5898dbb846eebcf81b1f8bd1d64a8c24d4bf226f0a71bae682f89231c",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "261267",
+      "car_year": "2027",
+      "car_name": "520智行版",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "261268",
+      "car_year": "2027",
+      "car_name": "520智臻版",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "261269",
+      "car_year": "2027",
+      "car_name": "520智臻激光版",
+      "official_price": "14.19万"
+    },
+    {
+      "car_id": "261270",
+      "car_year": "2027",
+      "car_name": "620智臻版",
+      "official_price": "13.99万"
+    },
+    {
+      "car_id": "261271",
+      "car_year": "2027",
+      "car_name": "620智臻激光版",
+      "official_price": "15.19万"
+    },
+    {
+      "car_id": "252590",
+      "car_year": "2026",
+      "car_name": "215Max增程版",
+      "official_price": "12.99万"
+    }
+  ]
+}

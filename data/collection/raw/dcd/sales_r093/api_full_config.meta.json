@@ -1,0 +1,40 @@
+{
+  "candidate_id": "sales_r093",
+  "series_id": "26487",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26487&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:48.275068+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 643142,
+  "sha256": "d25e5bc2e69a6ae866d393be5c508c609abacd63e7f4271d9e7ca3a8c28a3745",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263906",
+      "car_year": "2027",
+      "car_name": "310km 两驱版",
+      "official_price": "13.49万"
+    },
+    {
+      "car_id": "261834",
+      "car_year": "2027",
+      "car_name": "285km 四驱版",
+      "official_price": "14.49万"
+    },
+    {
+      "car_id": "263166",
+      "car_year": "2027",
+      "car_name": "310km 两驱 乾崑智驾版",
+      "official_price": "15.49万"
+    },
+    {
+      "car_id": "263167",
+      "car_year": "2027",
+      "car_name": "285km 四驱 乾崑智驾版",
+      "official_price": "17.49万"
+    }
+  ]
+}

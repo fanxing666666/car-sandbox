@@ -1,0 +1,78 @@
+{
+  "candidate_id": "phev03",
+  "series_id": "24788",
+  "car_id_target": "253459",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=24788&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:33.780343+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1099502,
+  "sha256": "004d2e151cc31e5825c1e144e4154633acd594701ad73c5bea06922695fceadf",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "264153",
+      "car_year": "2026",
+      "car_name": "130km 醇净版",
+      "official_price": "10.48万"
+    },
+    {
+      "car_id": "253578",
+      "car_year": "2026",
+      "car_name": "130KM 启航版",
+      "official_price": "10.18万"
+    },
+    {
+      "car_id": "253459",
+      "car_year": "2026",
+      "car_name": "135KM 智航版",
+      "official_price": "11.28万"
+    },
+    {
+      "car_id": "253491",
+      "car_year": "2026",
+      "car_name": "135KM 领航版",
+      "official_price": "12.18万"
+    },
+    {
+      "car_id": "253972",
+      "car_year": "2026",
+      "car_name": "135KM 星舰版",
+      "official_price": "12.98万"
+    },
+    {
+      "car_id": "240520",
+      "car_year": "2025",
+      "car_name": "55KM 启航版",
+      "official_price": "9.78万"
+    },
+    {
+      "car_id": "242285",
+      "car_year": "2025",
+      "car_name": "55KM 探索版",
+      "official_price": "10.78万"
+    },
+    {
+      "car_id": "242286",
+      "car_year": "2025",
+      "car_name": "120KM 启航+版",
+      "official_price": "11.08万"
+    },
+    {
+      "car_id": "242287",
+      "car_year": "2025",
+      "car_name": "120KM 探索+版",
+      "official_price": "12.08万"
+    },
+    {
+      "car_id": "240519",
+      "car_year": "2025",
+      "car_name": "120KM 领航版",
+      "official_price": "13.08万"
+    }
+  ],
+  "target_present": true
+}

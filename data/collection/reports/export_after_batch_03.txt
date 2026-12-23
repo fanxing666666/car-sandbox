@@ -1,0 +1,4 @@
+✅ 读取 C:\Users\18647\Desktop\car-sandbox\data\match_weights.yaml
+✅ 读取 C:\Users\18647\Desktop\car-sandbox\data\cars_library.csv
+✅ 写出 C:\Users\18647\Desktop\car-sandbox\data\match_data.json
+   维度 8 个，候选车 127 款，Top 3，达标阈值 15%

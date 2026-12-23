@@ -1,0 +1,324 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "car_id": "lib_l6_ultra51",
+      "car_name": "理想汽车 理想L6 2026款 Ultra",
+      "brand": "理想汽车",
+      "similarity": 0.9314,
+      "diffs": [
+        {
+          "metric": "range_cltc_km",
+          "user": 448,
+          "car": 300,
+          "delta": 148,
+          "delta_pct": 49.3,
+          "unit": "km",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": false
+        },
+        {
+          "metric": "length_mm",
+          "user": 4925,
+          "car": 4935,
+          "delta": -10,
+          "delta_pct": -0.2,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "wheelbase_mm",
+          "user": 2920,
+          "car": 2920,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "height_mm",
+          "user": 1735,
+          "car": 1735,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "mm",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "power_kw",
+          "user": 300,
+          "car": 300,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "kW",
+          "weight": 0.4211,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "battery_kwh",
+          "user": 51,
+          "car": 51,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "kWh",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "price_cny",
+          "user": null,
+          "car": 249800,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "元",
+          "weight": 0.0526,
+          "missing": false,
+          "within_tolerance": true,
+          "band_low": 211524,
+          "band_high": 327862
+        },
+        {
+          "metric": "seats",
+          "user": 5,
+          "car": 5,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "座",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "car_id": "lib_dcd_26377",
+      "car_name": "小米汽车 小米澎程N70 2026款 Max版",
+      "brand": "小米汽车",
+      "similarity": 0.9117,
+      "diffs": [
+        {
+          "metric": "battery_kwh",
+          "user": 51,
+          "car": 76,
+          "delta": -25,
+          "delta_pct": -32.9,
+          "unit": "kWh",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": false
+        },
+        {
+          "metric": "range_cltc_km",
+          "user": 448,
+          "car": 505,
+          "delta": -57,
+          "delta_pct": -11.3,
+          "unit": "km",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "power_kw",
+          "user": 300,
+          "car": 310,
+          "delta": -10,
+          "delta_pct": -3.2,
+          "unit": "kW",
+          "weight": 0.4211,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "height_mm",
+          "user": 1735,
+          "car": 1765,
+          "delta": -30,
+          "delta_pct": -1.7,
+          "unit": "mm",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "wheelbase_mm",
+          "user": 2920,
+          "car": 2950,
+          "delta": -30,
+          "delta_pct": -1.0,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "length_mm",
+          "user": 4925,
+          "car": 4960,
+          "delta": -35,
+          "delta_pct": -0.7,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "price_cny",
+          "user": null,
+          "car": 239900,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "元",
+          "weight": 0.0526,
+          "missing": false,
+          "within_tolerance": true,
+          "band_low": 211524,
+          "band_high": 327862
+        },
+        {
+          "metric": "seats",
+          "user": 5,
+          "car": 5,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "座",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "car_id": "lib_im_ls6_66max",
+      "car_name": "智己汽车 智己LS6 2026款 增程 66 Max",
+      "brand": "智己汽车",
+      "similarity": 0.8843,
+      "diffs": [
+        {
+          "metric": "power_kw",
+          "user": 300,
+          "car": 230,
+          "delta": 70,
+          "delta_pct": 30.4,
+          "unit": "kW",
+          "weight": 0.4211,
+          "missing": false,
+          "within_tolerance": false
+        },
+        {
+          "metric": "battery_kwh",
+          "user": 51,
+          "car": 66,
+          "delta": -15,
+          "delta_pct": -22.7,
+          "unit": "kWh",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": false
+        },
+        {
+          "metric": "height_mm",
+          "user": 1735,
+          "car": 1673,
+          "delta": 62,
+          "delta_pct": 3.7,
+          "unit": "mm",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "wheelbase_mm",
+          "user": 2920,
+          "car": 2960,
+          "delta": -40,
+          "delta_pct": -1.4,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "range_cltc_km",
+          "user": 448,
+          "car": 450,
+          "delta": -2,
+          "delta_pct": -0.4,
+          "unit": "km",
+          "weight": 0.1053,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "length_mm",
+          "user": 4925,
+          "car": 4937,
+          "delta": -12,
+          "delta_pct": -0.2,
+          "unit": "mm",
+          "weight": 0.0987,
+          "missing": false,
+          "within_tolerance": true
+        },
+        {
+          "metric": "price_cny",
+          "user": null,
+          "car": 244900,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "元",
+          "weight": 0.0526,
+          "missing": false,
+          "within_tolerance": true,
+          "band_low": 211524,
+          "band_high": 327862
+        },
+        {
+          "metric": "seats",
+          "user": 5,
+          "car": 5,
+          "delta": 0,
+          "delta_pct": 0.0,
+          "unit": "座",
+          "weight": 0.0592,
+          "missing": false,
+          "within_tolerance": true
+        }
+      ]
+    }
+  ],
+  "weights_used": {
+    "performance": 0.421,
+    "space": 0.3158,
+    "economy": 0.2632
+  },
+  "dimension_order": [
+    "length_mm",
+    "wheelbase_mm",
+    "height_mm",
+    "power_kw",
+    "battery_kwh",
+    "range_cltc_km",
+    "price_cny",
+    "seats"
+  ],
+  "match_scope": {
+    "energy_type": "erev",
+    "group": "electric",
+    "level": "same_type",
+    "candidates": 12,
+    "degraded": false
+  },
+  "cross_energy_match": null
+}

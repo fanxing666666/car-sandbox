@@ -1,0 +1,11 @@
+{
+  "candidate_id": "perf02",
+  "series_id": 93,
+  "url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=93&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T08:45:01.483760+00:00",
+  "status_code": 200,
+  "bytes": 426868,
+  "sha256": "e7c3da7159b6fb36223ddb720b3ea75dcca4f7c7bc1f05580a11d2c30cb4f31f",
+  "ok": true,
+  "summary": "cars=2 2025 RS 6 4.0T Avant Performance [252073] ¥145.38万 | 2025 RS 6 Avant GT [98040] ¥190.66万"
+}

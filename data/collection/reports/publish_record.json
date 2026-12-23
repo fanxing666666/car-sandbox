@@ -1,0 +1,29 @@
+{
+  "published_at_utc": "2026-12-23T08:56:45.761080+00:00",
+  "library": "data/cars_library.csv",
+  "before_sha256": "31158f099b3cfc761fae42ce9964f88dceed6ce2eb64416b9d5d540cce602209",
+  "before_rows": 15,
+  "added_rows": 12,
+  "after_rows": 27,
+  "after_sha256": "bea7ca50bdfba05bef98d66dbf843f5624b0864dea43570328ccabe9ae3ef7a5",
+  "original_bytes_unchanged_prefix": true,
+  "backup": "data/collection/reports/cars_library.before_append.csv",
+  "staging_sha256": "8b3387baa025c549122ffbb4a236e22f8adee44d1d843cb17622aba8f1e1d231",
+  "online_gate_run": true,
+  "offline_errors": 0,
+  "online_errors": 0,
+  "added_ids": [
+    "lib_corolla_hev",
+    "lib_crv_hev",
+    "lib_es300h",
+    "lib_avalon_hev",
+    "lib_id3_gtx",
+    "lib_smart1",
+    "lib_bz3x",
+    "lib_911_carrera",
+    "lib_rs6_performance",
+    "lib_amg_gt63",
+    "lib_civic",
+    "lib_mazda3"
+  ]
+}

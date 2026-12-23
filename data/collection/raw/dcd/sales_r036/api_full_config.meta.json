@@ -1,0 +1,52 @@
+{
+  "candidate_id": "sales_r036",
+  "series_id": "25139",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25139&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:29.720855+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 721964,
+  "sha256": "88418b9b8600075cc3edade1dc6d574b2a117e8ed99a380a349c3af59c2bfab1",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "257881",
+      "car_year": "2026",
+      "car_name": "540领航版",
+      "official_price": "11.99万"
+    },
+    {
+      "car_id": "255317",
+      "car_year": "2026",
+      "car_name": "540智航版",
+      "official_price": "12.99万"
+    },
+    {
+      "car_id": "255254",
+      "car_year": "2026",
+      "car_name": "630智航版",
+      "official_price": "14.59万"
+    },
+    {
+      "car_id": "243292",
+      "car_year": "2025",
+      "car_name": "430KM 智航版",
+      "official_price": "11.78万"
+    },
+    {
+      "car_id": "246122",
+      "car_year": "2025",
+      "car_name": "520KM 智航版",
+      "official_price": "12.78万"
+    },
+    {
+      "car_id": "243290",
+      "car_year": "2025",
+      "car_name": "520KM 旗舰智航版",
+      "official_price": "13.78万"
+    }
+  ]
+}

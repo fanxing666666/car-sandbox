@@ -1,0 +1,70 @@
+{
+  "candidate_id": "sales_r016",
+  "series_id": "25225",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25225&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:07:01.195751+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1056046,
+  "sha256": "13674cd8bf78f188573e13aed0af80aa443566df640ec09fae7629c656a55f11",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "261195",
+      "car_year": "2026",
+      "car_name": "纯电 550 Plus",
+      "official_price": "12.38万"
+    },
+    {
+      "car_id": "261196",
+      "car_year": "2026",
+      "car_name": "纯电 650 Plus",
+      "official_price": "13.38万"
+    },
+    {
+      "car_id": "260689",
+      "car_year": "2026",
+      "car_name": "纯电 525 Max",
+      "official_price": "13.48万"
+    },
+    {
+      "car_id": "260522",
+      "car_year": "2026",
+      "car_name": "纯电 625 Max",
+      "official_price": "14.48万"
+    },
+    {
+      "car_id": "260521",
+      "car_year": "2026",
+      "car_name": "纯电 525 Ultra SE",
+      "official_price": "14.68万"
+    },
+    {
+      "car_id": "257680",
+      "car_year": "2026",
+      "car_name": "纯电 625 Ultra SE",
+      "official_price": "15.68万"
+    },
+    {
+      "car_id": "261197",
+      "car_year": "2026",
+      "car_name": "增程 1380 Plus",
+      "official_price": "12.38万"
+    },
+    {
+      "car_id": "260485",
+      "car_year": "2026",
+      "car_name": "增程 1330 Max",
+      "official_price": "13.48万"
+    },
+    {
+      "car_id": "260731",
+      "car_year": "2026",
+      "car_name": "增程 1330 Ultra SE",
+      "official_price": "14.68万"
+    }
+  ]
+}

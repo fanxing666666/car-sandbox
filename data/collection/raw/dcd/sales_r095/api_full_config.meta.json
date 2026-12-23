@@ -1,0 +1,82 @@
+{
+  "candidate_id": "sales_r095",
+  "series_id": "9266",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=9266&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:51.625868+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1072576,
+  "sha256": "5a45ef5acd2469443e99a8a5b5ccf35cc95fd50698c3fb532e1d79a8336344f6",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260854",
+      "car_year": "2027",
+      "car_name": "590舒享版",
+      "official_price": "9.58万"
+    },
+    {
+      "car_id": "260855",
+      "car_year": "2027",
+      "car_name": "590悦享版",
+      "official_price": "10.38万"
+    },
+    {
+      "car_id": "258732",
+      "car_year": "2027",
+      "car_name": "590激光雷达版",
+      "official_price": "11.38万"
+    },
+    {
+      "car_id": "260858",
+      "car_year": "2027",
+      "car_name": "670悦享版",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "258731",
+      "car_year": "2027",
+      "car_name": "670激光雷达版",
+      "official_price": "11.98万"
+    },
+    {
+      "car_id": "250188",
+      "car_year": "2025",
+      "car_name": "430舒享版",
+      "official_price": "8.98万"
+    },
+    {
+      "car_id": "249481",
+      "car_year": "2025",
+      "car_name": "550舒享版",
+      "official_price": "9.58万"
+    },
+    {
+      "car_id": "249482",
+      "car_year": "2025",
+      "car_name": "550悦享版",
+      "official_price": "10.38万"
+    },
+    {
+      "car_id": "249483",
+      "car_year": "2025",
+      "car_name": "650悦享版",
+      "official_price": "10.98万"
+    },
+    {
+      "car_id": "248021",
+      "car_year": "2025",
+      "car_name": "550激光雷达版",
+      "official_price": "11.38万"
+    },
+    {
+      "car_id": "248020",
+      "car_year": "2025",
+      "car_name": "650激光雷达版",
+      "official_price": "11.98万"
+    }
+  ]
+}

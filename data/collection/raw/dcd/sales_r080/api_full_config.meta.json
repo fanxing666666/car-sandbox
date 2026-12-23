@@ -1,0 +1,40 @@
+{
+  "candidate_id": "sales_r080",
+  "series_id": "25922",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25922&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:26.492781+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 591379,
+  "sha256": "74e176866c27a268038c31e16f2b94568f11f87d00386e6995f16f6e79edf3fe",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "255253",
+      "car_year": "2026",
+      "car_name": "605KM领先型",
+      "official_price": "15.19万"
+    },
+    {
+      "car_id": "255251",
+      "car_year": "2026",
+      "car_name": "605KM超越型",
+      "official_price": "15.99万"
+    },
+    {
+      "car_id": "256478",
+      "car_year": "2026",
+      "car_name": "710KM超越型",
+      "official_price": "16.99万"
+    },
+    {
+      "car_id": "256584",
+      "car_year": "2026",
+      "car_name": "710KM卓越型",
+      "official_price": "17.99万"
+    }
+  ]
+}

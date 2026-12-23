@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r071",
+  "series_id": "25571",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=25571&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:14.610610+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 579608,
+  "sha256": "67f305f84b174d0e1a6ef8ad39fd384003c24e5cc4f6836107768562223992b9",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "256638",
+      "car_year": "2026",
+      "car_name": "525km 旗舰款",
+      "official_price": "8.98万"
+    },
+    {
+      "car_id": "251001",
+      "car_year": "2025",
+      "car_name": "325km 尊享款",
+      "official_price": "6.68万"
+    },
+    {
+      "car_id": "251002",
+      "car_year": "2025",
+      "car_name": "325km 旗舰款",
+      "official_price": "7.28万"
+    },
+    {
+      "car_id": "251004",
+      "car_year": "2025",
+      "car_name": "430km 尊享款",
+      "official_price": "7.28万"
+    },
+    {
+      "car_id": "251003",
+      "car_year": "2025",
+      "car_name": "430km 旗舰款",
+      "official_price": "7.98万"
+    }
+  ]
+}

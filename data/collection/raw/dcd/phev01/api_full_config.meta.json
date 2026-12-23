@@ -1,0 +1,54 @@
+{
+  "candidate_id": "phev01",
+  "series_id": "4802",
+  "car_id_target": "260986",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4802&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:29.788431+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 765759,
+  "sha256": "802f5e0c0f9781f3e6e95da48d60d8da0e49d966769736ccf165b7bab2ff8064",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "260985",
+      "car_year": "2027",
+      "car_name": "DM-i 140KM 领先型",
+      "official_price": "7.99万"
+    },
+    {
+      "car_id": "260986",
+      "car_year": "2027",
+      "car_name": "DM-i 220KM 超越型",
+      "official_price": "9.09万"
+    },
+    {
+      "car_id": "263975",
+      "car_year": "2027",
+      "car_name": "DM-i 220KM 卓越型",
+      "official_price": "10.09万"
+    },
+    {
+      "car_id": "255240",
+      "car_year": "2026",
+      "car_name": "DM-i 128KM 进取型",
+      "official_price": "7.98万"
+    },
+    {
+      "car_id": "254870",
+      "car_year": "2026",
+      "car_name": "DM-i  210KM 进取型",
+      "official_price": "8.98万"
+    },
+    {
+      "car_id": "255171",
+      "car_year": "2026",
+      "car_name": "DM-i  210KM 超越型",
+      "official_price": "9.98万"
+    }
+  ],
+  "target_present": true
+}

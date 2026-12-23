@@ -1,0 +1,174 @@
+{
+  "candidate_id": "phev02",
+  "series_id": "4865",
+  "car_id_target": "244758",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=4865&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T09:26:31.725045+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 2336812,
+  "sha256": "390091c64c7b1a3f877df90db5db061e6b8454810c8ddabdf4925bbf4df4edea",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "244760",
+      "car_year": "2025",
+      "car_name": "智驾版 DM-i  75KM豪华型",
+      "official_price": "13.58万"
+    },
+    {
+      "car_id": "244589",
+      "car_year": "2025",
+      "car_name": "智驾版 DM-i 112KM尊贵型",
+      "official_price": "14.58万"
+    },
+    {
+      "car_id": "244758",
+      "car_year": "2025",
+      "car_name": "智驾版 DM-i 112KM尊荣型",
+      "official_price": "15.58万"
+    },
+    {
+      "car_id": "244643",
+      "car_year": "2025",
+      "car_name": "智驾版 DM-i 160KM旗舰型",
+      "official_price": "16.58万"
+    },
+    {
+      "car_id": "244761",
+      "car_year": "2025",
+      "car_name": "智驾版 DM-i 160KM旗舰型PLUS",
+      "official_price": "17.58万"
+    },
+    {
+      "car_id": "238666",
+      "car_year": "2025",
+      "car_name": "DM-i  75KM豪华型",
+      "official_price": "13.58万"
+    },
+    {
+      "car_id": "238718",
+      "car_year": "2025",
+      "car_name": "DM-i 112KM尊贵型",
+      "official_price": "14.58万"
+    },
+    {
+      "car_id": "238667",
+      "car_year": "2025",
+      "car_name": "DM-i 112KM尊荣型",
+      "official_price": "15.58万"
+    },
+    {
+      "car_id": "238668",
+      "car_year": "2025",
+      "car_name": "DM-i 160KM旗舰型",
+      "official_price": "16.58万"
+    },
+    {
+      "car_id": "238717",
+      "car_year": "2025",
+      "car_name": "DM-i 160KM旗舰型PLUS",
+      "official_price": "17.58万"
+    },
+    {
+      "car_id": "98529",
+      "car_year": "2024",
+      "car_name": "DM-i 荣耀版 71KM豪华型",
+      "official_price": "12.98万"
+    },
+    {
+      "car_id": "98528",
+      "car_year": "2024",
+      "car_name": "DM-i 荣耀版 110KM旗舰型",
+      "official_price": "13.98万"
+    },
+    {
+      "car_id": "98527",
+      "car_year": "2024",
+      "car_name": "DM-i 荣耀版 110KM旗舰PLUS",
+      "official_price": "14.98万"
+    },
+    {
+      "car_id": "98526",
+      "car_year": "2024",
+      "car_name": "DM-i 荣耀版 150KM旗舰PLUS",
+      "official_price": "15.98万"
+    },
+    {
+      "car_id": "98483",
+      "car_year": "2024",
+      "car_name": "DM-i 荣耀版 150KM旗舰PLUS 5G",
+      "official_price": "16.98万"
+    },
+    {
+      "car_id": "90460",
+      "car_year": "2023",
+      "car_name": "DM-i 冠军版 110KM旗舰型",
+      "official_price": "15.98万"
+    },
+    {
+      "car_id": "90459",
+      "car_year": "2023",
+      "car_name": "DM-i 冠军版 110KM旗舰PLUS",
+      "official_price": "16.98万"
+    },
+    {
+      "car_id": "89533",
+      "car_year": "2023",
+      "car_name": "DM-i 冠军版 150KM旗舰PLUS",
+      "official_price": "17.98万"
+    },
+    {
+      "car_id": "86789",
+      "car_year": "2023",
+      "car_name": "DM-i 冠军版 150KM旗舰PLUS 5G",
+      "official_price": "18.98万"
+    },
+    {
+      "car_id": "50986",
+      "car_year": "2021",
+      "car_name": "DM-i 51KM 两驱尊贵型",
+      "official_price": "15.48万"
+    },
+    {
+      "car_id": "50995",
+      "car_year": "2021",
+      "car_name": "DM-i 51KM 两驱尊荣型",
+      "official_price": "16.48万"
+    },
+    {
+      "car_id": "50996",
+      "car_year": "2021",
+      "car_name": "DM-i 110KM 两驱旗舰型",
+      "official_price": "16.78万"
+    },
+    {
+      "car_id": "50997",
+      "car_year": "2021",
+      "car_name": "DM-i 110KM 两驱旗舰 PLUS",
+      "official_price": "17.78万"
+    },
+    {
+      "car_id": "74253",
+      "car_year": "2021",
+      "car_name": "DM-i 110KM 两驱旗舰 PLUS 5G版",
+      "official_price": "18.78万"
+    },
+    {
+      "car_id": "56757",
+      "car_year": "2021",
+      "car_name": "DM-i 100KM 四驱旗舰 PLUS",
+      "official_price": "20.78万"
+    },
+    {
+      "car_id": "74254",
+      "car_year": "2021",
+      "car_name": "DM-i 100KM 四驱旗舰 PLUS 5G版",
+      "official_price": "21.88万"
+    }
+  ],
+  "target_present": true
+}

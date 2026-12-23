@@ -1,0 +1,936 @@
+{
+  "before_library": {
+    "rows": 42,
+    "energy_counts": {
+      "bev": 7,
+      "erev": 7,
+      "hev": 4,
+      "ice": 16,
+      "phev": 8
+    }
+  },
+  "after_library": {
+    "rows": 127,
+    "energy_counts": {
+      "bev": 51,
+      "erev": 12,
+      "hev": 11,
+      "ice": 34,
+      "phev": 19
+    }
+  },
+  "old_rows_unchanged": true,
+  "added_ids": [
+    "lib_dcd_10026",
+    "lib_dcd_10170",
+    "lib_dcd_10213",
+    "lib_dcd_1145",
+    "lib_dcd_145",
+    "lib_dcd_146",
+    "lib_dcd_1462",
+    "lib_dcd_1616",
+    "lib_dcd_20041",
+    "lib_dcd_20138",
+    "lib_dcd_20154",
+    "lib_dcd_214",
+    "lib_dcd_216",
+    "lib_dcd_25116",
+    "lib_dcd_25139",
+    "lib_dcd_25225",
+    "lib_dcd_25238",
+    "lib_dcd_25339",
+    "lib_dcd_25399",
+    "lib_dcd_25400",
+    "lib_dcd_25401",
+    "lib_dcd_25486",
+    "lib_dcd_25557",
+    "lib_dcd_25559",
+    "lib_dcd_25571",
+    "lib_dcd_25573",
+    "lib_dcd_25634",
+    "lib_dcd_25643",
+    "lib_dcd_25678",
+    "lib_dcd_25695",
+    "lib_dcd_25880",
+    "lib_dcd_25904",
+    "lib_dcd_25922",
+    "lib_dcd_25934",
+    "lib_dcd_25983",
+    "lib_dcd_25994",
+    "lib_dcd_26012",
+    "lib_dcd_26027",
+    "lib_dcd_26031",
+    "lib_dcd_26039",
+    "lib_dcd_26044",
+    "lib_dcd_26051",
+    "lib_dcd_26052",
+    "lib_dcd_26077",
+    "lib_dcd_26082",
+    "lib_dcd_26133",
+    "lib_dcd_26149",
+    "lib_dcd_26152",
+    "lib_dcd_26292",
+    "lib_dcd_26313",
+    "lib_dcd_26377",
+    "lib_dcd_26487",
+    "lib_dcd_2794",
+    "lib_dcd_2812",
+    "lib_dcd_2835",
+    "lib_dcd_2836",
+    "lib_dcd_2975",
+    "lib_dcd_3476",
+    "lib_dcd_3504",
+    "lib_dcd_404",
+    "lib_dcd_4172",
+    "lib_dcd_4363",
+    "lib_dcd_4563",
+    "lib_dcd_4567",
+    "lib_dcd_4857",
+    "lib_dcd_5008",
+    "lib_dcd_5248",
+    "lib_dcd_5273",
+    "lib_dcd_5369",
+    "lib_dcd_5382",
+    "lib_dcd_546",
+    "lib_dcd_5828",
+    "lib_dcd_5852",
+    "lib_dcd_5952",
+    "lib_dcd_6025",
+    "lib_dcd_6132",
+    "lib_dcd_6303",
+    "lib_dcd_6325",
+    "lib_dcd_733",
+    "lib_dcd_9266",
+    "lib_dcd_9267",
+    "lib_dcd_9268",
+    "lib_dcd_9307",
+    "lib_dcd_9689",
+    "lib_dcd_9778"
+  ],
+  "demo_scenarios": [
+    {
+      "label": "紧凑纯电 A 级",
+      "before": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "bev",
+          "group": "electric",
+          "candidates": 7,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_bz3",
+            "car_name": "丰田 bZ3 2026款 智享家 PRO+",
+            "energy_type": null,
+            "similarity": 0.9159
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_bz3x",
+            "car_name": "丰田 铂智3X 2026款 610 Max",
+            "energy_type": null,
+            "similarity": 0.9085
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_smart1",
+            "car_name": "smart精灵#1 2026款 灵动长续航版",
+            "energy_type": null,
+            "similarity": 0.8856
+          }
+        ],
+        "cross": null
+      },
+      "after": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "bev",
+          "group": "electric",
+          "candidates": 51,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_dcd_10170",
+            "car_name": "小鹏汽车 小鹏MONA M03 2026款 610 超长续航 Ultra SE版",
+            "energy_type": null,
+            "similarity": 0.9399
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_bz3",
+            "car_name": "丰田 bZ3 2026款 智享家 PRO+",
+            "energy_type": null,
+            "similarity": 0.9159
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_bz3x",
+            "car_name": "丰田 铂智3X 2026款 610 Max",
+            "energy_type": null,
+            "similarity": 0.9085
+          }
+        ],
+        "cross": null
+      },
+      "before_matches_after": false,
+      "stable_after_repeat": true,
+      "old_candidate_stability": {
+        "old_in_scope_candidates": 7,
+        "checked_old_candidates": 7,
+        "missing_from_after_scope": [],
+        "similarity_unchanged": true,
+        "max_rounded_similarity_delta": 0.0,
+        "rank_changed_candidates": 7,
+        "old_top3_still_in_top3": [
+          "lib_bz3",
+          "lib_bz3x"
+        ]
+      }
+    },
+    {
+      "label": "中型纯电轿车（对标 Model 3）",
+      "before": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "bev",
+          "group": "electric",
+          "candidates": 7,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_model3",
+            "car_name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+            "energy_type": null,
+            "similarity": 0.9481
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_bz3",
+            "car_name": "丰田 bZ3 2026款 智享家 PRO+",
+            "energy_type": null,
+            "similarity": 0.8898
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_su7pro",
+            "car_name": "小米SU7 2026款 后驱Pro版",
+            "energy_type": null,
+            "similarity": 0.873
+          }
+        ],
+        "cross": null
+      },
+      "after": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "bev",
+          "group": "electric",
+          "candidates": 51,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_model3",
+            "car_name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+            "energy_type": null,
+            "similarity": 0.9481
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_dcd_25486",
+            "car_name": "长安启源A06 2027款 800 激光旗舰版",
+            "energy_type": null,
+            "similarity": 0.9212
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_dcd_25238",
+            "car_name": "比亚迪 海豹06EV 2027款 630旗舰型",
+            "energy_type": null,
+            "similarity": 0.9091
+          }
+        ],
+        "cross": null
+      },
+      "before_matches_after": false,
+      "stable_after_repeat": true,
+      "old_candidate_stability": {
+        "old_in_scope_candidates": 7,
+        "checked_old_candidates": 7,
+        "missing_from_after_scope": [],
+        "similarity_unchanged": true,
+        "max_rounded_similarity_delta": 0.0,
+        "rank_changed_candidates": 6,
+        "old_top3_still_in_top3": [
+          "lib_model3"
+        ]
+      }
+    },
+    {
+      "label": "中型燃油轿车",
+      "before": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "ice",
+          "group": "fuel",
+          "candidates": 16,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_magotan",
+            "car_name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
+            "energy_type": null,
+            "similarity": 1.0
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_cc",
+            "car_name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
+            "energy_type": null,
+            "similarity": 0.985
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_passat",
+            "car_name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
+            "energy_type": null,
+            "similarity": 0.9801
+          }
+        ],
+        "cross": null
+      },
+      "after": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "ice",
+          "group": "fuel",
+          "candidates": 34,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_magotan",
+            "car_name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
+            "energy_type": null,
+            "similarity": 1.0
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_cc",
+            "car_name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
+            "energy_type": null,
+            "similarity": 0.985
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_passat",
+            "car_name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
+            "energy_type": null,
+            "similarity": 0.9801
+          }
+        ],
+        "cross": null
+      },
+      "before_matches_after": false,
+      "stable_after_repeat": true,
+      "old_candidate_stability": {
+        "old_in_scope_candidates": 16,
+        "checked_old_candidates": 16,
+        "missing_from_after_scope": [],
+        "similarity_unchanged": true,
+        "max_rounded_similarity_delta": 0.0,
+        "rank_changed_candidates": 13,
+        "old_top3_still_in_top3": [
+          "lib_magotan",
+          "lib_cc",
+          "lib_passat"
+        ]
+      }
+    },
+    {
+      "label": "中大型燃油轿车",
+      "before": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "ice",
+          "group": "fuel",
+          "candidates": 16,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_passat",
+            "car_name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
+            "energy_type": null,
+            "similarity": 0.9663
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_magotan",
+            "car_name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
+            "energy_type": null,
+            "similarity": 0.9553
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_cc",
+            "car_name": "大众 CC 2026款 380TSI 夺目 3000万辆甄选款",
+            "energy_type": null,
+            "similarity": 0.9507
+          }
+        ],
+        "cross": null
+      },
+      "after": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "ice",
+          "group": "fuel",
+          "candidates": 34,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_dcd_6132",
+            "car_name": "红旗H5 2026款 2.0T 自动旗领Pro版",
+            "energy_type": null,
+            "similarity": 0.9743
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_passat",
+            "car_name": "大众 帕萨特 2026款 出众款 380TSI 星空龙耀版",
+            "energy_type": null,
+            "similarity": 0.9663
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_magotan",
+            "car_name": "大众 迈腾 2026款 3000万辆甄选款 380TSI DSG豪华型",
+            "energy_type": null,
+            "similarity": 0.9553
+          }
+        ],
+        "cross": null
+      },
+      "before_matches_after": false,
+      "stable_after_repeat": true,
+      "old_candidate_stability": {
+        "old_in_scope_candidates": 16,
+        "checked_old_candidates": 16,
+        "missing_from_after_scope": [],
+        "similarity_unchanged": true,
+        "max_rounded_similarity_delta": 0.0,
+        "rank_changed_candidates": 16,
+        "old_top3_still_in_top3": [
+          "lib_passat",
+          "lib_magotan"
+        ]
+      }
+    },
+    {
+      "label": "高性能纯电",
+      "before": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "bev",
+          "group": "electric",
+          "candidates": 7,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_zeekr007",
+            "car_name": "ZEEKR 007 2026款 长续航后驱Max版 103kWh",
+            "energy_type": null,
+            "similarity": 0.9333
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_su7pro",
+            "car_name": "小米SU7 2026款 后驱Pro版",
+            "energy_type": null,
+            "similarity": 0.7565
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_model3",
+            "car_name": "特斯拉 Model 3 2027款 长续航后轮驱动版",
+            "energy_type": null,
+            "similarity": 0.7339
+          }
+        ],
+        "cross": null
+      },
+      "after": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "bev",
+          "group": "electric",
+          "candidates": 51,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_zeekr007",
+            "car_name": "ZEEKR 007 2026款 长续航后驱Max版 103kWh",
+            "energy_type": null,
+            "similarity": 0.9333
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_dcd_25557",
+            "car_name": "理想汽车 理想i6 2026款 四驱 标准版",
+            "energy_type": null,
+            "similarity": 0.9018
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_dcd_4363",
+            "car_name": "特斯拉 Model Y 2027款 长续航全轮驱动版",
+            "energy_type": null,
+            "similarity": 0.8841
+          }
+        ],
+        "cross": null
+      },
+      "before_matches_after": false,
+      "stable_after_repeat": true,
+      "old_candidate_stability": {
+        "old_in_scope_candidates": 7,
+        "checked_old_candidates": 7,
+        "missing_from_after_scope": [],
+        "similarity_unchanged": true,
+        "max_rounded_similarity_delta": 0.0,
+        "rank_changed_candidates": 6,
+        "old_top3_still_in_top3": [
+          "lib_zeekr007"
+        ]
+      }
+    },
+    {
+      "label": "油电混动 HEV（走降级链）",
+      "before": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "hev",
+          "group": "fuel",
+          "candidates": 4,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_avalon_hev",
+            "car_name": "丰田 亚洲龙 2027款 智能电混双擎 2.0L E-CVT 臻选版",
+            "energy_type": null,
+            "similarity": 0.8898
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_crv_hev",
+            "car_name": "本田CR-V 2027款 全能荣耀款 电混 2.0L 两驱风尚版",
+            "energy_type": null,
+            "similarity": 0.8801
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_corolla_hev",
+            "car_name": "丰田 卡罗拉 2026款 智能电混双擎 1.8L E-CVT先锋版",
+            "energy_type": null,
+            "similarity": 0.8701
+          }
+        ],
+        "cross": {
+          "car_id": "lib_corolla",
+          "car_name": "丰田 卡罗拉 2026款 2.0L CVT精英版",
+          "brand": "丰田",
+          "energy_type": "ice",
+          "similarity": 0.9561,
+          "baseline_similarity": 0.8898,
+          "similarity_gap": 0.0663,
+          "comparable_metrics": [
+            "length_mm",
+            "wheelbase_mm",
+            "height_mm",
+            "power_kw",
+            "price_cny",
+            "seats"
+          ],
+          "diffs": [
+            {
+              "metric": "power_kw",
+              "user": 150,
+              "car": 126,
+              "delta": 24,
+              "delta_pct": 19.0,
+              "unit": "kW",
+              "weight": 0.5333,
+              "missing": false,
+              "within_tolerance": false
+            },
+            {
+              "metric": "height_mm",
+              "user": 1470,
+              "car": 1435,
+              "delta": 35,
+              "delta_pct": 2.4,
+              "unit": "mm",
+              "weight": 0.075,
+              "missing": false,
+              "within_tolerance": true
+            },
+            {
+              "metric": "price_cny",
+              "user": null,
+              "car": 149800,
+              "delta": 3628,
+              "delta_pct": 2.4,
+              "unit": "元",
+              "weight": 0.0667,
+              "missing": false,
+              "within_tolerance": false,
+              "band_low": 153428,
+              "band_high": 237813
+            },
+            {
+              "metric": "wheelbase_mm",
+              "user": 2780,
+              "car": 2750,
+              "delta": 30,
+              "delta_pct": 1.1,
+              "unit": "mm",
+              "weight": 0.125,
+              "missing": false,
+              "within_tolerance": true
+            },
+            {
+              "metric": "length_mm",
+              "user": 4700,
+              "car": 4710,
+              "delta": -10,
+              "delta_pct": -0.2,
+              "unit": "mm",
+              "weight": 0.125,
+              "missing": false,
+              "within_tolerance": true
+            },
+            {
+              "metric": "seats",
+              "user": 5,
+              "car": 5,
+              "delta": 0,
+              "delta_pct": 0.0,
+              "unit": "座",
+              "weight": 0.075,
+              "missing": false,
+              "within_tolerance": true
+            },
+            {
+              "metric": "battery_kwh",
+              "user": null,
+              "car": null,
+              "delta": null,
+              "delta_pct": null,
+              "unit": "kWh",
+              "weight": 0.0,
+              "missing": true,
+              "within_tolerance": null
+            },
+            {
+              "metric": "range_cltc_km",
+              "user": null,
+              "car": null,
+              "delta": null,
+              "delta_pct": null,
+              "unit": "km",
+              "weight": 0.0,
+              "missing": true,
+              "within_tolerance": null
+            }
+          ]
+        }
+      },
+      "after": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "hev",
+          "group": "fuel",
+          "candidates": 11,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_dcd_546",
+            "car_name": "丰田 RAV4荣放 2027款 双擎 2.5L 四驱旗舰版",
+            "energy_type": null,
+            "similarity": 0.8937
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_dcd_4172",
+            "car_name": "丰田 威兰达 2026款 双擎 2.5L 四驱MAX",
+            "energy_type": null,
+            "similarity": 0.8927
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_avalon_hev",
+            "car_name": "丰田 亚洲龙 2027款 智能电混双擎 2.0L E-CVT 臻选版",
+            "energy_type": null,
+            "similarity": 0.8898
+          }
+        ],
+        "cross": {
+          "car_id": "lib_dcd_10170",
+          "car_name": "小鹏汽车 小鹏MONA M03 2026款 610 超长续航 Ultra SE版",
+          "brand": "小鹏汽车",
+          "energy_type": "bev",
+          "similarity": 0.9686,
+          "baseline_similarity": 0.8937,
+          "similarity_gap": 0.0749,
+          "comparable_metrics": [
+            "length_mm",
+            "wheelbase_mm",
+            "height_mm",
+            "power_kw",
+            "price_cny",
+            "seats"
+          ],
+          "diffs": [
+            {
+              "metric": "power_kw",
+              "user": 150,
+              "car": 160,
+              "delta": -10,
+              "delta_pct": -6.2,
+              "unit": "kW",
+              "weight": 0.5333,
+              "missing": false,
+              "within_tolerance": true
+            },
+            {
+              "metric": "length_mm",
+              "user": 4700,
+              "car": 4785,
+              "delta": -85,
+              "delta_pct": -1.8,
+              "unit": "mm",
+              "weight": 0.125,
+              "missing": false,
+              "within_tolerance": true
+            },
+            {
+              "metric": "height_mm",
+              "user": 1470,
+              "car": 1445,
+              "delta": 25,
+              "delta_pct": 1.7,
+              "unit": "mm",
+              "weight": 0.075,
+              "missing": false,
+              "within_tolerance": true
+            },
+            {
+              "metric": "wheelbase_mm",
+              "user": 2780,
+              "car": 2815,
+              "delta": -35,
+              "delta_pct": -1.2,
+              "unit": "mm",
+              "weight": 0.125,
+              "missing": false,
+              "within_tolerance": true
+            },
+            {
+              "metric": "price_cny",
+              "user": null,
+              "car": 151800,
+              "delta": 1628,
+              "delta_pct": 1.1,
+              "unit": "元",
+              "weight": 0.0667,
+              "missing": false,
+              "within_tolerance": false,
+              "band_low": 153428,
+              "band_high": 237813
+            },
+            {
+              "metric": "seats",
+              "user": 5,
+              "car": 5,
+              "delta": 0,
+              "delta_pct": 0.0,
+              "unit": "座",
+              "weight": 0.075,
+              "missing": false,
+              "within_tolerance": true
+            },
+            {
+              "metric": "battery_kwh",
+              "user": null,
+              "car": 61.6,
+              "delta": null,
+              "delta_pct": null,
+              "unit": "kWh",
+              "weight": 0.0,
+              "missing": true,
+              "within_tolerance": null
+            },
+            {
+              "metric": "range_cltc_km",
+              "user": null,
+              "car": 610,
+              "delta": null,
+              "delta_pct": null,
+              "unit": "km",
+              "weight": 0.0,
+              "missing": true,
+              "within_tolerance": null
+            }
+          ]
+        }
+      },
+      "before_matches_after": false,
+      "stable_after_repeat": true,
+      "old_candidate_stability": {
+        "old_in_scope_candidates": 4,
+        "checked_old_candidates": 4,
+        "missing_from_after_scope": [],
+        "similarity_unchanged": true,
+        "max_rounded_similarity_delta": 0.0,
+        "rank_changed_candidates": 4,
+        "old_top3_still_in_top3": [
+          "lib_avalon_hev"
+        ]
+      }
+    }
+  ],
+  "new_energy_scenarios": [
+    {
+      "label": "PHEV：秦PLUS类输入",
+      "input": {
+        "length_mm": 4780,
+        "width_mm": 1837,
+        "height_mm": 1495,
+        "wheelbase_mm": 2718,
+        "battery_kwh": 24.3,
+        "motor_power_kw": 120,
+        "cd": 0.26,
+        "is_ev": true,
+        "energy_type": "phev"
+      },
+      "before_scope": {
+        "level": "same_type",
+        "energy_type": "phev",
+        "group": "electric",
+        "candidates": 8,
+        "degraded": false
+      },
+      "after": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "phev",
+          "group": "electric",
+          "candidates": 19,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_dcd_26133",
+            "car_name": "大众 ID. ERA 5S 2026款 Max",
+            "energy_type": null,
+            "similarity": 0.9397
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_qinplus_dmi220",
+            "car_name": "比亚迪 秦PLUS DM 2027款 DM-i 220KM 超越型",
+            "energy_type": null,
+            "similarity": 0.9286
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_dcd_20138",
+            "car_name": "比亚迪 海狮05DM 2026款 DM-i 305KM智航版",
+            "energy_type": null,
+            "similarity": 0.9163
+          }
+        ],
+        "cross": null
+      },
+      "stable_after_repeat": true
+    },
+    {
+      "label": "EREV：理想L6类输入",
+      "input": {
+        "length_mm": 4925,
+        "width_mm": 1960,
+        "height_mm": 1735,
+        "wheelbase_mm": 2920,
+        "battery_kwh": 51,
+        "motor_power_kw": 300,
+        "cd": 0.27,
+        "is_ev": true,
+        "energy_type": "erev"
+      },
+      "before_scope": {
+        "level": "same_type",
+        "energy_type": "erev",
+        "group": "electric",
+        "candidates": 7,
+        "degraded": false
+      },
+      "after": {
+        "scope": {
+          "level": "same_type",
+          "energy_type": "erev",
+          "group": "electric",
+          "candidates": 12,
+          "degraded": false
+        },
+        "matches": [
+          {
+            "rank": 1,
+            "car_id": "lib_l6_ultra51",
+            "car_name": "理想汽车 理想L6 2026款 Ultra",
+            "energy_type": null,
+            "similarity": 0.9314
+          },
+          {
+            "rank": 2,
+            "car_id": "lib_dcd_26377",
+            "car_name": "小米汽车 小米澎程N70 2026款 Max版",
+            "energy_type": null,
+            "similarity": 0.9117
+          },
+          {
+            "rank": 3,
+            "car_id": "lib_im_ls6_66max",
+            "car_name": "智己汽车 智己LS6 2026款 增程 66 Max",
+            "energy_type": null,
+            "similarity": 0.8843
+          }
+        ],
+        "cross": null
+      },
+      "stable_after_repeat": true
+    }
+  ]
+}

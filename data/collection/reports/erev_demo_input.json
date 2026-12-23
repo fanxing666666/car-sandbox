@@ -1,0 +1,14 @@
+{
+  "car_input": {
+    "length_mm": 4925,
+    "width_mm": 1960,
+    "height_mm": 1735,
+    "wheelbase_mm": 2920,
+    "battery_kwh": 51,
+    "motor_power_kw": 300,
+    "cd": 0.27,
+    "is_ev": true,
+    "energy_type": "erev"
+  },
+  "top_n": 3
+}

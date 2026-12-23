@@ -1,0 +1,46 @@
+{
+  "candidate_id": "sales_r082",
+  "series_id": "26292",
+  "request_url": "https://www.dongchedi.com/motor/pc/car/get_full_config_info?series_id=26292&aid=1839&app_name=auto_web_pc&version_code=476",
+  "requested_at_utc": "2026-12-23T11:08:29.786859+00:00",
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 758865,
+  "sha256": "3fefd214c952fe915e56d56bb1834d19bb76ed1b8527bddfb5016b15c75732ab",
+  "ok": true,
+  "response_status": 0,
+  "message": "success",
+  "series_name": null,
+  "cars": [
+    {
+      "car_id": "263343",
+      "car_year": "2026",
+      "car_name": "Pro",
+      "official_price": "22.68万"
+    },
+    {
+      "car_id": "263344",
+      "car_year": "2026",
+      "car_name": "Max",
+      "official_price": "24.98万"
+    },
+    {
+      "car_id": "263268",
+      "car_year": "2026",
+      "car_name": "Max 长续航版",
+      "official_price": "26.98万"
+    },
+    {
+      "car_id": "264774",
+      "car_year": "2026",
+      "car_name": "Ultra",
+      "official_price": "26.98万"
+    },
+    {
+      "car_id": "260067",
+      "car_year": "2026",
+      "car_name": "Ultra 长续航版",
+      "official_price": "28.98万"
+    }
+  ]
+}
